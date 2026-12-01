@@ -21,6 +21,11 @@ Each artifact line: *filename — role · original path*.
 
 ---
 
+## d2-websearch-sunset — TP-level A/B registry-only vs merge (23 pairs, 8 news days, 2026-11-24..12-01): (ii) regions, (iii) independently verified claims (deterministic) + (i) perspective breadth (46 blind Opus-subagent judgments) → **no material loss: NO — all three metrics FAIL on all pairs** ((i) PASS at exactly 60.0 % on the 20 MODEL-MATCHED pairs); verdict only, sunset decision is the owner's (2026-12-01)
+- `REPORT.md` — verdict table, per-pair metrics, both judgments per pair, MODEL-MATCHED sensitivity, carve-out section, statistical thinness, protocol + disclosed deviation · orig `scratch/d2-judging/REPORT.md`
+- `judgments.jsonl` — 46 sealed blind judgments (X/Y labels as judged) · orig `scratch/d2-judging/judgments.jsonl`
+- `SEAL.txt` — sha256 + UTC timestamp of judgments.jsonl, set before any mapping was opened · orig `scratch/d2-judging/SEAL.txt`
+
 ## registry-search-backtest — registry vs Sonar (2-arm) then + Ollama (3-arm) web-search backends: host breadth, language coverage, datedness, overlap, cost → **flip default search provider Sonar → Ollama** (QUALIFIED GO, cost-driven interim; registry = $0 endgame) (2026-07-04 → 07-06)
 - `BACKTEST-3ARM-REPORT.md` — 3-arm registry/Sonar/Ollama final report + GO decision · orig `scratch/registry-shadow/BACKTEST-3ARM-REPORT.md`
 - `BACKTEST-REPORT.md` — 2-arm registry-vs-Sonar (A3a) backtest report · orig `scratch/registry-shadow/BACKTEST-REPORT.md`

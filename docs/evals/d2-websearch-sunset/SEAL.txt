@@ -1,0 +1,3 @@
+judgments.jsonl sha256 cc4674faf3a07cf64ba58e1e9c4d71317227089c302b8dd330e560d304bd5cdf
+sealed_at 2026-12-01T10:47:51Z
+46 judgments, 23 pairs x 2 independent Opus subagents. No mapping.json, metrics or carve_out file had been opened by the orchestrating session before this seal.
