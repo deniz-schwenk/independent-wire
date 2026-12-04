@@ -9,7 +9,7 @@
     <string>/Users/denizschwenk/iw-ollama-sister/scripts/sister_daily.sh</string>
   </array>
   <key>RunAtLoad</key><false/>
-  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
   <key>StandardOutPath</key><string>/tmp/iw-ollama-sister.out</string>
   <key>StandardErrorPath</key><string>/tmp/iw-ollama-sister.err</string>
 </dict>
