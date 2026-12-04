@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.independent-wire.ollama-sister</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string><string>-l</string>
+    <string>/Users/denizschwenk/iw-ollama-sister/scripts/sister_daily.sh</string>
+  </array>
+  <key>RunAtLoad</key><false/>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/iw-ollama-sister.out</string>
+  <key>StandardErrorPath</key><string>/tmp/iw-ollama-sister.err</string>
+</dict>
+</plist>
