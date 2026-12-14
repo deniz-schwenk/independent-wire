@@ -19,7 +19,9 @@ THREE READ-ONLY CHECKS, nothing that can spend:
    exhaustion is named, not guessed.
 2. OPENROUTER CREDITS — GET /credits. Remaining below the HARD floor -> ABORT
    with the balance; below the SOFT floor -> WARN and continue. Floors live in
-   config/preflight.json.
+   config/preflight.json. With IW_LLM_BACKEND=ollama the run is served by
+   Ollama and OpenRouter is only the fallback, so the HARD floor warns instead
+   of aborting (the Ollama side is checked by scripts/ollama_gate.py).
 3. DEEPSEEK BALANCE — GET /user/balance. Empty or unreachable -> WARN only,
    never abort: losing channel C is lost resilience, not a lost run.
 
@@ -193,6 +195,14 @@ def check_openrouter_credits(cfg: dict, fetch: Fetch, env: dict) -> Result:
         return Result("openrouter", WARN,
                       f"OPENROUTER CREDITS UNVERIFIED: GET /credits failed ({type(exc).__name__}: {exc}) — continuing",
                       f"WARN: OpenRouter credits could not be checked ({exc}) — the run continues.")
+    if remaining < hard and env.get("IW_LLM_BACKEND", "").strip().lower() == "ollama":
+        # Ollama serves the run; OpenRouter is only the fallback. An empty
+        # fallback is worth a ping, not a lost morning.
+        return Result("openrouter", WARN,
+                      f"OPENROUTER CREDITS BELOW HARD FLOOR: ${remaining:.2f} remaining < ${hard:.2f} — "
+                      "continuing, the run is on Ollama (IW_LLM_BACKEND=ollama); the fallback is empty",
+                      f"WARN: OpenRouter credits ${remaining:.2f} < hard floor ${hard:.2f} — the run "
+                      "continues on Ollama, but the OpenRouter fallback is empty. Top up.")
     if remaining < hard:
         return Result("openrouter", ABORT,
                       f"OPENROUTER CREDITS BELOW HARD FLOOR: ${remaining:.2f} remaining < ${hard:.2f} — aborting before any spend",

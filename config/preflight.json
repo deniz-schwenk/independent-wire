@@ -6,5 +6,10 @@
   "network_probe_url": "https://openrouter.ai/api/v1/models",
   "openrouter_credits_url": "https://openrouter.ai/api/v1/credits",
   "deepseek_balance_url": "https://api.deepseek.com/user/balance",
+  "_ollama_note": "Ollama Pro includes $60 of usage credits per billing cycle and exposes no balance API. src/ollama_ledger.py keeps a local estimate (LLM calls, web search, translation). scripts/ollama_gate.py warns at the SOFT value and, at the HARD value, runs the morning on OpenRouter instead; the translation then skips its Ollama steps. ollama_cycle_start_day is the day of the month the subscription renews.",
+  "ollama_budget_soft_usd": 45.0,
+  "ollama_budget_hard_usd": 55.0,
+  "ollama_cycle_start_day": 4,
+  "ollama_probe_url": "https://ollama.com/api/tags",
   "timeout_s": 4.0
 }

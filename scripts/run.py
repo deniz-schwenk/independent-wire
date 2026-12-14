@@ -4,6 +4,7 @@
 import argparse
 import asyncio
 import logging
+import os
 import subprocess
 import sys
 import time
@@ -1445,6 +1446,20 @@ def _print_stage_help() -> None:
         print(f"    {n}")
 
 
+def _maybe_convert_to_ollama(agents, logger):
+    """LLM backend switch: IW_LLM_BACKEND=ollama serves
+    EVERY agent from Ollama Cloud (src/ollama_backend.py). Unset = OpenRouter
+    behaviour, byte-for-byte. Any other value aborts — no silent default."""
+    backend = os.environ.get("IW_LLM_BACKEND", "").strip().lower()
+    if not backend:
+        return agents
+    if backend != "ollama":
+        raise SystemExit(f"IW_LLM_BACKEND={backend!r} is not supported (only 'ollama').")
+    from src.ollama_backend import convert_agents_to_ollama
+    logger.info("IW_LLM_BACKEND=ollama — converting all agents to Ollama Cloud")
+    return convert_agents_to_ollama(agents)
+
+
 async def main():
     args = parse_args()
     setup_logging()
@@ -1470,6 +1485,7 @@ async def main():
     output_dir = ROOT / "output"
     if args.hydrated:
         agents = create_agents_hydrated()
+        agents = _maybe_convert_to_ollama(agents, logger)
         run_stages, topic_stages, post_run_stages = build_hydrated_stages(
             agents,
             web_search_tool=web_search_tool,
@@ -1479,6 +1495,7 @@ async def main():
         valid_names = hydrated_stage_names()
     else:
         agents = create_agents()
+        agents = _maybe_convert_to_ollama(agents, logger)
         run_stages, topic_stages, post_run_stages = build_production_stages(
             agents,
             web_search_tool=web_search_tool,

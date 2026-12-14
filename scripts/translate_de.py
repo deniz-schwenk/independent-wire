@@ -13,9 +13,10 @@ What it does, per day:
   2. Per-TP fallback chain (transport.build_chain) — try providers in order; if one fails
      the WHOLE TP (transport error / HTTP 5xx / guard cannot clean after ladder retries),
      restart the WHOLE TP on the next provider. Never mix providers within one TP.
-       1 ollama-cloud (flat-rate, $0)  2 deepseek-direct (strict tools)
-       3 openrouter:deepseek           4 openrouter:atlas-cloud
-     A TP that exhausts all four is a hard failure: left untranslated (never half-done),
+       1 ollama-cloud (v4.1-flash)     2 ollama-cloud-pro (v4-pro)
+       3 deepseek-direct (strict tools)
+       4 openrouter:deepseek           5 openrouter:atlas-cloud
+     A TP that exhausts all five is a hard failure: left untranslated (never half-done),
      surfaced in the summary.
   3. Bracket-normalization post-pass (deterministic) — a Policy-A gloss in round parens
      directly after a closing quote becomes square brackets. Logged per conversion.
@@ -203,8 +204,14 @@ async def main_async(a) -> int:
         log("all completed TPs already translated — nothing to do.")
         return 0
 
+    # Ollama credits are one shared allowance: once the cycle's spend estimate reaches
+    # the hard limit, skip both Ollama steps and start at the billed providers.
+    from src import ollama_ledger
+    use_ollama = not ollama_ledger.over_budget()
+    if not use_ollama:
+        log("Ollama budget hard limit reached — skipping the Ollama steps of the chain")
     chain = transport.build_chain(force_fail=a.force_fail, dry_billed=a.dry_billed,
-                                   ollama_host=a.ollama_host)
+                                   ollama_host=a.ollama_host, use_ollama=use_ollama)
     log(f"fallback chain: {[p.name for p in chain]}"
         + (f"  [force-fail={sorted(set(a.force_fail))}]" if a.force_fail else "")
         + ("  [dry-billed]" if a.dry_billed else ""))
