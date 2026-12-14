@@ -1,4 +1,4 @@
-"""Ollama-Cloud backend for the whole pipeline (sister pipeline, feat/ollama-sister).
+"""Ollama-Cloud backend for the whole pipeline (built and proven as the sister pipeline).
 
 Activated only by ``IW_LLM_BACKEND=ollama`` (see scripts/run.py). Production
 (OpenRouter / DeepSeek direct) is untouched when the variable is unset.
@@ -48,6 +48,7 @@ from typing import Any
 
 import httpx
 
+from src import ollama_ledger
 from src.agent import Agent, AgentAPIError, AgentError, AgentResult
 
 logger = logging.getLogger(__name__)
@@ -224,6 +225,28 @@ def _type_ok(value: Any, t: str) -> bool:
     return isinstance(value, py)
 
 
+def wrap_bare_array(value: Any, schema: dict | None) -> Any:
+    """Lossless envelope repair: a bare JSON array where the schema declares an
+    object whose ONLY property is an array becomes ``{<that property>: value}``.
+
+    Several prompts end with "output only the JSON array" while their schema
+    wraps that array in a one-key envelope purely to satisfy strict decoding
+    (see RESEARCHER_PLAN_SCHEMA). Strict decoding forces the envelope on
+    OpenRouter; Ollama Cloud decodes freely, so the model follows the prompt and
+    the validator used to reject a perfectly good plan (14 of 24 planner calls in
+    the 2026-12-05..12 comparison needed a corrective retry for exactly this).
+    Anything else is returned untouched and judged by the validator as before.
+    """
+    if not isinstance(value, list) or not isinstance(schema, dict):
+        return value
+    props = schema.get("properties") or {}
+    if schema.get("type") == "object" and len(props) == 1:
+        (key, sub_schema), = props.items()
+        if isinstance(sub_schema, dict) and sub_schema.get("type") == "array":
+            return {key: value}
+    return value
+
+
 def schema_errors(value: Any, schema: dict, path: str = "$", limit: int = 40) -> list[str]:
     """Every violation of ``schema`` by ``value`` (capped at ``limit``)."""
     errs: list[str] = []
@@ -309,7 +332,7 @@ def _call_log_path() -> Path:
     override = os.environ.get("IW_OLLAMA_CALL_LOG")
     if override:
         return Path(override)
-    return Path.home() / "iw-logs" / f"sister-calls-{date.today().isoformat()}.jsonl"
+    return Path.home() / "iw-logs" / f"ollama-calls-{date.today().isoformat()}.jsonl"
 
 
 def _log_call(entry: dict) -> None:
@@ -515,6 +538,7 @@ class OllamaAgent(Agent):
                 break
 
             parsed = self._parse_json(content) if content else None
+            parsed = wrap_bare_array(parsed, output_schema)
             if parsed is None:
                 errors = [
                     "the response is not parseable JSON"
@@ -582,6 +606,8 @@ class OllamaAgent(Agent):
             "done_reason": done_reason,
             "last_errors": errors[:5] if not valid else [],
         })
+
+        ollama_ledger.record("llm", total_cost, agent=self.name, model=self.model)
 
         self.last_cost_usd += total_cost
         self.last_tokens += total_tokens

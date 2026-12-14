@@ -1,14 +1,22 @@
 """Transports for the German translation feature — the per-TP fallback chain.
 
-Four providers, tried in order; if one fails a whole TP (transport error, HTTP 5xx, or
+Five providers, tried in order; if one fails a whole TP (transport error, HTTP 5xx, or
 the deterministic guard cannot get a clean result after the temperature-ladder retries),
 the WHOLE TP restarts on the next provider (never mix providers within one TP).
 
-  1. ollama-cloud      deepseek-v4-pro:cloud via the local daemon (flat-rate, $0 OpenRouter)
-  2. deepseek-direct   api.deepseek.com, strict TOOLS transport, thinking disabled
+  1. ollama-cloud      deepseek-v4.1-flash via the local daemon (Ollama credits, $0 OpenRouter)
+  2. ollama-cloud-pro  deepseek-v4-pro:cloud via the local daemon — the previous step 1,
+                       kept as the automatic fallback for a TP flash cannot get clean
+  3. deepseek-direct   api.deepseek.com, strict TOOLS transport, thinking disabled
                        (the transport proven for the bias stage; key from env DEEPSEEK_API_KEY)
-  3. openrouter:deepseek    provider pinned "deepseek",    json_object + Python guard
-  4. openrouter:atlas-cloud provider pinned "atlas-cloud", json_object + Python guard
+  4. openrouter:deepseek    provider pinned "deepseek",    json_object + Python guard
+  5. openrouter:atlas-cloud provider pinned "atlas-cloud", json_object + Python guard
+
+Step 1 moved from v4-pro to v4.1-flash on 2026-12-14: a blind Opus judge over six
+dossiers scored flash 8.17 against 8.33 for v4-pro (ten cheaper models compared) at
+roughly a quarter of the token price; on 18 dossiers flash cleared the guard on 17, and
+the one miss is exactly what step 2 is for. Both Ollama steps are skipped once the
+cycle's spend estimate reaches the hard limit (src/ollama_ledger.py).
 
 The billed transport (2-4) is bench_lib.call_llm — which itself "replicates src/agent.py
 exactly" — ported here so the live feature stays SEPARATE from the pipeline (it never
@@ -30,7 +38,25 @@ from . import core
 
 # ---- transport tuning (verbatim from the validated driver_v3 / driver_v2) ----
 OLLAMA_HOST = "http://localhost:11434"
-OLLAMA_MODEL = "deepseek-v4-pro:cloud"
+OLLAMA_MODEL = "deepseek-v4.1-flash:1017-cloud"
+OLLAMA_FALLBACK_MODEL = "deepseek-v4-pro:cloud"
+# USD per 1M tokens (input, output), ollama.com/pricing fetched 2026-12-14. Used only
+# for the spend ledger (src/ollama_ledger.py); cost_usd stays 0.0 = "no billed provider".
+OLLAMA_LEDGER_PRICES = {
+    "deepseek-v4.1-flash": {"peak": (0.30, 1.20), "offpeak": (0.15, 0.60)},
+    "deepseek-v4-pro": {"peak": (1.32, 3.96), "offpeak": (0.66, 1.98)},
+}
+
+
+def _ollama_ledger_usd(model: str, prompt_tokens: int, completion_tokens: int) -> float:
+    """List-price estimate for the ledger. Off-peak = outside 12-18 UTC on weekdays."""
+    table = OLLAMA_LEDGER_PRICES.get(model.split(":")[0])
+    if table is None:
+        return 0.0
+    now = time.gmtime()
+    window = "peak" if now.tm_wday < 5 and 12 <= now.tm_hour < 18 else "offpeak"
+    p_in, p_out = table[window]
+    return (prompt_tokens * p_in + completion_tokens * p_out) / 1_000_000
 NUM_PREDICT = 32000
 NUM_CTX_MAX = 32768
 TOP_P = 1.0
@@ -211,8 +237,10 @@ class OllamaCloudProvider(Provider):
     name = "ollama-cloud"
     billed = False
 
-    def __init__(self, host=OLLAMA_HOST, model=OLLAMA_MODEL):
+    def __init__(self, host=OLLAMA_HOST, model=OLLAMA_MODEL, name=None):
         self.host, self.model = host, model
+        if name:
+            self.name = name
 
     async def generate(self, system, user, temperature):
         input_tok = (len(system) + len(user)) // 3
@@ -221,10 +249,17 @@ class OllamaCloudProvider(Provider):
             parsed, meta = await asyncio.to_thread(
                 _ollama_generate, self.host, self.model, system, user, num_ctx, temperature)
         except Exception as e:  # urllib HTTPError/URLError, timeouts, JSON errors
-            raise TransportError(f"ollama-cloud: {type(e).__name__}: {e}") from e
+            raise TransportError(f"{self.name}: {type(e).__name__}: {e}") from e
         meta["num_ctx"] = num_ctx
         meta["cost_usd"] = 0.0
-        meta["served_provider"] = "ollama-cloud"
+        meta["served_provider"] = self.name
+        try:
+            from src import ollama_ledger
+            ollama_ledger.record("translate", _ollama_ledger_usd(
+                self.model, meta.get("prompt_eval_count") or 0, meta.get("eval_count") or 0),
+                model=self.model)
+        except Exception:  # noqa: BLE001 — bookkeeping must never fail a translation
+            pass
         return parsed, meta
 
 
@@ -270,11 +305,16 @@ class BilledProvider(Provider):
         return res["parsed"], meta
 
 
-def build_chain(force_fail=None, dry_billed=False, ollama_host=OLLAMA_HOST):
-    """The 4-step fallback chain, in order. force_fail/dry_billed are smoke fault-injection."""
+def build_chain(force_fail=None, dry_billed=False, ollama_host=OLLAMA_HOST, use_ollama=True):
+    """The 5-step fallback chain, in order. force_fail/dry_billed are smoke fault-injection.
+    use_ollama=False drops both Ollama steps (spend estimate over the hard limit)."""
     force_fail = set(force_fail or [])
-    chain = [
+    ollama = [
         OllamaCloudProvider(host=ollama_host),
+        OllamaCloudProvider(host=ollama_host, model=OLLAMA_FALLBACK_MODEL,
+                            name="ollama-cloud-pro"),
+    ] if use_ollama else []
+    chain = ollama + [
         BilledProvider("deepseek-direct", "deepseek_direct", "deepseek-v4-pro",
                        tool_mode=True, strict=True, disable_thinking=True,
                        provider_order=None, schema=DE_BLOCK_TOOL_SCHEMA),

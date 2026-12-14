@@ -1447,8 +1447,8 @@ def _print_stage_help() -> None:
 
 
 def _maybe_convert_to_ollama(agents, logger):
-    """Sister pipeline switch (feat/ollama-sister): IW_LLM_BACKEND=ollama serves
-    EVERY agent from Ollama Cloud (src/ollama_backend.py). Unset = production
+    """LLM backend switch: IW_LLM_BACKEND=ollama serves
+    EVERY agent from Ollama Cloud (src/ollama_backend.py). Unset = OpenRouter
     behaviour, byte-for-byte. Any other value aborts — no silent default."""
     backend = os.environ.get("IW_LLM_BACKEND", "").strip().lower()
     if not backend:

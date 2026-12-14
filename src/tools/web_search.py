@@ -249,6 +249,9 @@ async def _search_ollama(query: str, n: int) -> str:
             )
             r.raise_for_status()
 
+        from src import ollama_ledger
+        ollama_ledger.record("web_search", ollama_ledger.WEB_SEARCH_USD_PER_REQUEST)
+
         items = r.json().get("results", [])
         return _format_results(query, items, n)
     except Exception as e:

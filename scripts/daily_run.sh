@@ -171,6 +171,26 @@ trap 'echo "===== FAILED — $TODAY — $(date) — see log above =====" >> "$LO
   echo "[3/6] fetch feeds"
   "$UV" run python scripts/fetch_feeds.py
 
+  # --- Ollama gate (LLM backend switch, 2026-12) -------------------------------
+  # IW_LLM_BACKEND=ollama in .env serves every agent from Ollama Cloud. The gate
+  # is read-only and decides per morning: exit 0 = Ollama (it pings a budget
+  # warning by itself); anything else = key missing, ollama.com unreachable, the
+  # cycle's spend estimate at the hard limit, or the gate itself crashed. In all
+  # of those the variable is dropped and the run proceeds on the unchanged
+  # OpenRouter configuration — a fallback, never a lost morning.
+  if [[ "${IW_LLM_BACKEND:-}" == "ollama" ]]; then
+    GATE_RC=0
+    "$UV" run python scripts/ollama_gate.py || GATE_RC=$?
+    if (( GATE_RC != 0 )); then
+      if (( GATE_RC != 10 )); then
+        echo "[ollama gate] gate exited $GATE_RC (crash) — falling back to OpenRouter"
+        NOTIFY_KIND=warn zsh "$REPO/scripts/notify.sh" "daily_run.sh" \
+          "WARN: Ollama gate crashed (exit $GATE_RC) — the run falls back to OpenRouter." || true
+      fi
+      unset IW_LLM_BACKEND
+    fi
+  fi
+
   echo "[4/6] run pipeline (hydrated)"
   "$UV" run python scripts/run.py --hydrated
 
