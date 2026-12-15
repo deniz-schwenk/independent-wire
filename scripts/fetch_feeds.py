@@ -857,8 +857,8 @@ def _prewarm_translation_cache(
 
 # --- Night catch-up prewarm (2026-12-15) ------------------------------------------
 # The per-window delta prewarm costs 10-30 min of MADLAD at ~10 GB RAM in every
-# window, which blocked the Mac mini during the day (10/14/18). Day windows now
-# fetch only (``--prewarm off``); the night windows (22/02/04) run ``--prewarm
+# window, which blocked the Mac mini during the day (10/14/18/22). Those windows now
+# fetch only (``--prewarm off``); the night windows (02/04) run ``--prewarm
 # store``: translate every non-Latin finding of the whole target store that is
 # not yet in the cache. Work is chunked and no new chunk starts after the
 # deadline (default 05:30 local, ``IW_PREWARM_DEADLINE``), so a night window can
@@ -891,6 +891,22 @@ def _prewarm_store_catchup(
 
     t0 = time.time()
     non_latin = _non_latin_delta(store)
+    # One MADLAD catch-up at a time: if the 02:00 catch-up is still running when
+    # the 04:00 window starts, the later window fetches only (its few new items
+    # go to the 06:00 sidecar) instead of a second 10 GB process racing the cache.
+    import fcntl
+
+    lock_path = ts.cache_path().with_suffix(".prewarm.lock")
+    try:
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        lock_fh = open(lock_path, "w")
+        fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        logger.info("collector prewarm [%s]: another catch-up is still running — "
+                    "fetch only this window", window_label)
+        _write_collector_log(log_dir, run_date,
+                             f"  prewarm [{window_label}] mode=store: SKIPPED (previous catch-up still running)")
+        return {"mode": "store", "non_latin": len(non_latin), "fresh": 0, "skipped": "locked"}
     try:
         cache = ts.load_cache()
         pending = [
@@ -915,6 +931,8 @@ def _prewarm_store_catchup(
     except Exception as exc:  # noqa: BLE001 — never fail the fetch on a prewarm error
         logger.error("collector prewarm [%s]: catch-up failed (%s) — skipped", window_label, exc)
         return {"mode": "store", "non_latin": len(non_latin), "fresh": 0, "error": str(exc)}
+    finally:
+        lock_fh.close()
     dt = time.time() - t0
     peak = _peak_rss_gb()
     result = {

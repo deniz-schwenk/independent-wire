@@ -399,3 +399,22 @@ def test_store_catchup_translates_uncached_only_and_respects_deadline(ff, tmp_pa
                                    log_dir=None, deadline=deadline,
                                    now_fn=lambda: late, chunk=2, backend=bk)
     assert r3["stopped_at_deadline"] and r3["left_for_0600"] == 3 and bk.calls == 3
+
+
+def test_store_catchup_skips_when_another_catchup_holds_the_lock(ff, tmp_path, monkeypatch):
+    import fcntl
+
+    from src.stages import translate_sidecar as ts
+
+    monkeypatch.setenv("IW_CLUSTER_TRANSLATE_CACHE", str(tmp_path / "c.json"))
+    lock = ts.cache_path().with_suffix(".prewarm.lock")
+    fh = open(lock, "w")
+    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    bk = _UpperBackend()
+    night = datetime(2026, 7, 8, 4, 0).astimezone()
+    r = ff._prewarm_store_catchup([_finding("ar", "http://x/a", lang="ar")], window_label="04:00",
+                                  run_date="2026-07-08", log_dir=None,
+                                  deadline=ff.prewarm_deadline(night, "05:30"),
+                                  now_fn=lambda: night, backend=bk)
+    fh.close()
+    assert r["skipped"] == "locked" and bk.calls == 0

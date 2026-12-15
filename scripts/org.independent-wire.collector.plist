@@ -11,7 +11,7 @@
         <string>/Users/denizschwenk/iw/independent-wire/scripts/collector_run.sh</string>
     </array>
     <!-- Intraday collector grid: 10:00 / 14:00 / 18:00 / 22:00 / 02:00 / 04:00
-         local. Day windows fetch only; 22/02/04 also run the MADLAD prewarm
+         local. 10/14/18/22 fetch only; 02/04 also run the MADLAD prewarm
          (see scripts/collector_run.sh). The 06:00 slot is the main run
          (org.independent-wire.daily), which performs the final delta fetch
          itself; night prewarm starts no new chunk after 05:30. -->

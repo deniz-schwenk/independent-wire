@@ -122,7 +122,7 @@ code change in `MODEL_MAP`.
 | Agent | When | What |
 |---|---|---|
 | `org.independent-wire.daily` | 06:00 | `scripts/daily_run.sh` (above) |
-| `org.independent-wire.collector` | 10, 14, 18, 22, 02, 04 | `scripts/collector_run.sh` — RSS delta into the next run's store; MADLAD prewarm only in the night windows (22/02/04), see `docs/INTRADAY-COLLECTOR.md` |
+| `org.independent-wire.collector` | 10, 14, 18, 22, 02, 04 | `scripts/collector_run.sh` — RSS delta into the next run's store; MADLAD prewarm only in the night windows (02/04), see `docs/INTRADAY-COLLECTOR.md` |
 | `org.independent-wire.registry-shadow` | 07:30 | `scratch/registry-shadow/run_shadow.sh` (read-only shadow ledger) |
 | `org.independent-wire.archive` | 12:30 | `scripts/archive_run.sh` — moves old `_state/` + `_debug/` to the external disk (below) |
 

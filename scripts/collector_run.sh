@@ -2,8 +2,8 @@
 # Independent Wire — intraday collector window (Mac Mini runner).
 # Invoked by launchd (org.independent-wire.collector) at 10/14/18/22/02/04 local.
 #
-# Day windows (10/14/18) only fetch. The heavy local MADLAD translation prewarm
-# (~10 GB RAM, 10-30 min per window) runs in the night windows only (22/02/04,
+# Day and evening windows (10/14/18/22) only fetch. The heavy local MADLAD translation prewarm
+# (~10 GB RAM, 10-30 min per window) runs in the night windows only (02/04,
 # `--prewarm store`: catch up every uncached non-Latin item of the store, no new
 # chunk after 05:30) so the Mac mini stays usable during the day and the 06:00
 # run is never raced. IW_COLLECTOR_DAY_PREWARM=1 in .env restores the old
@@ -68,9 +68,10 @@ if (( PREFLIGHT_RC == 3 )); then
   exit 0
 fi
 
-# Day/night split of the MADLAD prewarm (2026-12-15). Hours 22-05 = night.
+# Day/night split of the MADLAD prewarm (2026-12-15). Hours 00-05 = night; the 22:00
+# window only fetches so the Mac mini stays free in the evening (Deniz).
 HOUR="$(date +%H)"
-if (( 10#$HOUR >= 22 || 10#$HOUR < 6 )); then
+if (( 10#$HOUR < 6 )); then
   PREWARM_MODE=store
 elif [[ "${IW_COLLECTOR_DAY_PREWARM:-0}" == "1" ]]; then
   PREWARM_MODE=delta

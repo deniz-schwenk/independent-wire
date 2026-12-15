@@ -28,17 +28,19 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
   non-Latin titles into the exact cache the 06:00 sidecar reads
   (`output/_translate_cache/google__madlad400-3b-mt.json`), instead of one
   ~24.7 GB 06:00 peak. MADLAD needs ~10 GB RAM and 10–30 min per window, which
-  blocked the Mac mini during the day, so `collector_run.sh` picks the mode by
+  blocked the Mac mini during the day and evening, so `collector_run.sh` picks the mode by
   the hour (`fetch_feeds.py --prewarm`):
-  - **10 / 14 / 18 → `off`:** fetch only (seconds).
-  - **22 / 02 / 04 → `store`:** night catch-up of every not-yet-cached non-Latin
+  - **10 / 14 / 18 / 22 → `off`:** fetch only (seconds).
+  - **02 / 04 → `store`:** night catch-up of every not-yet-cached non-Latin
     item in the whole target store, in chunks of 100. No new chunk starts after
     **05:30** (`IW_PREWARM_DEADLINE`), so the 06:00 run never races a prewarm;
     whatever is left is translated by the 06:00 sidecar exactly as before.
-    Typical load: 22:00 ≈ 1.5–2 h (the day’s backlog), 02:00 and 04:00 ≈
-    5–15 min each.
+    Typical load: 02:00 ≈ 1.5–2 h (the backlog of 10–02), 04:00 ≈ 5–15 min.
+    Only one catch-up runs at a time (file lock next to the cache): if 02:00 is
+    still busy at 04:00, the 04:00 window fetches only and its items go to the
+    06:00 sidecar.
   - `IW_COLLECTOR_DAY_PREWARM=1` restores the old per-window `delta` prewarm in
-    the day windows. Flag unset → no prewarm at all.
+    the day and evening windows. Flag unset → no prewarm at all.
 
 ## Failure isolation & self-healing
 
@@ -53,10 +55,9 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
 - **Corrupt store tolerated:** `load_store()` returns `[]` on an unreadable
   store, so a bad window rewrites it from fetch rather than crashing.
 - **Concurrent-window safety:** the store write happens in the first seconds of
-  a window, and the longest prewarm (22:00, ~1.5–2 h) ends long before the next
-  window (02:00); the 04:00 prewarm stops starting chunks at 05:30. So the
-  file-based `undated_seen.json`, the store's read-modify-write and the
-  translation cache are never written concurrently. No locking needed.
+  a window (seconds), so windows never overlap on `undated_seen.json` or the
+  store. The translation cache is written by one catch-up at a time (lock),
+  and no catch-up chunk starts after 05:30, so the 06:00 run never races it.
 
 ## Logs
 
