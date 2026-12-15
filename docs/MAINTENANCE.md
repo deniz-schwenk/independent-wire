@@ -44,7 +44,9 @@ accumulated new material.
 
    It walks every
    `output/<date>/_state/run-*/topic_buses.propagate_outlet_metadata.*.json`
-   snapshot, runs the real `lookup_outlet` from `src/outlet_registry.py` against
+   snapshot (plus the external archive `/Volumes/AI-DATA/independent-wire/output-archive/`
+   when it is mounted: `_state` older than 7 days lives there since 2026-12-15), runs the
+   real `lookup_outlet` from `src/outlet_registry.py` against
    each source URL, and lists the unmatched hostnames sorted by occurrence
    frequency, with the date set each appeared in. Writes nothing.
 

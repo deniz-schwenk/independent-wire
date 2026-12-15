@@ -1,5 +1,12 @@
 # BACKLOG — Ollama-cloud workstream (translate xhigh, quantization verification, GLM migration) + DeepSeek xhigh sweep
 
+> **Update 2026-12-15 — done in a different shape.** After the sister-pipeline comparison
+> (5.–12.12.2026, blind judge) production moved completely to Ollama Cloud on 2026-12-14
+> (PR #1, `IW_LLM_BACKEND=ollama`; first Ollama morning run 2026-12-15). Translation runs on
+> `deepseek-v4.1-flash` with `deepseek-v4-pro` as fallback. Current state:
+> `docs/ARCHITECTURE.md` (*Ollama backend*) and `docs/MAC-MINI-RUNNER.md`. The text below is
+> the July scoping, kept for history.
+
 Status: SCOPED (Deniz + Architect, 2026-07-05). Not activated. Sequencing: after the
 2026-07-06 landing queue, the MADLAD verdict, and the registry Phase-A kickoff
 (BACKLOG-RESEARCHER-REGISTRY.md). Evals are offline and may interleave once the queue is clear.

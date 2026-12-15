@@ -77,19 +77,18 @@ Two principles run through every stage:
 
 ### The model stack
 
-Models are assigned per stage. Five open-weight models are the primaries (as of 2026-11-20). Claude models serve only as one-shot fallbacks when a primary call fails, and every fallback is logged.
+Models are assigned per stage. Since 2026-12-15 every LLM call runs on **Ollama Cloud**, with four open-weight primaries. Each stage has a one-shot fallback to a model of the other family, and every fallback is logged.
 
-| Primary model | Provider | Roles | Fallback |
-|---|---|---|---|
-| DeepSeek V4.1 Flash | OpenRouter, pinned to DeepSeek's own endpoint | Curator · Hydration extraction · Researcher-assemble · Actor resolution · Consolidator · Bias extraction | Same vendor via the DeepSeek API directly (a second transport) |
-| DeepSeek V4 Pro | DeepSeek API, direct | Researcher-plan | DeepSeek V4 Pro via OpenRouter, then Claude Opus 4.6 |
-| GLM-5.2 | OpenRouter | Editor · Writer | Editor: Claude Sonnet 5 · Writer: Claude Opus 4.6 |
-| GLM-5.3 | OpenRouter | Perspective (draft) · Bias judge | Perspective: Claude Sonnet 5 (verify step skipped) · Bias judge: Claude Opus 4.6 |
-| GLM-5.3 Flash | OpenRouter | Perspective (verify) · QA / Fact-Check · Hydration synthesis | QA: Claude Sonnet 5 · Hydration synthesis: Claude Opus 4.6 |
+| Primary model | Roles | Fallback |
+|---|---|---|
+| DeepSeek V4.1 Flash | Curator · Hydration extraction · Researcher-assemble · Actor resolution · Consolidator · Bias extraction | GLM-5.3 Flash |
+| DeepSeek V4 Pro | Researcher-plan | GLM-5.4, then DeepSeek V4.1 Flash |
+| GLM-5.4 | Editor · Writer · Perspective (draft) · Bias judge | DeepSeek V4 Pro |
+| GLM-5.3 Flash | Perspective (verify) · QA / Fact-Check · Hydration synthesis | DeepSeek V4 Pro (QA, synthesis) |
 
-The six DeepSeek V4.1 Flash roles use the vendor's current build by name; they were not chosen by a per-stage quality evaluation.
+DeepSeek publishes dated builds; the runner picks the newest one each morning and switches only after a test call answers ([MAC-MINI-RUNNER.md](docs/MAC-MINI-RUNNER.md)). The six DeepSeek V4.1 Flash roles use that current build; they were not chosen by a per-stage quality evaluation. The model choice on Ollama was checked in an eight-day blind comparison against the previous setup before the switch.
 
-Not everything runs through OpenRouter. The research planner runs on the DeepSeek API directly. Web search and the German translation run on Ollama Cloud. Web search is a documented opaque dependency: a commercial provider ranks the results, and the project can neither audit nor influence that ranking ([ARCHITECTURE.md](docs/ARCHITECTURE.md)). **Every agent's prompt lives in the repo under `agents/`** — readable, forkable, and under the same license as the code.
+If Ollama is unreachable, or the month's spend estimate reaches its limit, the morning run falls back by itself to the previous configuration (OpenRouter and the DeepSeek API, with Claude models as last-resort fallbacks). Web search and the German translation also run on Ollama Cloud. Web search is a documented opaque dependency: a commercial provider ranks the results, and the project can neither audit nor influence that ranking ([ARCHITECTURE.md](docs/ARCHITECTURE.md)). **Every agent's prompt lives in the repo under `agents/`** — readable, forkable, and under the same license as the code.
 
 ## What This Is Not
 
@@ -105,7 +104,7 @@ Operational and publishing daily at [independent-wire.org](https://independent-w
 
 | Component | Status |
 |---|---|
-| Pipeline (hydrated; 14 agent roles in 12 LLM stages, 5 primary models) | ✅ Operational |
+| Pipeline (hydrated; 14 agent roles in 12 LLM stages, 4 primary models) | ✅ Operational |
 | Source base (85 daily feeds, 24 languages; as of 2026-11-20) | ✅ Live |
 | Topic Package rendering (self-contained HTML) | ✅ Live |
 | Publication website | ✅ [independent-wire.org](https://independent-wire.org) |
@@ -118,13 +117,13 @@ Operational and publishing daily at [independent-wire.org](https://independent-w
 
 ## Cost Transparency
 
-The system runs on commercial AI APIs: OpenRouter, the DeepSeek API, and a flat-rate Ollama Cloud subscription. No advertising. No reader subscriptions. No data collection. **Operating cost = API cost plus that flat-rate subscription, and nothing else.** Every run records its actual per-stage cost in the pipeline's run log.
+The system runs on an Ollama Cloud subscription (Pro plan, which includes a monthly usage allowance billed per token), with OpenRouter and the DeepSeek API as the automatic fallback. No advertising. No reader subscriptions. No data collection. **Operating cost = that subscription plus any API cost, and nothing else.** Every LLM call records a cost estimate in the runner's logs.
 
-A hydrated run that produces three Topic Packages had a median API cost of **$1.40** over the last 30 completed runs (2026-10-14 to 2026-11-20, range $1.02–$2.11). That figure is the sum of `cost_usd` in each run's `output/{date}/_state/run-*/run_stage_log.jsonl`. It does not include the flat-rate Ollama Cloud subscription, which covers web search and the German translation. The design goal is simple: operating cost must never create pressure to compromise editorial independence.
+The first full run on Ollama (2026-12-15: three Topic Packages, web search and the German translation included) cost **$1.69**. Before the switch, a hydrated run had a median API cost of **$1.40** over the last 30 completed runs (2026-10-14 to 2026-11-20, range $1.02–$2.11, the sum of `cost_usd` in each run's `run_stage_log.jsonl`; web search and the German translation were not included in that figure). The design goal is simple: operating cost must never create pressure to compromise editorial independence.
 
 ## Architecture
 
-Three abstractions: **Agent** (a configured LLM caller), **Pipeline** (deterministic orchestration), **Tool** (a swappable external capability). Async throughout. No agent framework and no orchestration platform — just a small, well-understood dependency set: `openai` (the OpenAI-compatible client for OpenRouter and the DeepSeek API), `httpx`, `feedparser`, `pydantic`, `fastembed` and `scikit-learn` (deterministic pre-clustering), and `json-repair`.
+Three abstractions: **Agent** (a configured LLM caller), **Pipeline** (deterministic orchestration), **Tool** (a swappable external capability). Async throughout. No agent framework and no orchestration platform — just a small, well-understood dependency set: `openai` (the OpenAI-compatible client for OpenRouter and the DeepSeek API), `httpx` (also the Ollama Cloud transport), `feedparser`, `pydantic`, `fastembed` and `scikit-learn` (deterministic pre-clustering), and `json-repair`.
 
 Details: [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [AGENT-IO-MAP.md](docs/AGENT-IO-MAP.md) · [ROADMAP.md](docs/ROADMAP.md)
 

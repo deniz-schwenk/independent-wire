@@ -2,7 +2,7 @@
 
 Spreads the day's **deterministic pre-work** (RSS delta fetch, dedup-on-append,
 and — when translation is enabled — MADLAD prewarm of new non-Latin titles)
-across five 4-hour windows instead of one 06:00 pass. Publication stays **1×/day**;
+across six collector windows instead of one 06:00 pass. Publication stays **1×/day**;
 curation (LLM topic discovery) stays a **single pass at 06:00**. Intraday states
 have no consumer — nothing publishes between runs.
 
@@ -10,9 +10,10 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
 
 ## What it does
 
-- **Schedule (local):** windows at **10:00 / 14:00 / 18:00 / 22:00 / 02:00**.
-  The **06:00** slot is the main run (`org.independent-wire.daily`), which
-  performs the final delta fetch itself — no collector/main-run collision.
+- **Schedule (local):** windows at **10:00 / 14:00 / 18:00 / 22:00 / 02:00 / 04:00**
+  (04:00 added 2026-12-15). The **06:00** slot is the main run
+  (`org.independent-wire.daily`), which performs the final delta fetch itself —
+  no collector/main-run collision.
 - **Append-only day store** at `raw/{target-date}/feeds.json` — the *same* file
   the 06:00 run reads. Each window fetches the last-24h delta and dedup-appends
   it (URL, else source+title; deterministic Python — no LLM touches the store).
@@ -22,11 +23,22 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
   date. Windows at/after 06:00 collect into *tomorrow's* store (10:00/14:00/
   18:00/22:00 → next day); the pre-dawn **02:00** window collects into *today's*
   06:00 run. After the 06:00 run consumes the store, a fresh one begins.
-- **Translation prewarm (Phase 3, flag-gated):** when `IW_CLUSTER_TRANSLATE` is
-  set, each window also translates the delta into the exact cache the 06:00
-  sidecar reads (`output/_translate_cache/google__madlad400-3b-mt.json`),
-  spreading the MADLAD load across ~6 small windows instead of one ~24.7 GB
-  06:00 peak. Flag unset (production default) → prewarm is a silent no-op.
+- **Translation prewarm (Phase 3, flag-gated, night-only since 2026-12-15):**
+  when `IW_CLUSTER_TRANSLATE` is set (it is, in production), MADLAD translates
+  non-Latin titles into the exact cache the 06:00 sidecar reads
+  (`output/_translate_cache/google__madlad400-3b-mt.json`), instead of one
+  ~24.7 GB 06:00 peak. MADLAD needs ~10 GB RAM and 10–30 min per window, which
+  blocked the Mac mini during the day, so `collector_run.sh` picks the mode by
+  the hour (`fetch_feeds.py --prewarm`):
+  - **10 / 14 / 18 → `off`:** fetch only (seconds).
+  - **22 / 02 / 04 → `store`:** night catch-up of every not-yet-cached non-Latin
+    item in the whole target store, in chunks of 100. No new chunk starts after
+    **05:30** (`IW_PREWARM_DEADLINE`), so the 06:00 run never races a prewarm;
+    whatever is left is translated by the 06:00 sidecar exactly as before.
+    Typical load: 22:00 ≈ 1.5–2 h (the day’s backlog), 02:00 and 04:00 ≈
+    5–15 min each.
+  - `IW_COLLECTOR_DAY_PREWARM=1` restores the old per-window `delta` prewarm in
+    the day windows. Flag unset → no prewarm at all.
 
 ## Failure isolation & self-healing
 
@@ -40,14 +52,17 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
   auto-checkouts. A skip is a deliberate `exit 0`, not a retry-storm.
 - **Corrupt store tolerated:** `load_store()` returns `[]` on an unreadable
   store, so a bad window rewrites it from fetch rather than crashing.
-- **Concurrent-window safety:** the 4h grid guarantees windows never overlap (a
-  fetch is seconds–minutes), so the file-based `undated_seen.json` and the
-  store's read-modify-write are never concurrent. No locking needed.
+- **Concurrent-window safety:** the store write happens in the first seconds of
+  a window, and the longest prewarm (22:00, ~1.5–2 h) ends long before the next
+  window (02:00); the 04:00 prewarm stops starting chunks at 05:30. So the
+  file-based `undated_seen.json`, the store's read-modify-write and the
+  translation cache are never written concurrently. No locking needed.
 
 ## Logs
 
 - Wrapper (launchd) trail: `~/iw-logs/collector-run-YYYY-MM-DD.log`.
-- Per-window data line (target, fetched, new-after-dedup, wall):
+- Per-window data line (target, fetched, new-after-dedup, wall) and the prewarm
+  line (`prewarm [22:00] mode=store: … pending=… findings_fresh=… left_for_0600=…`):
   `~/iw-logs/collector-{target-date}.log`.
 - launchd stdout/stderr: `/tmp/iw-collector.{out,err}`.
 
@@ -55,6 +70,10 @@ Spec: `BACKLOG-INTRADAY-COLLECTOR.md` (Design sketch + Invariants apply verbatim
 
 Activation is **not** automated. The plist ships in `scripts/`; install it only
 when the collector is ready to go live (its own one-production-change window).
+
+The collector is live since July 2026; the plist is a symlink into `scripts/`. After a
+schedule change in the plist, reload it while no window is running
+(`launchctl unload …plist && launchctl load -w …plist`).
 
 ```sh
 # Install (symlink so repo edits track through; then load without RunAtLoad):

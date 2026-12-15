@@ -344,14 +344,15 @@ dependencies = [
 
 API keys live in the environment, never in config (see Configuration above).
 
-- **OpenRouter** (`OPENROUTER_API_KEY`) — every LLM agent call except the DeepSeek-direct ones below; per-stage cost metered into `run_stage_log.jsonl`.
+- **Ollama Cloud, LLM backend** (`OLLAMA_API_KEY`, `IW_LLM_BACKEND=ollama`) — since **2026-12-15** every LLM agent call in production (`src/ollama_backend.py`, see *Ollama backend* below). The services listed next are the configuration the daily runner falls back to when the Ollama gate says no.
+- **OpenRouter** (`OPENROUTER_API_KEY`) — every LLM agent call of the OpenRouter configuration except the DeepSeek-direct ones below; per-stage cost metered into `run_stage_log.jsonl`.
 - **DeepSeek direct API** (`DEEPSEEK_API_KEY`, `api.deepseek.com`, provider `deepseek_direct`):
   - the `researcher_hydrated_plan` primary (`deepseek-v4-pro`);
   - the channel-C transport rung of the six flash stages. Calls on the undated flash alias are unpriced and book $0.00.
-- **Ollama subscription** (`OLLAMA_API_KEY`, flat-rate, $0 marginal) — two production consumers:
+- **Ollama subscription** (`OLLAMA_API_KEY`; Pro plan with an included monthly usage allowance, billed per token against it — not $0 marginal) — besides the LLM backend, two production consumers:
   - **`web_search` default** since **2026-07-06** (`IW_SEARCH_PROVIDER=ollama`, `src/tools/web_search.py`), replacing Perplexity/Sonar as a cost-driven interim bridge ahead of the registry endgame. Basis: `scratch/registry-shadow/BACKTEST-3ARM-REPORT.md` (QUALIFIED GO). One-line revert: `IW_SEARCH_PROVIDER=perplexity` (the Sonar path is retained). The parked `feat/registry-a2` registry backend is the eventual $0 replacement. If `OLLAMA_API_KEY` is absent the search path degrades to DuckDuckGo, logged loudly as `provider_used=duckduckgo` — never silent.
     - **Opacity disclosure + transition state (gate review 2026-07-13, D4).** The web-search arm is a **documented opaque / commercial editorial dependency**: result ranking is decided by a commercial actor that IW can neither audit nor influence (news agencies — AFP, Reuters, dpa — hold commercial deals with search providers), structurally the same opaque filtering the project exists to make visible. This is provider-independent (currently Ollama Cloud). It belongs to the same *disclosed-opacity* category as the pipeline's LLM editorial judgments (e.g. the Opus judge in the `bias_language` composite): opaque by nature, but disclosed and logged loudly — never silent. **`merge` mode is a transition, not the destination.** The `merge` provider (`IW_SEARCH_PROVIDER=merge`) runs the registry arm and the web arm concurrently and merges/dedups them deterministically in Python (no LLM in the merge; registry wins on duplicate URLs); replacement of the web arm by the curated registry — the `on_demand` entries of `config/sources.json`, which are versioned, open and community-correctable: *visible* bias instead of invisible bias — remains the end goal. The retirement bar is fixed pre-measurement in **`BACKLOG-WEBSEARCH-SUNSET.md`** (the D2 sunset criterion — a TP-level A/B showing no material loss on perspective breadth, region coverage, and independently-verified-claim count).
-  - **German translation** primary provider (`ollama-cloud`, step 1 of the `translate_de.py` fallback chain).
+  - **German translation** primary provider (`ollama-cloud` = newest dated `deepseek-v4.1-flash` build through the local daemon, then `ollama-cloud-pro` = `deepseek-v4-pro:cloud`; steps 1–2 of the `translate_de.py` fallback chain, billed providers after that).
   - **Watch item (unquantified limits):** the subscription now carries **translation + search** concurrently; monitor for 429/5xx and latency spikes on days both run. The `web_fetch` tool (`src/tools/web_fetch.py`) also targets this API but is registered-only/dormant — hydration fetch is trafilatura, not Ollama.
 
 ---
@@ -369,7 +370,20 @@ API keys live in the environment, never in config (see Configuration above).
 | **Structured output** | Agent's `output_schema` parameter; schema enforced at decode time via OpenRouter `response_format` |
 | **Error recovery** | `PipelineRunner` resumes from last per-stage snapshot in `output/{date}/_state/run-{run_id}/` |
 
-## Current Model Assignments (V2, September 2026)
+## Ollama backend (production since 2026-12-15)
+
+With `IW_LLM_BACKEND=ollama` (set in production) `scripts/run.py` converts every Agent in the tree into an `OllamaAgent` (`src/ollama_backend.py`): prompts, temperature, max_tokens and schema stay as configured; model, `think` tier and transport change per `MODEL_MAP`. Ollama Cloud enforces no output structure, so the structure guarantee is rebuilt in Python (extract JSON → validate against the full schema → corrective retry quoting the violations → `structured=None`, which engages the existing fallback wrappers). One process-wide semaphore keeps the run at the plan's 3 concurrent requests.
+
+| Primaries on Ollama | Stages | Fallback |
+|---|---|---|
+| `deepseek-v4.1-flash:<newest MMDD>` | curator_topic_discovery, researcher_assemble, resolve_actor_aliases, hydration_aggregator_phase1, consolidator, bias extractor | `glm-5.3-flash` |
+| `deepseek-v4-pro:<newest MMDD>` | researcher_hydrated_plan | `glm-5.4` @ high, then `deepseek-v4.1-flash` @ medium |
+| `glm-5.4` | editor, writer, perspective (draft), bias judge | `deepseek-v4-pro` @ high |
+| `glm-5.3-flash` | perspective verify, qa_analyze, hydration_aggregator_phase2 | `deepseek-v4-pro` @ high (qa, phase 2) |
+
+The DeepSeek tags are resolved once per morning by `scripts/ollama_gate.py` (`src/ollama_models.py`, state in `~/iw-logs/ollama-models.json`; pins 1017 / 0813 without state), because Ollama's undated names lag behind the newest dated build. The gate also drops back to the configuration in the next section when the key is missing, ollama.com is unreachable or the billing-cycle spend estimate reaches the hard limit (`config/preflight.json`). Operations: `docs/MAC-MINI-RUNNER.md`.
+
+## Current Model Assignments (V2, September 2026) — OpenRouter configuration (fallback since 2026-12-15)
 
 The authoritative table, with max_tokens, routing constants and every fallback rung, is in `docs/AGENT-IO-MAP.md` §1; this is a snapshot of `scripts/run.py` at HEAD `1039383` (2026-09-24). Rows follow the hydrated pipeline, which is the production runner's variant. "Level" is the literal `reasoning` string shipped; "omitted" means the parameter is not sent.
 

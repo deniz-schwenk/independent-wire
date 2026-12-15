@@ -6,6 +6,8 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
 
 ## §1 Quick-Reference: LLM Configuration
 
+> **Since 2026-12-15 production runs these agents on Ollama Cloud** (`IW_LLM_BACKEND=ollama`): `src/ollama_backend.py` swaps model, think tier and transport per `MODEL_MAP` and keeps prompts, temperature, max_tokens and schemas. The table below is the OpenRouter configuration the runner falls back to; the Ollama mapping is summarised in `docs/ARCHITECTURE.md` (*Ollama backend*).
+
 > The table reflects the **hydrated** pipeline (`create_agents_hydrated()`, the production runner's variant) plus `researcher_plan`, which only the non-hydrated variant uses. Every row is what `scripts/run.py` constructs at HEAD. "Level" is the literal `reasoning` string shipped; "omitted" means the parameter is not sent. The DeepSeek and GLM-5.3 rungs run `structured_output_mode="json_object"` (no strict decoding on those routes), so schema conformance is checked locally by the wrapper, and a schema-invalid final answer counts as a failure that engages the next rung.
 
 | Agent | Primary (model · route) | Temp | Level | max_tokens | Fallback rung(s) |
