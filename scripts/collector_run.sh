@@ -1,6 +1,13 @@
 #!/bin/zsh
 # Independent Wire — intraday collector window (Mac Mini runner).
-# Invoked by launchd (org.independent-wire.collector) at 10/14/18/22/02 local.
+# Invoked by launchd (org.independent-wire.collector) at 10/14/18/22/02/04 local.
+#
+# Day windows (10/14/18) only fetch. The heavy local MADLAD translation prewarm
+# (~10 GB RAM, 10-30 min per window) runs in the night windows only (22/02/04,
+# `--prewarm store`: catch up every uncached non-Latin item of the store, no new
+# chunk after 05:30) so the Mac mini stays usable during the day and the 06:00
+# run is never raced. IW_COLLECTOR_DAY_PREWARM=1 in .env restores the old
+# per-window delta prewarm in the day windows.
 #
 # Deterministic, fetch-only: fetch the RSS delta and dedup-append it into the
 # NEXT 06:00 run's store (raw/{target}/feeds.json). NO git pull, NO uv sync, NO
@@ -61,8 +68,18 @@ if (( PREFLIGHT_RC == 3 )); then
   exit 0
 fi
 
+# Day/night split of the MADLAD prewarm (2026-12-15). Hours 22-05 = night.
+HOUR="$(date +%H)"
+if (( 10#$HOUR >= 22 || 10#$HOUR < 6 )); then
+  PREWARM_MODE=store
+elif [[ "${IW_COLLECTOR_DAY_PREWARM:-0}" == "1" ]]; then
+  PREWARM_MODE=delta
+else
+  PREWARM_MODE=off
+fi
+
 {
-  echo "===== collector window — $(date) — branch=$CURRENT_BRANCH ====="
-  "$UV" run python scripts/fetch_feeds.py --collector-window
+  echo "===== collector window — $(date) — branch=$CURRENT_BRANCH — prewarm=$PREWARM_MODE ====="
+  "$UV" run python scripts/fetch_feeds.py --collector-window --prewarm "$PREWARM_MODE"
   echo "===== collector window done — $(date) ====="
 } >> "$LOG" 2>&1

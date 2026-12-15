@@ -334,3 +334,68 @@ def test_prewarm_flag_on_no_backend_is_graceful(ff, tmp_path, monkeypatch):
     # store is unaffected by prewarm (both findings present)
     store = json.loads((tmp_path / "2026-07-08" / "feeds.json").read_text())
     assert {d["title"] for d in store} == {"arabic", "deutsch"}
+
+
+# ---------------------------------------------------------------------------
+# Night catch-up prewarm (2026-12-15): day windows fetch only, night windows
+# translate the whole store's uncached non-Latin items until the deadline.
+# ---------------------------------------------------------------------------
+
+
+class _UpperBackend:
+    """Offline stand-in for MADLAD: 'translates' by upper-casing, counts calls."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def translate(self, texts, src_flores):
+        self.calls += 1
+        return [t.upper() for t in texts]
+
+
+def test_prewarm_off_mode_skips_translation(ff, tmp_path, monkeypatch):
+    monkeypatch.setenv("IW_CLUSTER_TRANSLATE", "1")
+    monkeypatch.setenv("IW_CLUSTER_TRANSLATE_CACHE", str(tmp_path / "c.json"))
+    r = asyncio.run(
+        ff.collect_window(
+            raw_root=tmp_path, run_date="2026-07-08", now_utc=NOW,
+            window_label="10:00", log_dir=tmp_path / "logs",
+            fetch_fn=_fake_fetch([_finding("arabic", "http://x/ar", lang="ar")]),
+            prewarm_mode="off",
+        )
+    )
+    assert "prewarm" not in r
+    assert not (tmp_path / "c.json").exists()
+
+
+def test_store_catchup_translates_uncached_only_and_respects_deadline(ff, tmp_path, monkeypatch):
+    from src.stages import translate_sidecar as ts
+
+    monkeypatch.setenv("IW_CLUSTER_TRANSLATE_CACHE", str(tmp_path / "c.json"))
+    store = [_finding(f"ar{i}", f"http://x/{i}", lang="ar") for i in range(5)]
+    store.append(_finding("en", "http://x/en", lang="en"))
+    night = datetime(2026, 7, 7, 22, 0).astimezone()
+    deadline = ff.prewarm_deadline(night, "05:30")
+    assert deadline.day == 8 and deadline.hour == 5
+
+    bk = _UpperBackend()
+    r = ff._prewarm_store_catchup(store, window_label="22:00", run_date="2026-07-08",
+                                  log_dir=None, deadline=deadline,
+                                  now_fn=lambda: night, chunk=2, backend=bk)
+    assert r["pending"] == 5 and r["fresh"] == 5 and r["left_for_0600"] == 0
+    assert bk.calls == 3  # chunks of 2/2/1, one language group each
+    assert len(ts.load_cache()) == 5
+
+    # Second night window: everything cached -> nothing to do.
+    r2 = ff._prewarm_store_catchup(store, window_label="02:00", run_date="2026-07-08",
+                                   log_dir=None, deadline=deadline,
+                                   now_fn=lambda: night, chunk=2, backend=bk)
+    assert r2["pending"] == 0 and bk.calls == 3
+
+    # Past the deadline: no chunk starts, the rest is left for the 06:00 sidecar.
+    more = [_finding(f"ru{i}", f"http://y/{i}", lang="ru") for i in range(3)]
+    late = datetime(2026, 7, 8, 5, 31).astimezone()
+    r3 = ff._prewarm_store_catchup(store + more, window_label="04:00", run_date="2026-07-08",
+                                   log_dir=None, deadline=deadline,
+                                   now_fn=lambda: late, chunk=2, backend=bk)
+    assert r3["stopped_at_deadline"] and r3["left_for_0600"] == 3 and bk.calls == 3

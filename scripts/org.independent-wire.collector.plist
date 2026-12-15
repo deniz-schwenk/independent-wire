@@ -10,9 +10,11 @@
         <string>-l</string>
         <string>/Users/denizschwenk/iw/independent-wire/scripts/collector_run.sh</string>
     </array>
-    <!-- Intraday collector grid: 10:00 / 14:00 / 18:00 / 22:00 / 02:00 local.
-         The 06:00 slot is the main run (org.independent-wire.daily), which
-         performs the final delta fetch itself — no collision, no special case. -->
+    <!-- Intraday collector grid: 10:00 / 14:00 / 18:00 / 22:00 / 02:00 / 04:00
+         local. Day windows fetch only; 22/02/04 also run the MADLAD prewarm
+         (see scripts/collector_run.sh). The 06:00 slot is the main run
+         (org.independent-wire.daily), which performs the final delta fetch
+         itself; night prewarm starts no new chunk after 05:30. -->
     <key>StartCalendarInterval</key>
     <array>
         <dict>
@@ -33,6 +35,10 @@
         </dict>
         <dict>
             <key>Hour</key><integer>2</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key><integer>4</integer>
             <key>Minute</key><integer>0</integer>
         </dict>
     </array>

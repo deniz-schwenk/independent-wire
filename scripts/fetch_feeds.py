@@ -855,6 +855,84 @@ def _prewarm_translation_cache(
     return result
 
 
+# --- Night catch-up prewarm (2026-12-15) ------------------------------------------
+# The per-window delta prewarm costs 10-30 min of MADLAD at ~10 GB RAM in every
+# window, which blocked the Mac mini during the day (10/14/18). Day windows now
+# fetch only (``--prewarm off``); the night windows (22/02/04) run ``--prewarm
+# store``: translate every non-Latin finding of the whole target store that is
+# not yet in the cache. Work is chunked and no new chunk starts after the
+# deadline (default 05:30 local, ``IW_PREWARM_DEADLINE``), so a night window can
+# never still be translating when the 06:00 run reads the cache. Anything left
+# over is simply translated by the 06:00 sidecar, exactly as before.
+PREWARM_MODES = ("delta", "store", "off")
+PREWARM_CHUNK = 100          # ~6 min of MADLAD per chunk on the Mac mini
+PREWARM_DEADLINE_DEFAULT = "05:30"
+
+
+def prewarm_deadline(now_local: datetime, hhmm: str | None = None) -> datetime:
+    """The next ``HH:MM`` local after ``now_local`` (the 22:00 window gets the
+    next morning, the 02:00/04:00 windows the same morning)."""
+    hhmm = (hhmm or os.environ.get("IW_PREWARM_DEADLINE") or PREWARM_DEADLINE_DEFAULT).strip()
+    hh, mm = (int(x) for x in hhmm.split(":", 1))
+    cand = now_local.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if cand <= now_local:
+        cand = cand + timedelta(days=1)
+    return cand
+
+
+def _prewarm_store_catchup(
+    store: list[dict], *, window_label: str, run_date: str, log_dir: Path | None,
+    deadline: datetime, now_fn=None, chunk: int = PREWARM_CHUNK, backend=None,
+) -> dict:
+    """Translate the not-yet-cached non-Latin findings of the whole store, in
+    chunks, until done or the deadline. Best-effort like the delta prewarm."""
+    now_fn = now_fn or (lambda: datetime.now().astimezone())
+    from src.stages import translate_sidecar as ts
+
+    t0 = time.time()
+    non_latin = _non_latin_delta(store)
+    try:
+        cache = ts.load_cache()
+        pending = [
+            f for f in non_latin
+            if ts.content_key(ts.norm_lang(f.get("language")), f.get("title") or "",
+                              f.get("summary") or "") not in cache
+        ]
+        fresh = 0
+        done = 0
+        stopped = False
+        for i in range(0, len(pending), chunk):
+            if now_fn() >= deadline:
+                stopped = True
+                break
+            part = pending[i:i + chunk]
+            kw = {"cache": cache, "persist": True}
+            if backend is not None:
+                kw["backend"] = backend
+            _entries, stats = ts.translate_findings(part, **kw)
+            fresh += stats.get("n_translated_fresh", 0)
+            done += len(part)
+    except Exception as exc:  # noqa: BLE001 — never fail the fetch on a prewarm error
+        logger.error("collector prewarm [%s]: catch-up failed (%s) — skipped", window_label, exc)
+        return {"mode": "store", "non_latin": len(non_latin), "fresh": 0, "error": str(exc)}
+    dt = time.time() - t0
+    peak = _peak_rss_gb()
+    result = {
+        "mode": "store", "non_latin": len(non_latin), "pending": len(pending),
+        "fresh": fresh, "left_for_0600": len(pending) - done,
+        "stopped_at_deadline": stopped, "wall_s": round(dt, 1), "peak_rss_gb": peak,
+    }
+    line = (
+        f"  prewarm [{window_label}] mode=store: non_latin={len(non_latin)} "
+        f"pending={len(pending)} findings_fresh={fresh} left_for_0600={len(pending) - done}"
+        f"{' STOPPED at deadline ' + deadline.strftime('%H:%M') if stopped else ''} "
+        f"wall={dt:.1f}s peak_rss={peak}GB"
+    )
+    logger.info(line.strip())
+    _write_collector_log(log_dir, run_date, line)
+    return result
+
+
 async def collect_window(
     *,
     raw_root: Path,
@@ -863,6 +941,8 @@ async def collect_window(
     window_label: str,
     log_dir: Path | None = None,
     fetch_fn=None,
+    prewarm_mode: str = "delta",
+    prewarm_deadline_at: datetime | None = None,
 ) -> dict:
     """Run one collector window: fetch the delta, dedup-append into
     ``{raw_root}/{run_date}/feeds.json``, log loudly, return stats.
@@ -920,7 +1000,19 @@ async def collect_window(
     # default) this branch is skipped entirely — no heavy import, and the store
     # already written above stays byte-identical to Phase 1. Prewarm only writes
     # the SEPARATE translation cache; it never touches the store.
-    if _translate_prewarm_enabled() and appended:
+    if not _translate_prewarm_enabled() or prewarm_mode == "off":
+        if _translate_prewarm_enabled():
+            logger.info("collector prewarm [%s]: off for this window (day window — "
+                        "translation runs in the night windows)", window_label)
+    elif prewarm_mode == "store":
+        result["prewarm"] = _prewarm_store_catchup(
+            merged,
+            window_label=window_label,
+            run_date=run_date,
+            log_dir=log_dir,
+            deadline=prewarm_deadline_at or prewarm_deadline(datetime.now().astimezone()),
+        )
+    elif appended:
         result["prewarm"] = _prewarm_translation_cache(
             merged[len(existing):],
             window_label=window_label,
@@ -952,6 +1044,7 @@ async def collector_main(args) -> None:
         now_utc=now_utc,
         window_label=window_label,
         log_dir=log_dir,
+        prewarm_mode=args.prewarm,
     )
 
 
@@ -984,6 +1077,16 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--log-dir",
         default=None,
         help="Override the collector log dir (default ~/iw-logs).",
+    )
+    p.add_argument(
+        "--prewarm",
+        choices=PREWARM_MODES,
+        default="delta",
+        help="MADLAD prewarm for this window (only when IW_CLUSTER_TRANSLATE is on): "
+        "delta = translate this window's new non-Latin items (old behaviour); "
+        "store = night catch-up of every uncached non-Latin item in the store, "
+        "chunked, stopping at IW_PREWARM_DEADLINE (default 05:30); off = fetch only. "
+        "scripts/collector_run.sh picks off by day and store at night.",
     )
     p.add_argument(
         "--window-label",
