@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.independent-wire.archive</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-l</string>
+        <string>/Users/denizschwenk/iw/independent-wire/scripts/archive_run.sh</string>
+    </array>
+    <!-- Daily 12:30: moves output/<date>/_state and _debug older than 7 days to
+         the external disk (scripts/archive_outputs.py). Never part of the
+         06:00 run; a missing disk only skips the day. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key><integer>12</integer>
+        <key>Minute</key><integer>30</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/tmp/iw-archive.out</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/iw-archive.err</string>
+</dict>
+</plist>

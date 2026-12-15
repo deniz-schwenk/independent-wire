@@ -8,11 +8,17 @@ unmatched outlets only, sorted by occurrence frequency, with the date set
 each was seen in.
 
 Read-only. Writes nothing. No registry mutation, no schema change.
+
+Since 2026-12-15 the ``_state`` of runs older than 7 days lives on the external
+archive disk (scripts/archive_outputs.py). When that disk is mounted its
+``<archive>/<date>/_state`` tree is scanned too; otherwise only the recent
+days on the internal disk are audited (a note says so).
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -64,7 +70,21 @@ def main() -> int:
     total_matched = 0
     snapshot_count = 0
 
-    for date, snap in _iter_propagate_snapshots(output_dir):
+    roots = [output_dir]
+    volume = os.environ.get("IW_ARCHIVE_VOLUME", "/Volumes/AI-DATA")
+    archive = Path(volume) / os.environ.get(
+        "IW_ARCHIVE_SUBDIR", "independent-wire/output-archive")
+    if os.path.ismount(volume) and archive.is_dir():
+        roots.append(archive)
+    else:
+        print(f"NOTE: archive {archive} not available — auditing the internal "
+              "output/ only (recent days).", file=sys.stderr)
+
+    def _all_snapshots():
+        for root in roots:
+            yield from _iter_propagate_snapshots(root)
+
+    for date, snap in _all_snapshots():
         snapshot_count += 1
         try:
             doc = json.loads(snap.read_text(encoding="utf-8"))
