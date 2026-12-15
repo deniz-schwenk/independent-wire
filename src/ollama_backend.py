@@ -48,7 +48,7 @@ from typing import Any
 
 import httpx
 
-from src import ollama_ledger
+from src import ollama_ledger, ollama_models
 from src.agent import Agent, AgentAPIError, AgentError, AgentResult
 
 logger = logging.getLogger(__name__)
@@ -91,14 +91,16 @@ def reasoning_to_think(reasoning: Any) -> Any:
 # Keyed by Agent.name so EVERY agent is mapped explicitly; an agent missing from
 # this table aborts the conversion (no silent "default model"). Newest Ollama
 # iteration per family (Deniz, 2026-12-04): glm-5.4 replaces glm-5.2/glm-5.3,
-# glm-5.3-flash is the newest flash GLM, deepseek-v4.1-flash:1017 and
-# deepseek-v4-pro:0813 are the newest DeepSeek builds Ollama serves.
+# glm-5.3-flash is the newest flash GLM. The DeepSeek builds are dated tags
+# (deepseek-v4.1-flash:MMDD, deepseek-v4-pro:MMDD); the newest one is resolved
+# each morning by scripts/ollama_gate.py and read here from the state file
+# (src/ollama_models.py; pins 1017 / 0813 when no state exists).
 # Fallbacks are cross-family so a model-specific failure does not repeat.
 # Value: (model, think) — think None means "derive from the agent's reasoning".
 GLM_FLAGSHIP = "glm-5.4"
 GLM_FLASH = "glm-5.3-flash"
-DS_FLASH = "deepseek-v4.1-flash:1017"
-DS_PRO = "deepseek-v4-pro:0813"
+DS_FLASH = ollama_models.tag("deepseek-v4.1-flash")
+DS_PRO = ollama_models.tag("deepseek-v4-pro")
 
 MODEL_MAP: dict[str, tuple[str, Any]] = {
     # DeepSeek-flash stages (same build as production) + cross-family fallback

@@ -28,7 +28,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-from src import ollama_ledger  # noqa: E402
+from src import ollama_ledger, ollama_models  # noqa: E402
 
 EXIT_OLLAMA, EXIT_FALLBACK = 0, 10
 NOTIFY_SH = REPO / "scripts" / "notify.sh"
@@ -73,6 +73,28 @@ def decide(env: dict, cfg: dict, status: dict, probe_fn=probe) -> tuple[int, str
     return EXIT_OLLAMA, line, False
 
 
+def refresh_models(env: dict) -> None:
+    """Resolve the newest dated DeepSeek builds for today (src/ollama_models.py).
+    Best-effort: never changes the gate's decision, never raises."""
+    try:
+        if not env.get("OLLAMA_API_KEY"):
+            return
+        if not ollama_models.autoupdate_enabled(env):
+            print("[ollama models] auto-update off (IW_OLLAMA_MODEL_AUTOUPDATE=0) — "
+                  + ollama_models.summary(ollama_models.current_models()), flush=True)
+            return
+        models, notes = ollama_models.refresh(env["OLLAMA_API_KEY"])
+        print("[ollama models] today: " + ollama_models.summary(models), flush=True)
+        for n in notes:
+            print("[ollama models] " + n, flush=True)
+        if any(n.startswith("switched") for n in notes):
+            notify("INFO: newer Ollama model build in use — "
+                   + "; ".join(n for n in notes if n.startswith("switched")))
+    except Exception as e:  # noqa: BLE001
+        print(f"[ollama models] check failed ({type(e).__name__}) — keeping current models",
+              flush=True)
+
+
 def main() -> int:
     try:
         cfg = json.loads(Path(os.environ.get("IW_PREFLIGHT_CONFIG")
@@ -80,6 +102,7 @@ def main() -> int:
     except Exception:  # noqa: BLE001
         cfg = {}
     rc, msg, ping = decide(dict(os.environ), cfg, ollama_ledger.status())
+    refresh_models(dict(os.environ))
     if rc == EXIT_FALLBACK:
         print(f"[ollama gate] FALLBACK to OpenRouter — {msg}", flush=True)
         notify(f"WARN: Ollama not used today — {msg}. The run falls back to OpenRouter.")

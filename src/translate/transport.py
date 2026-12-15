@@ -38,7 +38,14 @@ from . import core
 
 # ---- transport tuning (verbatim from the validated driver_v3 / driver_v2) ----
 OLLAMA_HOST = "http://localhost:11434"
-OLLAMA_MODEL = "deepseek-v4.1-flash:1017-cloud"
+# Newest dated DeepSeek build, as resolved each morning by scripts/ollama_gate.py
+# (src/ollama_models.py; pin deepseek-v4.1-flash:1017 when no state exists). The
+# local daemon serves cloud models by name — no `ollama pull` needed.
+try:
+    from src import ollama_models as _ollama_models
+    OLLAMA_MODEL = _ollama_models.local_cloud_tag("deepseek-v4.1-flash")
+except Exception:  # noqa: BLE001 — the translation must never fail on model lookup
+    OLLAMA_MODEL = "deepseek-v4.1-flash:1017-cloud"
 OLLAMA_FALLBACK_MODEL = "deepseek-v4-pro:cloud"
 # USD per 1M tokens (input, output), ollama.com/pricing fetched 2026-12-14. Used only
 # for the spend ledger (src/ollama_ledger.py); cost_usd stays 0.0 = "no billed provider".
