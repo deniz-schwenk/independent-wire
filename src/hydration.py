@@ -105,6 +105,28 @@ _BOT_CHALLENGE_MARKERS: tuple[str, ...] = (
 
 # ---------- helpers ----------
 
+# Han ideographs (incl. extension A and compatibility forms) and Japanese kana.
+# Hangul is deliberately absent: Korean separates words with spaces.
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]")
+_CJK_CHARS_PER_WORD = 2
+
+
+def _count_words(text: str | None) -> int:
+    """Word count used for the ``partial`` threshold.
+
+    Chinese and Japanese do not put spaces between words, so ``split()`` sees a
+    whole article as a dozen "words" and every such page was classified
+    ``partial``. When most visible characters are CJK, two characters count as
+    one word; every other language keeps the plain whitespace count."""
+    if not text:
+        return 0
+    tokens = text.split()
+    visible = sum(len(t) for t in tokens)
+    if visible and len(_CJK_RE.findall(text)) * 2 > visible:
+        return visible // _CJK_CHARS_PER_WORD
+    return len(tokens)
+
+
 class _DomainRateLimiter:
     """Serialize requests per domain with a minimum interval between them."""
 
@@ -493,7 +515,7 @@ async def _hydrate_one(
         except Exception as exc:
             logger.warning("trafilatura error for %s: %s", url, exc)
             extracted = ""
-        word_count = len(extracted.split()) if extracted else 0
+        word_count = _count_words(extracted)
         if word_count >= partial_word_threshold:
             output["status"] = "success"
             output["extracted_text"] = extracted
@@ -551,7 +573,8 @@ async def hydrate_urls(
 
         - ``status`` (str): one of the seven values in ``STATUS_VALUES``.
         - ``extracted_text`` (str | None): trafilatura output when present.
-        - ``word_count`` (int): whitespace-split count of ``extracted_text``
+        - ``word_count`` (int): word count of ``extracted_text`` (whitespace split;
+          two characters per word for mostly-CJK text)
           (0 when no text was extracted).
         - ``error`` (str | None): short failure description, or ``None`` on
           success.
