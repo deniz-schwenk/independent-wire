@@ -63,6 +63,7 @@ from src.stages._helpers import (
 )
 from src.stages.run_stages import mirror_stage
 from src.url_canonical import canonical_url
+from src.missing_check import split_contradicted
 
 logger = logging.getLogger(__name__)
 
@@ -1834,6 +1835,38 @@ async def cleanup_stale_references(
             "merged_coverage_gaps": cleaned_gaps,
             "qa_divergences": cleaned_qa_divs,
         }
+    )
+
+
+# ---------------------------------------------------------------------------
+# 19c. strike_disproved_gaps
+# ---------------------------------------------------------------------------
+
+
+@topic_stage_def(
+    reads=("what_is_missing", "final_sources", "canonical_actors"),
+    writes=("what_is_missing",),
+)
+async def strike_disproved_gaps(
+    topic_bus: TopicBus, run_bus: RunBusReadOnly
+) -> TopicBus:
+    """Remove "What's missing" entries that the final source and actor lists
+    disprove. Deterministic; runs after prune + cleanup so it judges exactly
+    what is published. Rules: :mod:`src.missing_check`."""
+    what = topic_bus.what_is_missing
+    updates: dict[str, list[str]] = {}
+    for field in ("voices_missing", "topics_missing"):
+        kept, struck = split_contradicted(
+            getattr(what, field), topic_bus.final_sources, topic_bus.canonical_actors
+        )
+        updates[field] = kept
+        for entry, evidence in struck:
+            logger.info(
+                "strike_disproved_gaps: struck %s entry %r (present: %s)",
+                field, entry, evidence,
+            )
+    return topic_bus.model_copy(
+        update={"what_is_missing": what.model_copy(update=updates)}
     )
 
 

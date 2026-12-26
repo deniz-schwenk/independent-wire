@@ -62,7 +62,7 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
 
 ## §2 Pipeline I/O Map
 
-Hydrated is treated as canonical. Stages that run in only one variant are flagged inline. Per `src/runner/stage_lists.py`: production runs 8 run-stages + 24 topic-stages; hydrated runs 9 run-stages + 29 topic-stages. The runner appends `RenderStage` + `FinalizeRunStage` after both variants. `mirror_perspective_synced` runs once per topic in both variants. Stage names are listed in dispatch order (hydrated first, then the one production-only stage placed at its production position).
+Hydrated is treated as canonical. Stages that run in only one variant are flagged inline. Per `src/runner/stage_lists.py`: production runs 8 run-stages + 25 topic-stages; hydrated runs 9 run-stages + 30 topic-stages. The runner appends `RenderStage` + `FinalizeRunStage` after both variants. `mirror_perspective_synced` runs once per topic in both variants. Stage names are listed in dispatch order (hydrated first, then the one production-only stage placed at its production position).
 
 ### Run-stages
 

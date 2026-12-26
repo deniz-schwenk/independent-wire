@@ -56,6 +56,7 @@ from src.stages.topic_stages import (
     partition_canonical_actors_by_evidence,
     propagate_outlet_metadata,
     prune_unused_sources_and_clusters,
+    strike_disproved_gaps,
     renumber_sources,
 )
 
@@ -97,6 +98,7 @@ __all__ = [
     "pre_cluster_findings",
     "propagate_outlet_metadata",
     "prune_unused_sources_and_clusters",
+    "strike_disproved_gaps",
     "renumber_sources",
     "select_topics",
     "translate_findings_sidecar",

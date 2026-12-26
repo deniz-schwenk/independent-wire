@@ -110,8 +110,9 @@ def test_build_production_stages_returns_three_lists():
     assert run_stages, "run_stages should not be empty"
     assert topic_stages, "topic_stages should not be empty"
     assert post_run_stages == [], "production post_run_stages reserved for runner-built handlers"
-    assert len(topic_stages) == 24, (
-        f"expected 24 production topic-stages post Consolidator refactor "
+    assert len(topic_stages) == 25, (
+        f"expected 25 production topic-stages (24 post Consolidator refactor, "
+        f"plus strike_disproved_gaps) "
         f"(net -1 vs pre-refactor 25: removed validate_coverage_gaps_stage + "
         f"consolidate_missing_coverage, added ConsolidatorStage), got {len(topic_stages)}"
     )
@@ -121,8 +122,9 @@ def test_build_hydrated_stages_returns_three_lists():
     agents = _fake_agent_dict(_HYDRATED_AGENTS)
     run_stages, topic_stages, post_run_stages = build_hydrated_stages(agents)
     assert run_stages, "run_stages should not be empty"
-    assert len(topic_stages) == 29, (
-        f"expected 29 hydrated topic-stages post Consolidator refactor "
+    assert len(topic_stages) == 30, (
+        f"expected 30 hydrated topic-stages (29 post Consolidator refactor, "
+        f"plus strike_disproved_gaps) "
         f"(net -3 vs pre-refactor 32: removed PerspectiveSyncStage + "
         f"second mirror_perspective_synced + validate_coverage_gaps_stage + "
         f"consolidate_missing_coverage, added ConsolidatorStage), got "
