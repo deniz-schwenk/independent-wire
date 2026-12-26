@@ -11,6 +11,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
+from scripts import page_head
 from scripts import render_labels as RL
 
 
@@ -25,7 +26,7 @@ SITE_TAGLINE = "An independent newsroom — Open · Transparent · For everyone"
 
 # Read the small IW brand-mark SVG once at module load and inline it
 # into the footer. `<img src=...>` would render in an isolated browser
-# context that doesn't inherit Google Fonts, so the IW glyph would fall
+# context that doesn't inherit the page fonts, so the IW glyph would fall
 # back to system sans-serif. Inlining lets the SVG inherit Space Grotesk
 # from the host document. The XML processing instruction is stripped
 # because HTML5 doesn't accept PIs in the body.
@@ -200,6 +201,30 @@ def resolve_follow_up_links(reports_dir: Path) -> None:
         if new_content != content:
             html_path.write_text(new_content, encoding="utf-8")
             print(f"  Resolved follow-up link in {html_path.name}")
+
+
+def upgrade_reports(site_dir: Path, lang: str = "en", newest: str | None = None) -> int:
+    """Bring every report page of one edition to the current head (see ``page_head``).
+
+    An English page names its German edition when that file exists, or when the dossier is
+    from ``newest``: that translation runs right after this publish. Should it fail, the
+    next publish drops the reference again. Returns the number of changed pages.
+    """
+    de_reports = site_dir / "de" / "reports"
+    reports = de_reports if lang == "de" else site_dir / "reports"
+    changed = 0
+    for path in sorted(reports.glob("tp-*.html")):
+        tp_id = path.stem
+        has_de = (de_reports / path.name).is_file() or (
+            newest is not None and tp_id.startswith(f"tp-{newest}-"))
+        pair = (page_head.report_url(tp_id, "en"), page_head.report_url(tp_id, "de"))
+        content = path.read_text(encoding="utf-8")
+        new = page_head.upgrade_page(
+            content, page_head.report_url(tp_id, lang), pair if has_de else None)
+        if new != content:
+            path.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
 
 
 def _esc(text: str) -> str:
@@ -452,18 +477,19 @@ def build_index(all_meta: list[dict], reports_dir: Path | None = None,
     cards_html = _build_tiers(all_meta, reports_dir)
 
     og_image = f"{SITE_BASE}/assets/og-card.svg"
+    own_url = page_head.index_url(lang)
     _index_html = f"""<!DOCTYPE html>
 <html lang="{RL.html_lang()}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{SITE_TITLE}</title>
-<link rel="canonical" href="{SITE_BASE}/">
-<meta property="og:type" content="website">
+<link rel="canonical" href="{own_url}">
+{page_head.hreflang_links(page_head.index_url("en"), page_head.index_url("de"))}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE_TITLE}">
 <meta property="og:title" content="{SITE_TITLE}">
 <meta property="og:description" content="{SITE_TAGLINE}">
-<meta property="og:url" content="{SITE_BASE}/">
+<meta property="og:url" content="{own_url}">
 <meta property="og:image" content="{og_image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{SITE_TITLE}">
@@ -471,7 +497,7 @@ def build_index(all_meta: list[dict], reports_dir: Path | None = None,
 <meta name="twitter:image" content="{og_image}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+{page_head.FONT_LINK}
 <link rel="alternate" type="application/rss+xml" title="Independent Wire" href="/feed.xml">
 <style>
 :root {{
@@ -947,7 +973,7 @@ footer a {{
     <h1>Independent Wire</h1>
     <p class="tagline">An independent newsroom &mdash; Open &middot; Transparent &middot; For everyone</p>
   </div>
-  <div class="top-bar-right">{lang_switch}<button class="share-btn" data-url="{SITE_BASE}/" data-title="{SITE_TITLE}">Share</button></div>
+  <div class="top-bar-right">{lang_switch}<button class="share-btn" data-url="{own_url}" data-title="{SITE_TITLE}">Share</button></div>
 </header>
 
 <main>
@@ -1028,16 +1054,18 @@ STATIC_PAGES = ("about.html", "impressum.html", "privacy.html")
 
 
 def build_sitemap(all_meta: list[dict], site_dir: Path) -> str:
-    """Build a sitemaps.org-0.9 XML sitemap for the English edition.
+    """Build a sitemaps.org-0.9 XML sitemap for both editions.
 
     Covers the homepage, every published ``reports/{id}.html`` page, and the
     public static pages. ``all_meta`` is the same cutoff-filtered set the index
     and feed consume, so no pre-cutoff URL can leak in. Each report carries a
     ``<lastmod>`` from its publication date; the homepage's ``<lastmod>`` tracks
-    the newest dossier. DE / hreflang alternates are out of scope (see
-    TASK-SITEMAP-ROBOTS).
+    the newest dossier. German URLs follow their English counterpart and are listed only
+    when the file exists, so a new translation enters with the next publish.
     """
     urls: list[str] = []
+
+    de_dir = site_dir / "de"
 
     # Homepage — lastmod follows the newest published dossier, if any.
     if all_meta:
@@ -1048,14 +1076,24 @@ def build_sitemap(all_meta: list[dict], site_dir: Path) -> str:
         )
     else:
         urls.append(f"  <url>\n    <loc>{SITE_BASE}/</loc>\n  </url>")
+    if (de_dir / "index.html").is_file():
+        dates = [m["date"] for m in all_meta
+                 if (de_dir / "reports" / f"{m['id']}.html").is_file()]
+        lastmod = f"    <lastmod>{max(dates)}</lastmod>\n" if dates else ""
+        urls.append(
+            f"  <url>\n    <loc>{page_head.index_url('de')}</loc>\n{lastmod}  </url>")
 
     # Reports — newest first, each with its publication date as <lastmod>.
     for meta in sorted(all_meta, key=lambda x: (x["date"], x["id"]), reverse=True):
-        loc = f"{SITE_BASE}/reports/{xml_escape(meta['id'])}.html"
-        urls.append(
-            f"  <url>\n    <loc>{loc}</loc>\n"
-            f"    <lastmod>{meta['date']}</lastmod>\n  </url>"
-        )
+        langs = ["en"]
+        if (de_dir / "reports" / f"{meta['id']}.html").is_file():
+            langs.append("de")
+        for lang in langs:
+            loc = xml_escape(page_head.report_url(meta["id"], lang))
+            urls.append(
+                f"  <url>\n    <loc>{loc}</loc>\n"
+                f"    <lastmod>{meta['date']}</lastmod>\n  </url>"
+            )
 
     # Public static pages — only those present on disk, so every <loc> resolves.
     for page in STATIC_PAGES:
@@ -1214,6 +1252,10 @@ def main() -> None:
     # Step 2b: Resolve follow-up placeholders in copied HTML files
     resolve_follow_up_links(reports_dir)
 
+    # Step 2c: The copied files keep the template they were rendered with.
+    newest = max((m["date"] for m in all_meta), default=None)
+    print(f"  Updated the head of {upgrade_reports(site_dir, newest=newest)} page(s)")
+
     # Step 3: Generate index.html
     index_html = build_index(all_meta, reports_dir=reports_dir)
     index_path = site_dir / "index.html"
@@ -1227,7 +1269,7 @@ def main() -> None:
     print(f"  Generated {feed_path}")
 
     # Step 5: Generate sitemap.xml — machine-readable map of the published
-    # English pages for search-engine discovery.
+    # pages (both editions) for search-engine discovery.
     sitemap_xml = build_sitemap(all_meta, site_dir)
     sitemap_path = site_dir / "sitemap.xml"
     sitemap_path.write_text(sitemap_xml, encoding="utf-8")

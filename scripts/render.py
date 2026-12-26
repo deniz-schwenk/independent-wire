@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from scripts.evidence_terrain import render_evidence_terrain
+from scripts import page_head
 from scripts import render_labels as RL
 from src.region_buckets import get_buckets, lookup_region
 
@@ -21,7 +22,7 @@ SITE_BASE = "https://independent-wire.org"
 
 # Read the small IW brand-mark SVG once at module load and inline it
 # into the footer. Inlining (rather than `<img src=...>`) is required so
-# the SVG inherits the host document's Google Fonts (Space Grotesk /
+# the SVG inherits the host document's web fonts (Space Grotesk /
 # Space Mono); `<img>`-embedded SVGs render in an isolated browser
 # context that falls back to a system sans-serif. The XML processing
 # instruction is stripped because HTML5 doesn't accept PIs in the body.
@@ -748,10 +749,18 @@ def build_meta_tags(tp: dict) -> str:
     tp_id = tp.get("id", "")
     headline = article.get("headline", "Independent Wire")
     description = _truncate(article.get("summary", ""), 200)
-    canonical = f"{SITE_BASE}/reports/{tp_id}.html"
+    lang = RL.get_lang()
+    canonical = page_head.report_url(tp_id, lang)
+    # Every German page has an English original. The English page is rendered before its
+    # translation exists, so publish.py adds its hreflang lines.
+    alternates = (
+        page_head.hreflang_links(page_head.report_url(tp_id, "en"), canonical)
+        if lang == "de" else ""
+    )
     image = f"{SITE_BASE}/assets/og-card.svg"
     return (
         f'<link rel="canonical" href="{_esc(canonical)}">\n'
+        f'{alternates}'
         f'<meta property="og:type" content="article">\n'
         f'<meta property="og:site_name" content="Independent Wire">\n'
         f'<meta property="og:title" content="{_esc(headline)}">\n'
@@ -2467,7 +2476,7 @@ def render(tp: dict, lang: str = "en", lang_hrefs: dict | None = None) -> str:
     css = build_css()
     headline = tp.get("article", {}).get("headline", "Independent Wire")
     tp_id = tp.get("id", "")
-    canonical = f"{SITE_BASE}/reports/{tp_id}.html"
+    canonical = page_head.report_url(tp_id, lang)
 
     if lang_hrefs is None:
         if lang == "de":
@@ -2525,7 +2534,7 @@ def render(tp: dict, lang: str = "en", lang_hrefs: dict | None = None) -> str:
         f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">\n'
         f'<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">\n'
-        f'<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">\n'
+        f'{page_head.FONT_LINK}\n'
         f'<title>{_esc(headline)}</title>\n'
         f'{build_meta_tags(tp)}'
         f'<style>\n{css}</style>\n'
