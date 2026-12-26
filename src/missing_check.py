@@ -16,6 +16,10 @@ from __future__ import annotations
 import re
 from typing import Any, Optional
 
+# Outlets the state itself runs. "state_influenced" is private ownership under pressure,
+# which does not clearly disprove "state media are missing".
+_STATE_MEDIA = ("state_directed",)
+
 # country (canonical name in final_sources) -> adjectives / short names
 _DEMONYMS: dict[str, tuple[str, ...]] = {
     "Argentina": ("argentine", "argentinian"), "Austria": ("austrian",),
@@ -109,7 +113,7 @@ def _disproof(subject: str, sources: list[dict], actors: list[dict]) -> Optional
         hits = [s.get("outlet") or s.get("id") or "?" for s in sources
                 if s.get(key) == value
                 and (not state_only
-                     or str(s.get("editorial_independence") or "").startswith("state_"))]
+                     or s.get("editorial_independence") in _STATE_MEDIA)]
         return ", ".join(hits[:3]) if hits else None
 
     m = _LANG_SUBJECT.fullmatch(subject)

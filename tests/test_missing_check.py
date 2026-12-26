@@ -64,3 +64,11 @@ def test_stage_strikes_and_logs(caplog):
     assert out.what_is_missing.voices_missing == ["Israeli civil society"]
     assert out.what_is_missing.topics_missing == ["Cost"]
     assert "Hebrew-language media" in caplog.text
+
+
+def test_influenced_private_outlet_does_not_disprove_missing_state_media():
+    source = {"id": "src-001", "outlet": "Kommersant", "language": "ru", "country": "Russia",
+              "editorial_independence": "state_influenced"}
+    entry = "Russia-based and Russian state media voices"
+    assert contradiction(entry, [source], []) is None
+    assert contradiction(entry, [source | {"editorial_independence": "state_directed"}], [])
