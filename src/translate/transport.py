@@ -164,7 +164,11 @@ async def _call_llm(client, model, user, system, temperature, max_tokens, schema
     kwargs: dict = {"model": model, "messages": messages,
                     "temperature": temperature, "max_tokens": max_tokens}
     extra_body: dict = {}
-    if disable_thinking:
+    if disable_thinking and provider_order:
+        # OpenRouter ignores DeepSeek's own ``thinking`` switch; reasoning is only
+        # turned off through its ``reasoning`` block (same form as src/agent.py).
+        extra_body["reasoning"] = {"effort": "none"}
+    elif disable_thinking:
         extra_body["thinking"] = {"type": "disabled"}
     if provider_order:
         extra_body["provider"] = {"order": list(provider_order), "allow_fallbacks": False}
@@ -326,10 +330,10 @@ def build_chain(force_fail=None, dry_billed=False, ollama_host=OLLAMA_HOST, use_
                        tool_mode=True, strict=True, disable_thinking=True,
                        provider_order=None, schema=DE_BLOCK_TOOL_SCHEMA),
         BilledProvider("openrouter:deepseek", "openrouter", "deepseek/deepseek-v4-pro",
-                       tool_mode=False, strict=False, disable_thinking=False,
+                       tool_mode=False, strict=False, disable_thinking=True,
                        provider_order=["deepseek"], schema=DE_JSON_OBJECT),
         BilledProvider("openrouter:atlas-cloud", "openrouter", "deepseek/deepseek-v4-pro",
-                       tool_mode=False, strict=False, disable_thinking=False,
+                       tool_mode=False, strict=False, disable_thinking=True,
                        provider_order=["atlas-cloud"], schema=DE_JSON_OBJECT),
     ]
     return [_maybe_wrap(p, force_fail, dry_billed) for p in chain]
