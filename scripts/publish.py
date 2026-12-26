@@ -226,7 +226,7 @@ def build_card(meta: dict, index: int, reports_dir: Path | None = None) -> str:
     topic_num = f"TOPIC {index:02d} / {meta['id']}"
     follow_up_hint = ""
     follow_up = meta.get("follow_up")
-    if follow_up:
+    if follow_up and follow_up.get("previous_headline"):
         prev_headline = _esc(follow_up.get("previous_headline", ""))
         prev_date = follow_up.get("previous_date", "")
         prev_tp_id = follow_up.get("previous_tp_id", "")

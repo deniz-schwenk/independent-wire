@@ -565,6 +565,24 @@ def _attach_raw_data_from_curated(
         a["raw_data"] = {}
 
 
+_TP_ID_RE = re.compile(r"tp-\d{4}-\d{2}-\d{2}-\d{3}")
+
+
+def _clean_follow_up_id(value: Any) -> Optional[str]:
+    """Return the Editor's ``follow_up_to`` only when it is a real dossier id.
+
+    The model sometimes writes the *string* ``"null"`` instead of JSON null;
+    being truthy, it produced an empty "Follow-up to" box on the page."""
+    if not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if _TP_ID_RE.fullmatch(cleaned):
+        return cleaned
+    if cleaned.lower() not in ("", "null", "none"):
+        logger.warning("editor: ignoring malformed follow_up_to %r", value)
+    return None
+
+
 def _assign_ids_and_slugs(
     raw_assignments: list[dict], run_date: str
 ) -> list[dict]:
@@ -603,6 +621,7 @@ def _assign_ids_and_slugs(
     out: list[dict] = []
     for seq, entry in enumerate(survivors, start=1):
         a = entry["raw"]
+        follow_up_to = _clean_follow_up_id(a.get("follow_up_to"))
         title = a.get("title", "") or ""
         slug = _slugify(title) or "topic"
         out.append(
@@ -617,12 +636,15 @@ def _assign_ids_and_slugs(
                 "topic_slug": slug,
                 "selection_reason": a.get("selection_reason", ""),
                 "raw_data": a.get("raw_data", {}),
-                "follow_up_to": a.get("follow_up_to"),
-                "follow_up_reason": a.get("follow_up_reason"),
+                "follow_up_to": follow_up_to,
+                "follow_up_reason": (
+                    a.get("follow_up_reason") if follow_up_to else None
+                ),
             }
         )
     for entry in rejected:
         a = entry["raw"]
+        follow_up_to = _clean_follow_up_id(a.get("follow_up_to"))
         out.append(
             {
                 "id": "",
@@ -632,8 +654,10 @@ def _assign_ids_and_slugs(
                 "topic_slug": "",
                 "selection_reason": a.get("selection_reason", ""),
                 "raw_data": a.get("raw_data", {}),
-                "follow_up_to": a.get("follow_up_to"),
-                "follow_up_reason": a.get("follow_up_reason"),
+                "follow_up_to": follow_up_to,
+                "follow_up_reason": (
+                    a.get("follow_up_reason") if follow_up_to else None
+                ),
             }
         )
     return out

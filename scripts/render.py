@@ -795,6 +795,8 @@ def build_follow_up_ref(tp: dict) -> str:
     if not follow_up:
         return ""
     prev_headline = _esc(follow_up.get("previous_headline", ""))
+    if not prev_headline:
+        return ""   # nothing to point at (e.g. the editor wrote "null" as the id)
     prev_date = follow_up.get("previous_date", "")
     prev_tp_id = follow_up.get("previous_tp_id", "")
     formatted_date = _format_date(prev_date) if prev_date else ""
