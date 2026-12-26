@@ -76,6 +76,22 @@ def test_parse_handles_snippetless_entry():
     assert parsed == [{"title": "Title A", "url": "https://a.example/x", "content": ""}]
 
 
+def test_parse_keeps_multiline_snippets_complete():
+    long = "First line\nsecond line\n\n1. a numbered line in the text\n   indented\nlast"
+    items = [
+        {"title": "First", "url": "https://a.example/x", "content": long},
+        {"title": "Second", "url": "https://b.example/y", "content": "snip two"},
+    ]
+    assert ws._parse_result_block(_block("q", items)) == items
+
+
+def test_dedup_stage_does_not_cut_snippet_at_a_numbered_line():
+    from src.stages.topic_stages import _ENTRY_PATTERN
+    long = "First line\n1. a numbered line in the text\nlast"
+    block = _block("q", [{"title": "First", "url": "https://a.example/x", "content": long}])
+    assert [m.group(3).strip() for m in _ENTRY_PATTERN.finditer(block)] == [long]
+
+
 def test_parse_no_results_and_error_blocks_yield_empty():
     assert ws._parse_result_block("No results for: q") == []
     assert ws._parse_result_block("Error: Ollama search failed: boom") == []

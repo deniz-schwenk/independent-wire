@@ -372,10 +372,19 @@ def _normalize_url_key(url: str) -> str:
     return urlunsplit(("", host, path, query, ""))
 
 
+def _starts_entry(lines: list[str], i: int) -> bool:
+    """True when ``lines[i]`` is a numbered title directly followed by its URL."""
+    return bool(
+        _MERGE_ENTRY_RE.match(lines[i])
+        and i + 1 < len(lines)
+        and _MERGE_URL_RE.match(lines[i + 1])
+    )
+
+
 def _parse_result_block(text: str) -> list[dict[str, Any]]:
     """Inverse of :func:`_format_results`: a plain-text results block → items.
 
-    Handles the 2-line (no snippet) and 3-line (with snippet) entry shapes and
+    Handles entries without a snippet and with one of any number of lines, and
     yields ``{"title", "url", "content"}`` dicts. ``No results``/``Error``
     blocks contain no numbered entries and parse to ``[]`` — so a failed arm
     contributes nothing without special-casing."""
@@ -396,18 +405,22 @@ def _parse_result_block(text: str) -> list[dict[str, Any]]:
             continue
         title = m.group(1).strip()
         url = url_m.group(1).strip()
-        snippet = ""
+        snippet_lines: list[str] = []
         j = i + 2
-        # A snippet line is 3-space-indented, not itself a URL and not a new
-        # numbered entry (guards against a URL-less entry running together).
+        # A snippet starts on a 3-space-indented line that is not itself a URL.
+        # ``_format_results`` indents only that first line, so everything up to
+        # the next real entry (numbered title WITH a URL line below it) belongs
+        # to it. A numbered line without a URL is part of the text.
         if (
             j < n
             and lines[j].startswith("   ")
             and not _MERGE_URL_RE.match(lines[j])
-            and not _MERGE_ENTRY_RE.match(lines[j].strip())
+            and not _starts_entry(lines, j)
         ):
-            snippet = lines[j].strip()
-            j += 1
+            while j < n and not _starts_entry(lines, j):
+                snippet_lines.append(lines[j])
+                j += 1
+        snippet = "\n".join(snippet_lines).strip()
         items.append({"title": title, "url": url, "content": snippet})
         i = j
     return items

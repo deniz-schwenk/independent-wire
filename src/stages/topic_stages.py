@@ -2064,7 +2064,9 @@ import re as _re
 
 _URL_PATTERN = _re.compile(r"^\s{3}(https?://\S+)", _re.MULTILINE)
 _ENTRY_PATTERN = _re.compile(
-    r"^\d+\.\s+(.+)\n\s{3}(https?://\S+)\n\s{3}(.+?)(?=\n\d+\.\s|\nResults for:|\Z)",
+    r"^\d+\.\s+(.+)\n\s{3}(https?://\S+)\n\s{3}(.+?)"
+    # Next entry = numbered title WITH a URL line; a bare numbered line is snippet text.
+    r"(?=\n+\d+\.\s[^\n]*\n\s{3}https?://|\nResults for:|\Z)",
     _re.MULTILINE | _re.DOTALL,
 )
 
