@@ -3574,17 +3574,20 @@ class ResolveActorAliasesStage(_AgentStageBase):
         # union-find, applying first-source-wins (smaller numeric ID).
         alias_map = _resolve_canonical_groups(valid_ids, aliases_raw)
 
-        # Anonymous flag set: only IDs present in the input list count;
-        # anonymous IDs that get aliased away resolve to the canonical
-        # entry (the canonical entry inherits the flag).
+        # Anonymous flag set: only IDs present in the input list count, and
+        # only for the entry the resolver flagged. A flagged ID that is
+        # aliased away does NOT pass its flag on to the canonical entry.
         anon_canonical_ids: set[str] = set()
         for raw_id in anonymous_raw:
             if not isinstance(raw_id, str):
                 continue
             if raw_id not in valid_ids:
                 continue
-            canonical = alias_map.get(raw_id, raw_id)
-            anon_canonical_ids.add(canonical)
+            if raw_id in alias_map:
+                # "Kremlin spokesman" -> "Dmitry Peskov": the generic label was
+                # resolved to an actor, so it says nothing about that actor.
+                continue
+            anon_canonical_ids.add(raw_id)
 
         # Build canonical_actors[] in the same order as final_actors[].
         # Aliased entries are skipped; canonical entries absorb the

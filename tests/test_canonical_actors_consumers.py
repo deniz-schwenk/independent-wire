@@ -758,3 +758,15 @@ def test_resolver_agent_registration_carries_y_config():
     assert 'reasoning="low"' in fallback
     assert "max_tokens=16000," in fallback
     assert 'fallback_marker_key="resolve_actor_aliases_fallback_used"' in block
+
+
+def test_anonymous_flag_is_not_inherited_from_an_alias():
+    """"Kremlin spokesman" (flagged) -> "Dmitry Peskov" (named)."""
+    agent = _SequencedResolverAgent([AgentResult(
+        content="",
+        structured={"aliases": [{"alias_id": "actor-002", "canonical_id": "actor-001"}],
+                    "anonymous_flags": ["actor-002", "actor-003"]},
+        cost_usd=0.0, tokens_used=1, response_id="r", tool_calls=[])])
+    tb_after = _run(ResolveActorAliasesStage(agent), _make_resolver_tb(n_actors=4), _ro())
+    flags = {a["id"]: a["is_anonymous"] for a in tb_after.canonical_actors}
+    assert flags == {"actor-001": False, "actor-003": True, "actor-004": False}
