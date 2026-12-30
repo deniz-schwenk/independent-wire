@@ -23,7 +23,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from src.agent import Agent, AgentAPIError, AgentResult
+from src.agent import Agent, AgentAPIError, AgentError, AgentResult
 from src.editor_fallback import EditorWithFallback, output_is_schema_valid
 from src.runner.runner import _collect_agent_metrics
 from src.schemas import EDITOR_SCHEMA
@@ -93,7 +93,7 @@ async def test_primary_glm_request_body_exact(prompt_file):
     assert kw["max_tokens"] == 120000
     assert kw["extra_body"]["reasoning"] == {"effort": "xhigh"}
     assert kw["extra_body"]["provider"] == {
-        "order": ["baidu/fp8", "venice/fp8"],
+        "order": ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"],
         "allow_fallbacks": False,
         "quantizations": ["fp8"],
         "require_parameters": True,  # added by Agent for schema calls
@@ -345,7 +345,8 @@ def test_editor_output_schema_validity_gate():
 
 
 def test_glm_editor_routing_constant_is_fp8_and_fail_loud():
-    assert GLM_5_2_EDITOR_FP8_ROUTING["order"] == ["baidu/fp8", "venice/fp8"]
+    assert GLM_5_2_EDITOR_FP8_ROUTING["order"] == [
+        "streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"]
     assert GLM_5_2_EDITOR_FP8_ROUTING["allow_fallbacks"] is False
     assert GLM_5_2_EDITOR_FP8_ROUTING["quantizations"] == ["fp8"]
     assert all(t.endswith("/fp8") for t in GLM_5_2_EDITOR_FP8_ROUTING["order"])
@@ -379,3 +380,53 @@ def test_create_agents_editor_is_glm_with_cross_family_fallback(monkeypatch):
         assert editor.fallback._provider_routing == {
             "order": ["deepseek"], "allow_fallbacks": False}
         assert editor.fallback.output_schema == EDITOR_SCHEMA
+
+
+# --- an empty selection is a failure (2026-12-30) ------------------------------
+
+TOPICS = {"topics": [{"topic_id": "ct-1", "title": "T"}], "previous_coverage": []}
+REJECTED = {"assignments": [{**VALID_OUTPUT["assignments"][0], "priority": 0}]}
+
+
+def _editor(primary, fallback):
+    return EditorWithFallback(
+        primary=primary, fallback=fallback, output_schema=EDITOR_SCHEMA)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("empty", [{"assignments": []}, REJECTED])
+async def test_empty_primary_selection_triggers_the_fallback(empty):
+    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", empty))
+    fallback = _FakeAgent("other/model", result=_result("other/model", VALID_OUTPUT))
+    e = _editor(primary, fallback)
+    res = await e.run("msg", context=TOPICS)
+    assert res.structured == VALID_OUTPUT
+    assert e.last_fallback_used is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("answer", [
+    {"assignments": []}, {"topics": VALID_OUTPUT["assignments"]}, None])
+async def test_empty_fallback_selection_fails_loudly(answer):
+    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentError("429"))
+    fallback = _FakeAgent("other/model", result=_result("other/model", answer))
+    with pytest.raises(AgentError, match="no accepted topic"):
+        await _editor(primary, fallback).run("msg", context=TOPICS)
+
+
+@pytest.mark.asyncio
+async def test_bare_array_from_the_fallback_is_a_selection():
+    """The prompt shows a bare array and EditorStage accepts one."""
+    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentError("429"))
+    fallback = _FakeAgent("other/model", result=_result(
+        "other/model", VALID_OUTPUT["assignments"]))
+    res = await _editor(primary, fallback).run("msg", context=TOPICS)
+    assert res.structured == VALID_OUTPUT["assignments"]
+
+
+@pytest.mark.asyncio
+async def test_no_candidates_means_an_empty_selection_is_fine():
+    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", {"assignments": []}))
+    fallback = _FakeAgent("other/model")
+    await _editor(primary, fallback).run("msg", context={"topics": []})
+    assert fallback.run_calls == 0

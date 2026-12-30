@@ -13,26 +13,26 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
 | Agent | Primary (model · route) | Temp | Level | max_tokens | Fallback rung(s) |
 |---|---|---|---|---|---|
 | curator_topic_discovery | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | medium | 128000 | channel C @ medium |
-| editor | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `anthropic/claude-sonnet-5` (temp omitted, `{enabled, effort: high}`, 64000) |
-| researcher_hydrated_plan | `deepseek-v4-pro` · channel C (`deepseek_direct`) | omitted | low | 24000 | ① `deepseek/deepseek-v4-pro-0813` · OpenRouter pinned `deepseek` @ low, 24000 → ② `anthropic/claude-opus-4.6` (0.5, none, 16384) |
-| researcher_plan *(non-hydrated only)* | `anthropic/claude-opus-4.6` · OpenRouter, strict schema | 0.5 | none | 32000 (Agent default) | — |
+| editor | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| researcher_hydrated_plan | `deepseek-v4-pro` · channel C (`deepseek_direct`) | omitted | low | 24000 | ① `deepseek/deepseek-v4-pro-0813` · OpenRouter pinned `deepseek` @ low, 24000 → ② `z-ai/glm-5.4` · parasail/fp8, modal, crusoe, strict schema (temp omitted, low, 24000) |
+| researcher_plan *(non-hydrated only)* | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object | omitted | low | 24000 | — |
 | researcher_assemble | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | low | 128000 | channel C @ low |
 | resolve_actor_aliases | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | low | 16000 | channel C @ low |
 | hydration_aggregator_phase1 | `deepseek/deepseek-v4.1-flash` · channel A | 0.3 | medium | 160000 | channel C @ medium |
-| hydration_aggregator_phase2 | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `anthropic/claude-opus-4.6` (0.1, none, 32000) |
-| perspective | draft `z-ai/glm-5.3` (temp omitted, high, 40000) → verify `z-ai/glm-5.3-flash` (1.0 / top_p 0.95, high, 24000) · both Z.AI pin | see cell | high | see cell | `anthropic/claude-sonnet-5` (temp omitted, `{enabled, effort: high}`, 64000); verify is skipped when the fallback serves |
-| writer | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `anthropic/claude-opus-4.6` (0.3, none, 32000) |
-| qa_analyze | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `anthropic/claude-sonnet-5` (temp omitted, `{enabled: true}`, 64000) |
+| hydration_aggregator_phase2 | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| perspective | draft `z-ai/glm-5.3` (temp omitted, high, 40000) → verify `z-ai/glm-5.3-flash` (1.0 / top_p 0.95, high, 24000) · both Z.AI pin | see cell | high | see cell | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000); verify is skipped when the fallback serves |
+| writer | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| qa_analyze | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 | consolidator | `deepseek/deepseek-v4.1-flash` · channel A | 0.3 | minimal | 32000 | channel C @ minimal |
 | bias_language | composite, see below | — | — | — | per sub-agent |
 | ↳ bias_candidate_extractor | `deepseek/deepseek-v4.1-flash` · channel A, ×3 passes (+1 adaptive) | 0.8 | minimal | 32000 | channel C @ minimal |
-| ↳ bias_judge | `z-ai/glm-5.3` · Z.AI pin, ×2 votes | omitted | high | 32000 | `anthropic/claude-opus-4.6` (0.1, none, 32000) |
+| ↳ bias_judge | `z-ai/glm-5.3` · Z.AI pin, ×2 votes | omitted | high | 32000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 
 **Routes.**
 - **Channel A** is OpenRouter pinned to the vendor's own endpoint: `DEEPSEEK_NATIVE_ROUTING = {"order": ["deepseek"], "allow_fallbacks": false}`.
 - **Channel C** is `api.deepseek.com` direct (`provider="deepseek_direct"`) on the vendor's undated alias `deepseek-v4-flash`.
 - **Z.AI pin** is `{"order": ["z-ai"], "allow_fallbacks": false}`.
-- **GLM-5.2 fp8 pins** (editor and writer, each its own constant) are `order ["baidu/fp8", "ambient/fp8", "venice/fp8"]`, `allow_fallbacks: false`, `quantizations: ["fp8"]`.
+- **GLM-5.2 fp8 pins** (editor and writer, each its own constant) are `order ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"]` (since 2026-12-30), `allow_fallbacks: false`, `quantizations: ["fp8"]`.
 - `top_p` has no Agent parameter; it is sent via `extra_body_override={"top_p": 0.95}`.
 
 **The six flash stages** (curator_topic_discovery, researcher_assemble, resolve_actor_aliases, hydration_aggregator_phase1, consolidator, bias_candidate_extractor) run `FlashStageWithFallback` over `_flash_primary` / `_flash_transport_fallback` (TASK-FLASH-CHANNEL-PIN, 2026-09-18). That swapped the two rungs' roles:
@@ -158,7 +158,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::EditorStage`
-- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_EDITOR_FP8_ROUTING`, strict schema; one-shot fallback `anthropic/claude-sonnet-5` (temp omitted, reasoning `{enabled: true, effort: high}`, max_tokens 64000) via `EditorWithFallback`, marker `editor_fallback_used`
+- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_EDITOR_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `EditorWithFallback`, marker `editor_fallback_used`
 - **Params:** temp=0.3, reasoning=`xhigh`, max_tokens=120000
 - **Prompt:** `agents/editor/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `curator_topics`, `previous_coverage` — RunBus
@@ -215,7 +215,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::HydrationPhase2Stage`
-- **Model:** `z-ai/glm-5.3-flash` @ max, Z.AI pin `GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING` (since 2026-09-17, TASK-SWAP-FM-BUNDLE); one-shot fallback `anthropic/claude-opus-4.6` (temp 0.1, reasoning none, max_tokens 32000) via `HydrationPhase2WithFallback`, marker `hydration_phase2_fallback_used`
+- **Model:** `z-ai/glm-5.3-flash` @ max, Z.AI pin `GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING` (since 2026-09-17, TASK-SWAP-FM-BUNDLE); one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `HydrationPhase2WithFallback`, marker `hydration_phase2_fallback_used`
 - **Params:** temp=1.0, top_p=0.95 (via `extra_body_override`), reasoning=`max`, max_tokens=120000, `structured_output_mode=json_object`
 - **Prompt:** `agents/hydration_aggregator/PHASE2-SYSTEM.md` + `PHASE2-INSTRUCTIONS.md`
 - **Reads (Bus):** `editor_selected_topic`, `hydration_phase1_analyses`, `hydration_fetch_results` — TopicBus
@@ -235,7 +235,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::ResearcherHydratedPlanStage`
-- **Model:** `deepseek-v4-pro` on channel C (`deepseek_direct`) primary → `deepseek/deepseek-v4-pro-0813` on OpenRouter pinned `deepseek` → `anthropic/claude-opus-4.6` (temp 0.5, none, 16384), via `PlannerWithFallbackLadder` (`src/planner_fallback.py`), marker `planner_fallback_used`
+- **Model:** `deepseek-v4-pro` on channel C (`deepseek_direct`) primary → `deepseek/deepseek-v4-pro-0813` on OpenRouter pinned `deepseek` → `z-ai/glm-5.4` (temp omitted, low, 24000, strict schema), via `PlannerWithFallbackLadder` (`src/planner_fallback.py`), marker `planner_fallback_used`
 - **Params:** DeepSeek rungs: temp omitted, reasoning=`low`, max_tokens=24000, `structured_output_mode=json_object`
 - **Prompt:** `agents/researcher_hydrated/PLAN-SYSTEM.md` + `PLAN-INSTRUCTIONS.md`
 - **Reads (Bus):** `editor_selected_topic`, `hydration_pre_dossier` — TopicBus
@@ -248,7 +248,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::ResearcherPlanStage`
-- **Model:** `anthropic/claude-opus-4.6` (no fallback)
+- **Model:** `deepseek/deepseek-v4-pro-0813` @ low, `deepseek` pin (no fallback)
 - **Params:** temp=0.5, reasoning=none, max_tokens=32000 (Agent default)
 - **Prompt:** `agents/researcher/PLAN-SYSTEM.md` + `PLAN-INSTRUCTIONS.md`
 - **Reads (Bus):** `editor_selected_topic` — TopicBus
@@ -345,7 +345,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::PerspectiveStage`
-- **Model:** draft → verify chain `PerspectiveDraftVerifyChain` (`src/perspective_chain.py`, TASK-PERSPECTIVE-SWAP): draft `z-ai/glm-5.3` → verify `z-ai/glm-5.3-flash`, both on Z.AI pin `GLM_5_3_PERSPECTIVE_ZAI_ROUTING`; fallback `anthropic/claude-sonnet-5` (temp omitted, `{enabled: true, effort: high}`, 64000), marker `perspective_fallback_used`. `model_used` names the leg that authored the output.
+- **Model:** draft → verify chain `PerspectiveDraftVerifyChain` (`src/perspective_chain.py`, TASK-PERSPECTIVE-SWAP): draft `z-ai/glm-5.3` → verify `z-ai/glm-5.3-flash`, both on Z.AI pin `GLM_5_3_PERSPECTIVE_ZAI_ROUTING`; fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000), marker `perspective_fallback_used`. `model_used` names the leg that authored the output.
 - **Params:** draft temp omitted, reasoning=`high`, max_tokens=40000; verify temp=1.0 + top_p=0.95, reasoning=`high`, max_tokens=24000; both `structured_output_mode=json_object`
 - **Prompt:** draft + fallback `agents/perspective/SYSTEM.md` + `INSTRUCTIONS.md`; verify `agents/perspective_verify/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `editor_selected_topic`, `final_sources`, `canonical_actors_stated`, `canonical_actors_reported`, `canonical_actors_mentioned`, `merged_preliminary_divergences`, `merged_coverage_gaps` — TopicBus
@@ -373,7 +373,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::WriterStage`
-- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_WRITER_FP8_ROUTING`, strict schema; one-shot fallback `anthropic/claude-opus-4.6` (temp 0.3, none, 32000) via `WriterWithFallback`, marker `writer_fallback_used`
+- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_WRITER_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `WriterWithFallback`, marker `writer_fallback_used`
 - **Params:** temp=0.3, reasoning=`xhigh`, max_tokens=120000
 - **Prompt:** `agents/writer/SYSTEM.md` + `INSTRUCTIONS.md` (plus optional `FOLLOWUP.md` addendum when `editor_selected_topic.follow_up_to` is set)
 - **Reads (Bus):** `editor_selected_topic`, `final_sources`, `canonical_actors`, `perspective_clusters_synced`, `perspective_missing_positions`, `merged_coverage_gaps` — TopicBus
@@ -387,7 +387,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::QaAnalyzeStage`
-- **Model:** `z-ai/glm-5.3-flash` @ max, Z.AI pin `GLM_5_3_FLASH_QA_ZAI_ROUTING` (since 2026-09-17, TASK-SWAP-FM-BUNDLE); one-shot fallback `anthropic/claude-sonnet-5` (temp omitted, `{enabled: true}`, 64000) via `QaAnalyzeWithFallback`, marker `qa_fallback_used`
+- **Model:** `z-ai/glm-5.3-flash` @ max, Z.AI pin `GLM_5_3_FLASH_QA_ZAI_ROUTING` (since 2026-09-17, TASK-SWAP-FM-BUNDLE); one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `QaAnalyzeWithFallback`, marker `qa_fallback_used`
 - **Params:** temp=1.0, top_p=0.95 (via `extra_body_override`), reasoning=`max`, max_tokens=120000, `structured_output_mode=json_object`
 - **Prompt:** `agents/qa_analyze/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `writer_article`, `final_sources`, `perspective_clusters_synced`, `merged_preliminary_divergences` — TopicBus

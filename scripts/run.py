@@ -160,7 +160,7 @@ DEEPSEEK_NATIVE_ROUTING = {
 
 # --- GLM-5.2 fp8 pin for writer (TASK-WRITER-SWAP-GLM) -----------------------
 # The writer eval (docs/WRITER-STAGE-MODEL-EVAL-2026-07.md, FINAL section) ran
-# GLM-5.2 @ xhigh under exactly this pin — the same three fp8 providers verified
+# GLM-5.2 @ xhigh under an fp8 pin — the three fp8 providers then verified
 # for GLM strict structured outputs with >= the 120000 completion-budget floor
 # (docs/GLM-PROVIDER-VERIFICATION-2026-07.md). Kept as a separate named constant
 # so stages can diverge independently — which is exactly what happened: the qa
@@ -169,18 +169,36 @@ DEEPSEEK_NATIVE_ROUTING = {
 # glm-5.2 and keep theirs.
 # ``allow_fallbacks:false`` + ``quantizations:["fp8"]`` fail LOUD rather than
 # dropping to an unverified/fp4 provider.
+#
+# Provider list renewed 2026-12-30: the previous pin (Baidu, Venice) had served
+# neither stage on any day since at least 2026-12-24. Venice no longer offers
+# glm-5.2 and Baidu answered every call with 429, so each article and each
+# topic selection came from the fallback. The four below are, by OpenRouter's
+# endpoint listing of that day, the fp8 hosts with strict ``structured_outputs``
+# and an output limit of at least 120000 tokens, cheapest first. Listing only:
+# no call has been made against them yet. Comments: USD per 1M tokens
+# (input / output), output limit.
 GLM_5_2_WRITER_FP8_ROUTING = {
-    "order": ["baidu/fp8", "venice/fp8"],
+    "order": [
+        "streamlake/fp8",  # 0.61 / 1.93, 128000
+        "doubleword/fp8",  # 0.75 / 2.25, 131072
+        "alibaba/fp8",     # 0.97 / 3.04, 131072
+        "baseten/fp8",     # 1.40 / 4.40, 262144
+    ],
     "allow_fallbacks": False,
     "quantizations": ["fp8"],
 }
 
-# Editor GLM-5.2 fp8 pin (TASK-EDITOR-SWAP-GLM). Same three providers as the
-# writer pin — all re-probed under EDITOR_SCHEMA in the eval — but named
-# separately so a per-stage divergence never requires editing another stage's
-# routing.
+# Editor GLM-5.2 fp8 pin (TASK-EDITOR-SWAP-GLM). Same providers as the writer
+# pin, but named separately so a per-stage divergence never requires editing
+# another stage's routing.
 GLM_5_2_EDITOR_FP8_ROUTING = {
-    "order": ["baidu/fp8", "venice/fp8"],
+    "order": [
+        "streamlake/fp8",  # 0.61 / 1.93, 128000
+        "doubleword/fp8",  # 0.75 / 2.25, 131072
+        "alibaba/fp8",     # 0.97 / 3.04, 131072
+        "baseten/fp8",     # 1.40 / 4.40, 262144
+    ],
     "allow_fallbacks": False,
     "quantizations": ["fp8"],
 }

@@ -63,6 +63,22 @@ from src.qa_fallback import qa_output_is_schema_valid as output_is_schema_valid
 logger = logging.getLogger(__name__)
 
 
+def _selects_nothing(output: Any, context: Any) -> bool:
+    """True iff candidates went in and no accepted topic came out.
+
+    An empty list passes the schema, and an answer under another key unwraps to
+    an empty list in EditorStage; both would end the day without a dossier and
+    without a word. Priority 0 means rejected.
+    """
+    if not (isinstance(context, dict) and context.get("topics")):
+        return False
+    rows = output.get("assignments") if isinstance(output, dict) else output
+    return not any(
+        isinstance(r, dict) and str(r.get("priority") or 0) != "0"
+        for r in (rows if isinstance(rows, list) else [])
+    )
+
+
 class EditorWithFallback:
     """Primary GLM-5.2 editor with a one-shot cross-family model fallback.
 
@@ -148,6 +164,8 @@ class EditorWithFallback:
             self._account(result)
             if not output_is_schema_valid(result.structured, self.output_schema):
                 failure_reason = "final output not schema-valid (structured=None / malformed)"
+            elif _selects_nothing(result.structured, kwargs.get("context")):
+                failure_reason = "empty selection although there were candidates"
 
         if failure_reason is None:
             # Primary served a valid result — the common path.
@@ -177,4 +195,9 @@ class EditorWithFallback:
             fb.provider or "unknown",
             output_is_schema_valid(fb.structured, self.output_schema),
         )
+        if _selects_nothing(fb.structured, kwargs.get("context")):
+            raise AgentError(
+                "editor: primary and fallback both returned no accepted topic "
+                f"although there were candidates (primary: {failure_reason})"
+            )
         return fb

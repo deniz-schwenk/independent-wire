@@ -106,8 +106,7 @@ def test_writer_and_editor_stay_on_glm_5_2(agents):
         assert p.temperature != 1.0, stage
         # still on the third-party fp8 route, not the vendor endpoint
         assert p._provider_routing["quantizations"] == ["fp8"], stage
-        assert p._provider_routing["order"] == [
-            "baidu/fp8", "venice/fp8"], stage
+        assert p._provider_routing["order"] == ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"], stage
 
 
 def test_no_other_stage_moved_to_glm_5_3_flash(agents):
