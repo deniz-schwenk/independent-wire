@@ -330,7 +330,7 @@ async def test_draft_transport_failure_falls_back_to_sonnet_and_skips_verify(cap
     assert chain.last_verify_skipped is True
     assert chain.last_model_used == "anthropic/claude-sonnet-5"
     assert chain.extra_log_fields["perspective_verify_skip_reason"] == (
-        "sonnet_fallback_not_verified"
+        "model_fallback_not_verified"
     )
     assert "transport failure" in chain.extra_log_fields[
         "perspective_draft_failure_reason"
@@ -656,14 +656,26 @@ def test_create_agents_wires_the_chain(monkeypatch, factory_name):
     assert perspective.verify.structured_output_mode == "json_object"
     assert perspective.verify._extra_body_override == {"top_p": 0.95}
 
-    assert perspective.fallback.model == "anthropic/claude-sonnet-5"
+    repair = perspective.draft_repair                        # same weights, other hosts
+    assert repair.model == perspective.draft.model
+    assert repair.temperature is None
+    assert repair.max_tokens == 40000
+    assert repair.reasoning == "high"
+    assert repair.structured_output_mode == "json_object"
+    assert repair._provider_routing == {
+        "order": ["siliconflow/fp8", "sail-research/fp8", "sail-research/us"],
+        "allow_fallbacks": False, "quantizations": ["fp8"],
+    }
+    assert repair.system_prompt_path == perspective.draft.system_prompt_path
+    assert repair.instructions_path == perspective.draft.instructions_path
+
+    assert perspective.fallback.model == "deepseek/deepseek-v4-pro-0813"
     assert perspective.fallback.temperature is None
     assert perspective.fallback.max_tokens == 64000
-    assert perspective.fallback.reasoning == {"enabled": True, "effort": "high"}
-    assert perspective.fallback._provider_routing == {}      # Anthropic: no pin
-    assert perspective.fallback.structured_output_mode == "strict_schema"
+    assert perspective.fallback.reasoning == "high"
+    assert perspective.fallback.structured_output_mode == "json_object"
 
-    for agent in (perspective.draft, perspective.verify, perspective.fallback):
+    for agent in (perspective.draft, repair, perspective.verify, perspective.fallback):
         assert agent.output_schema == PERSPECTIVE_SCHEMA
 
 
@@ -843,3 +855,52 @@ async def test_the_row_shape_is_unchanged_for_existing_consumers():
         assert key in metrics, key
         assert not isinstance(metrics[key], list), key
     assert json.dumps(metrics)      # the row still serialises to the log
+
+
+# --- second attempt on other hosts (2026-12-30) -------------------------------
+
+
+def _chain_with_repair(draft, repair, verify, fallback):
+    return PerspectiveDraftVerifyChain(
+        draft=draft, verify=verify, fallback=fallback,
+        output_schema=PERSPECTIVE_SCHEMA, draft_repair=repair,
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("first", [
+    _result(None, cost=0.1, tokens=10),                      # empty body
+    AgentAPIError("z-ai 429", status_code=429),              # transport
+])
+async def test_second_attempt_runs_on_the_repair_agent_and_is_verified(first):
+    draft = _FakeAgent("z-ai/glm-5.3", first)
+    repair = _FakeAgent("z-ai/glm-5.3", _result(
+        DRAFT_OUTPUT, provider="SiliconFlow", cost=0.05, tokens=20))
+    verify = _FakeAgent("z-ai/glm-5.3-flash", _result(
+        VERIFIED_OUTPUT, model="z-ai/glm-5.3-flash", cost=0.01, tokens=5))
+    fallback = _FakeAgent("other/model")
+    chain = _chain_with_repair(draft, repair, verify, fallback)
+
+    res = await chain.run("draft this", context=CONTEXT)
+
+    assert res.structured == VERIFIED_OUTPUT
+    assert (len(draft.calls), len(repair.calls), len(verify.calls)) == (1, 1, 1)
+    assert fallback.calls == []
+    assert chain.last_provider_used == "SiliconFlow"
+    assert [(x["leg"], x["attempt"], x["ok"]) for x in chain.last_legs] == [
+        ("draft", 1, False), ("draft", 2, True), ("verify", 1, True)]
+
+
+@pytest.mark.asyncio
+async def test_failed_repair_escalates_once_to_the_other_family():
+    draft = _FakeAgent("z-ai/glm-5.3", _result(None))
+    repair = _FakeAgent("z-ai/glm-5.3", _result(None))
+    verify = _FakeAgent("z-ai/glm-5.3-flash")
+    fallback = _FakeAgent("other/model", _result(DRAFT_OUTPUT, model="other/model"))
+    chain = _chain_with_repair(draft, repair, verify, fallback)
+
+    await chain.run("draft this", context=CONTEXT)
+
+    assert (len(draft.calls), len(repair.calls), len(fallback.calls)) == (1, 1, 1)
+    assert verify.calls == []
+    assert chain.last_fallback_used is True

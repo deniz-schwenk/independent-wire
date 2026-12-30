@@ -48,19 +48,18 @@ verify pass emits the same object shape, so no schema or slot changes.
 **The fallback ladder is pre-registered** (owner brief, 2026-09-04) and has two
 rungs, which fire independently:
 
-(a) **Draft failure -> Sonnet-5, verify SKIPPED.** If the glm-5.3 draft fails,
-    the whole stage falls back to a single full Sonnet-5 call at the champion
-    operating point — the incumbent as it shipped. Its output is NOT verified:
-    the verify prompt exists to correct glm-5.3's attribution errors, and
-    Sonnet-5 is the configuration this stage ran in production for two months.
-    Marker: ``perspective_fallback_used=true``.
-
-    A SCHEMA-invalid draft first gets exactly ONE logged repair attempt (owner
-    refinement, 2026-09-04): a trivially repairable JSON glitch must not
-    escalate to the $1.00 model when a ~$0.12 re-roll usually clears it. A
-    TRANSPORT failure escalates immediately — Agent's retry loop has already
-    exhausted its attempts and ``allow_fallbacks: false`` leaves no other host,
-    so another identical call is latency without a hypothesis.
+(a) **Draft failure -> second attempt -> other model family, verify SKIPPED.**
+    A failed glm-5.3 draft gets exactly ONE logged second attempt. When
+    ``draft_repair`` is wired (production, since 2026-12-30) that attempt runs
+    the SAME weights on other hosts, for schema and transport failures alike:
+    the observed failure is an almost empty HTTP-200 body from the vendor
+    endpoint, which a re-roll on that same endpoint does not clear. Without
+    ``draft_repair`` only a schema-invalid draft is re-rolled, on the draft
+    agent itself. If the second attempt fails too, the stage falls back to a
+    single call on the ``fallback`` agent, an open-weight model of another
+    family (owner rule 2026-12-28: no Anthropic model in the pipeline). Its
+    output is NOT verified: the verify prompt exists to correct glm-5.3's
+    attribution errors. Marker: ``perspective_fallback_used=true``.
 
     *Interpretation, stated because the brief's wording is narrower than the
     code:* the brief says "draft transport failure". This implementation also
@@ -217,8 +216,12 @@ class PerspectiveDraftVerifyChain:
         fallback: Agent,
         output_schema: dict,
         name: str = "perspective",
+        draft_repair: Agent | None = None,
     ) -> None:
         self.draft = draft
+        # Second attempt of the draft. Same weights on other hosts when wired;
+        # ``None`` re-rolls the draft agent itself (schema failures only).
+        self.draft_repair = draft_repair
         self.verify = verify
         self.fallback = fallback
         self.output_schema = output_schema
@@ -262,8 +265,9 @@ class PerspectiveDraftVerifyChain:
         self.last_verify_skipped = False
         self.last_legs = []
         self.extra_log_fields = {}
-        for agent in (self.draft, self.verify, self.fallback):
-            agent.reset_call_metrics()
+        for agent in (self.draft, self.draft_repair, self.verify, self.fallback):
+            if agent is not None:
+                agent.reset_call_metrics()
 
     def _account(self, result: AgentResult) -> None:
         """Sum cost/tokens across every call the chain made, so a two-call run
@@ -359,28 +363,33 @@ class PerspectiveDraftVerifyChain:
         # the $1.00 model when a ~$0.12 re-roll usually clears it. This mirrors
         # rung (b)'s repair semantics exactly.
         #
-        # A TRANSPORT failure gets no repair here and escalates immediately:
-        # Agent's own retry loop has already exhausted its attempts against this
-        # endpoint, and `allow_fallbacks: false` means there is no other host to
-        # try, so a fourth identical call is latency without a hypothesis.
-        if draft_failure is not None and draft_kind == "schema":
+        # A TRANSPORT failure is repeated only when `draft_repair` names other
+        # hosts for the same weights. Without it there is no other host to try
+        # (`allow_fallbacks: false`), and Agent's own retry loop has already
+        # exhausted this endpoint, so the ladder escalates immediately.
+        draft_agent = self.draft
+        if draft_failure is not None and (
+            draft_kind == "schema" or self.draft_repair is not None
+        ):
+            draft_agent = self.draft_repair or self.draft
             logger.warning(
                 "perspective DRAFT repair: draft %s returned %s. Making exactly "
-                "one repair attempt before escalating to %s.",
+                "one repair attempt%s before escalating to %s.",
                 self.draft.model,
                 draft_failure,
+                " on other hosts" if self.draft_repair is not None else "",
                 self.fallback.model,
             )
             draft_result, draft_failure, draft_kind = await self._attempt(
-                self.draft, message, context=context, leg="draft", attempt=2, **kwargs
+                draft_agent, message, context=context, leg="draft", attempt=2, **kwargs
             )
             draft_attempts = 2
 
         if draft_failure is not None:
             logger.warning(
                 "perspective FALLBACK: draft %s failed — %s. Making exactly one "
-                "fallback attempt on %s, and SKIPPING the verify pass (the "
-                "fallback is the incumbent configuration as it shipped). "
+                "fallback attempt on %s, and SKIPPING the verify pass (it "
+                "exists to correct the draft model). "
                 "(This is the model fallback, not a silent substitution.)",
                 self.draft.model,
                 draft_failure,
@@ -396,7 +405,7 @@ class PerspectiveDraftVerifyChain:
             self.last_verify_skipped = True
             self.extra_log_fields = {
                 "perspective_verify_skipped": True,
-                "perspective_verify_skip_reason": "sonnet_fallback_not_verified",
+                "perspective_verify_skip_reason": "model_fallback_not_verified",
                 "perspective_draft_failure_reason": draft_failure,
                 "perspective_draft_failure_kind": draft_kind,
                 "perspective_draft_attempts": draft_attempts,
@@ -413,7 +422,7 @@ class PerspectiveDraftVerifyChain:
 
         assert draft_result is not None  # guaranteed: failure_reason was None
         draft_obj = draft_result.structured
-        self._served(draft_result, self.draft)
+        self._served(draft_result, draft_agent)
 
         # --- rung (b): the verify pass ------------------------------------
         # The draft goes into the context under `draft`, exactly as the T4

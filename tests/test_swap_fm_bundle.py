@@ -85,13 +85,11 @@ def test_the_pin_is_the_vendor_endpoint_with_no_filters(agents, stage):
 
 
 @pytest.mark.parametrize("stage,model,max_tokens", [
-    ("qa_analyze", "anthropic/claude-sonnet-5", 64000),
-    ("hydration_aggregator_phase2", "anthropic/claude-opus-4.6", 32000),
+    ("qa_analyze", "deepseek/deepseek-v4-pro-0813", 64000),
+    ("hydration_aggregator_phase2", "deepseek/deepseek-v4-pro-0813", 64000),
 ])
-def test_the_fallback_rungs_are_untouched(agents, stage, model, max_tokens):
-    """The swap moves the PRIMARY only. Both nets predate it and neither was
-    re-evaluated, so a change here would be an unmeasured config riding along
-    with a measured one."""
+def test_the_fallback_rungs_are_cross_family(agents, stage, model, max_tokens):
+    """GLM primaries fall back to DeepSeek (owner rule 2026-12-28)."""
     f = agents[stage].fallback
     assert f.model == model, stage
     assert f.max_tokens == max_tokens, stage

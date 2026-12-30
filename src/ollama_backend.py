@@ -122,6 +122,7 @@ MODEL_MAP: dict[str, tuple[str, Any]] = {
     "writer": (GLM_FLAGSHIP, None),            # xhigh -> max
     "writer_fallback": (DS_PRO, "high"),
     "perspective": (GLM_FLAGSHIP, None),       # high
+    "perspective_repair": (GLM_FLAGSHIP, None),  # high
     "perspective_verify": (GLM_FLASH, None),   # high
     "perspective_fallback": (DS_PRO, "high"),
     "bias_judge": (GLM_FLAGSHIP, None),        # high

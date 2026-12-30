@@ -27,6 +27,10 @@ Two invariants the task pins down:
 Schema validity is judged against the *live* ``QA_ANALYZE_SCHEMA`` object
 (passed in), not a hand-copied mirror, so the fallback trigger can never
 drift from the production schema.
+
+**Since 2026-12-30 the fallback model is ``deepseek/deepseek-v4-pro-0813``** at
+the vendor endpoint, json_object (owner rule: no Anthropic model in the pipeline). The
+evaluation notes above describe the rung as it was chosen in July.
 """
 
 from __future__ import annotations
@@ -117,7 +121,7 @@ def qa_output_is_schema_valid(obj: Any, schema: dict) -> bool:
 
 
 class QaAnalyzeWithFallback:
-    """Primary GLM-5.2 QA agent with a one-shot Sonnet-5 model fallback.
+    """Primary GLM-5.2 QA agent with a one-shot cross-family model fallback.
 
     Drop-in for ``agents["qa_analyze"]``: :class:`QaAnalyzeStage` only calls
     ``.run(...)`` and reads nothing else off the agent; the runner's metric
@@ -173,7 +177,7 @@ class QaAnalyzeWithFallback:
         self.last_tokens += result.tokens_used
 
     async def run(self, *args: Any, **kwargs: Any) -> AgentResult:
-        """Run the primary; fall back to Sonnet-5 exactly once on final failure.
+        """Run the primary; fall back to the other model family exactly once on final failure.
 
         Final failure = the primary raised after its built-in retries
         (transport failure across all pinned providers) OR returned an output

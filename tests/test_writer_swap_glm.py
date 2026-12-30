@@ -345,7 +345,7 @@ def test_glm_writer_routing_constant_is_fp8_and_fail_loud():
     assert all(t.endswith("/fp8") for t in GLM_5_2_WRITER_FP8_ROUTING["order"])
 
 
-def test_create_agents_writer_is_glm_with_opus46_fallback(monkeypatch):
+def test_create_agents_writer_is_glm_with_cross_family_fallback(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-key-for-unit-test")
     # create_agents() needs a DeepSeek key too since 2026-08-24: the three
     # flash stages run channel C (api.deepseek.com) as primary
@@ -364,11 +364,12 @@ def test_create_agents_writer_is_glm_with_opus46_fallback(monkeypatch):
         assert writer.primary.reasoning == "xhigh"
         assert writer.primary._provider_routing == GLM_5_2_WRITER_FP8_ROUTING
         assert writer.primary.output_schema == WRITER_SCHEMA
-        # fallback — the PRE-SWAP incumbent VERBATIM (Opus 4.6, NOT Sonnet-5)
-        assert writer.fallback.model == "anthropic/claude-opus-4.6"
-        assert writer.fallback.temperature == 0.3
-        assert writer.fallback.max_tokens == 32000       # Agent default (pre-swap value)
-        assert writer.fallback.reasoning == "none"
-        assert not writer.fallback._provider_routing      # no provider pin (== {}, as pre-swap)
+        # fallback — open weights, other model family (2026-12-30)
+        assert writer.fallback.model == "deepseek/deepseek-v4-pro-0813"
+        assert writer.fallback.temperature is None
+        assert writer.fallback.max_tokens == 64000
+        assert writer.fallback.reasoning == "high"
+        assert writer.fallback.structured_output_mode == "json_object"
+        assert writer.fallback._provider_routing == {
+            "order": ["deepseek"], "allow_fallbacks": False}
         assert writer.fallback.output_schema == WRITER_SCHEMA
-        assert "sonnet" not in writer.fallback.model.lower()  # deliberately not Sonnet-5

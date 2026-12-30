@@ -359,7 +359,7 @@ def test_glm_qa_routing_constant_is_the_vendor_endpoint_and_fail_loud():
     assert "quantizations" not in GLM_5_3_FLASH_QA_ZAI_ROUTING
 
 
-def test_create_agents_qa_is_glm_with_sonnet5_fallback(monkeypatch):
+def test_create_agents_qa_is_glm_with_cross_family_fallback(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-key-for-unit-test")
     # create_agents() needs a DeepSeek key too since 2026-08-24: the three
     # flash stages run channel C (api.deepseek.com) as primary
@@ -378,10 +378,12 @@ def test_create_agents_qa_is_glm_with_sonnet5_fallback(monkeypatch):
         assert qa.primary._provider_routing == GLM_5_3_FLASH_QA_ZAI_ROUTING
         assert qa.primary.output_schema == QA_ANALYZE_SCHEMA
         assert qa.primary.structured_output_mode == "json_object"
-        # the Sonnet-5 rung below is UNCHANGED by the swap
-        # fallback
-        assert qa.fallback.model == "anthropic/claude-sonnet-5"
+        # fallback — open weights, other model family (2026-12-30)
+        assert qa.fallback.model == "deepseek/deepseek-v4-pro-0813"
         assert qa.fallback.temperature is None
         assert qa.fallback.max_tokens == 64000
-        assert qa.fallback.reasoning == {"enabled": True}
+        assert qa.fallback.reasoning == "high"
+        assert qa.fallback.structured_output_mode == "json_object"
+        assert qa.fallback._provider_routing == {
+            "order": ["deepseek"], "allow_fallbacks": False}
         assert qa.fallback.output_schema == QA_ANALYZE_SCHEMA

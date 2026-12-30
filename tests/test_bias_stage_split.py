@@ -742,20 +742,17 @@ async def test_judge_request_body_exact(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_judge_fallback_request_body_is_the_preswap_judge_verbatim(
-        monkeypatch):
-    """The rung is the PRE-SWAP production judge, unchanged: Opus 4.6,
-    temperature 0.1, reasoning none, the Agent-default max_tokens the pre-swap
-    entry left unset, strict json_schema, no provider pin. If this body ever
-    drifts from the incumbent's, the fallback stops being a rollback path."""
+async def test_judge_fallback_request_body_exact(monkeypatch):
+    """The rung is DeepSeek V4 Pro at the vendor endpoint, json_object."""
     comp = _composite(monkeypatch)
     kw = await _captured_kwargs(comp.judge.fallback, output_schema=BIAS_JUDGE_SCHEMA)
-    assert kw["model"] == "anthropic/claude-opus-4.6"
-    assert kw["temperature"] == 0.1
-    assert kw["max_tokens"] == 32000                       # Agent default
-    assert kw["extra_body"]["reasoning"] == {"effort": "none"}
-    assert kw["extra_body"]["provider"] == {"require_parameters": True}  # no pin
-    assert kw["response_format"]["json_schema"]["schema"] == BIAS_JUDGE_SCHEMA
+    assert kw["model"] == "deepseek/deepseek-v4-pro-0813"
+    assert "temperature" not in kw
+    assert kw["max_tokens"] == 64000
+    assert kw["extra_body"]["reasoning"] == {"effort": "high"}
+    assert kw["extra_body"]["provider"] == {
+        "order": ["deepseek"], "allow_fallbacks": False}
+    assert kw["response_format"] == {"type": "json_object"}
 
 
 def test_create_agents_bias_is_composite_both_variants(monkeypatch):
@@ -779,7 +776,7 @@ def test_create_agents_bias_is_composite_both_variants(monkeypatch):
         assert bl.judge.temperature is None              # mirrors the primary
         assert bl.judge.reasoning == "high"
         assert bl.judge.fallback_marker_key == "bias_judge_fallback_used"
-        assert bl.judge.fallback.model == "anthropic/claude-opus-4.6"
+        assert bl.judge.fallback.model == "deepseek/deepseek-v4-pro-0813"
         # The composite's advertised schema still comes from the judge leg.
         assert bl.output_schema is bl.judge.output_schema
 

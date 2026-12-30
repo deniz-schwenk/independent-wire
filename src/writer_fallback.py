@@ -36,6 +36,10 @@ Schema validity is judged against the *live* ``WRITER_SCHEMA`` object (passed
 in) via the generic checker shared with the qa_analyze wrapper
 (:func:`src.qa_fallback.qa_output_is_schema_valid` — it reads whatever schema is
 handed in, so it validates the real production schema with no drift).
+
+**Since 2026-12-30 the fallback model is ``deepseek/deepseek-v4-pro-0813``** at
+the vendor endpoint, json_object (owner rule: no Anthropic model in the pipeline). The
+evaluation notes above describe the rung as it was chosen in July.
 """
 
 from __future__ import annotations
@@ -53,7 +57,7 @@ logger = logging.getLogger(__name__)
 
 
 class WriterWithFallback:
-    """Primary GLM-5.2 writer with a one-shot Opus-4.6 model fallback.
+    """Primary GLM-5.2 writer with a one-shot cross-family model fallback.
 
     Drop-in for ``agents["writer"]``: :class:`~src.agent_stages.WriterStage` only
     calls ``.run(...)`` and reads nothing else off the agent; the runner's metric
@@ -117,7 +121,7 @@ class WriterWithFallback:
         self.last_tokens += result.tokens_used
 
     async def run(self, *args: Any, **kwargs: Any) -> AgentResult:
-        """Run the primary; fall back to Opus-4.6 exactly once on final failure.
+        """Run the primary; fall back to the other model family exactly once on final failure.
 
         Final failure = the primary raised after its built-in retries (transport
         failure across all pinned providers) OR returned an output that is not

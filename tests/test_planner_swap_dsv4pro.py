@@ -165,7 +165,7 @@ async def test_both_deepseek_routes_failing_reaches_the_incumbent(caplog):
     assert out.structured == VALID
     assert i.run_calls == 1
     assert lad.last_fallback_used is True
-    assert lad.last_rung == "fallback_incumbent_opus"
+    assert lad.last_rung == "fallback_cross_family"
     assert lad.last_model_used == "anthropic/claude-opus-4.6"
     # loud, and explicitly named as a model substitution
     assert any("MODEL substitution" in r.message or "MODEL substitution" in r.getMessage()
@@ -276,11 +276,14 @@ def test_hydrated_planner_is_the_ladder_at_the_t5a_operating_point():
     assert routing["order"] == ["deepseek"]
     assert routing["allow_fallbacks"] is False
 
-    # rung 3 — the incumbent at its production operating point
-    assert lad.fallback_incumbent.model == "anthropic/claude-opus-4.6"
-    assert lad.fallback_incumbent.temperature == 0.5
-    assert lad.fallback_incumbent.max_tokens == 16384
-    assert lad.fallback_incumbent.reasoning == "none"
+    # rung 3 — the other model family
+    assert lad.fallback_incumbent.model == "z-ai/glm-5.4"
+    assert lad.fallback_incumbent.temperature is None
+    assert lad.fallback_incumbent.max_tokens == 24000
+    assert lad.fallback_incumbent.reasoning == "low"
+    assert lad.fallback_incumbent._provider_routing == {
+        "order": ["parasail/fp8", "modal", "crusoe"], "allow_fallbacks": False}
+    assert lad.fallback_incumbent.structured_output_mode == "strict_schema"
 
 
 def test_all_three_rungs_share_the_production_plan_prompt():
@@ -301,12 +304,12 @@ def test_neither_deepseek_rung_requests_strict_schema():
     assert lad.fallback_dated.structured_output_mode == "json_object"
 
 
-def test_non_hydrated_researcher_plan_is_untouched():
-    """Out of scope by the brief: that variant was never evaluated."""
+def test_non_hydrated_researcher_plan_runs_on_open_weights():
+    """Not used by the production runner, but the owner rule covers it."""
     from scripts.run import create_agents, create_agents_hydrated
     for factory in (create_agents, create_agents_hydrated):
         planner = factory()["researcher_plan"]
-        assert planner.model == "anthropic/claude-opus-4.6"
+        assert planner.model == "deepseek/deepseek-v4-pro-0813"
         assert planner.provider == "openrouter"
 
 

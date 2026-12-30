@@ -7,10 +7,9 @@ low``, and pre-registers a ladder the existing two-rung wrapper cannot express:
     rung 1  channel C   api.deepseek.com alias ``deepseek-v4-pro`` (= 0813)
     rung 2  channel A   OpenRouter dated ``deepseek/deepseek-v4-pro-0813``,
                         pinned ``order:["deepseek"], allow_fallbacks:false``
-    rung 3  incumbent   ``anthropic/claude-opus-4.6`` at the operating point it
-                        ran in production until this swap — the safety net, so
-                        a total DeepSeek outage degrades to the model this
-                        stage shipped with rather than failing the run.
+    rung 3  other       ``z-ai/glm-5.4`` on third-party hosts, strict schema
+                        (until 2026-12-30 the pre-swap incumbent; owner rule:
+                        no Anthropic model in the pipeline)
 
 WHY THIS IS NOT :class:`~src.flash_stage_fallback.FlashStageWithFallback`
 NESTED TWICE. Nesting type-checks and would run, but the outer wrapper
@@ -110,7 +109,7 @@ def planner_output_is_usable(structured: Any) -> bool:
 
 
 class PlannerWithFallbackLadder:
-    """``deepseek_direct`` primary, dated-OpenRouter rung, Opus-4.6 safety net.
+    """``deepseek_direct`` primary, dated-OpenRouter rung, GLM-5.4 safety net.
 
     Drop-in for the ``agents["researcher_hydrated_plan"]`` entry:
     :class:`~src.agent_stages.ResearcherHydratedPlanStage` only calls
@@ -235,7 +234,7 @@ class PlannerWithFallbackLadder:
 
         logger.error(
             "%s FALLBACK rung 3: BOTH DeepSeek routes failed (C: %s | A: %s). "
-            "Descending to the incumbent %s. This is a MODEL substitution — "
+            "Descending to the other model family, %s. This is a MODEL substitution — "
             "the plan will not come from the swapped-in planner.",
             self.name, first_failure, failure,
             self.fallback_incumbent.model,
@@ -245,11 +244,11 @@ class PlannerWithFallbackLadder:
         incumbent = await self.fallback_incumbent.run(*args, **kwargs)
         self._account(incumbent)
         logger.error(
-            "%s served by the INCUMBENT safety net: %s (provider=%s), "
+            "%s served by the cross-family safety net: %s (provider=%s), "
             "schema_valid=%s.",
             self.name, incumbent.model or self.fallback_incumbent.model,
             incumbent.provider or "unknown",
             planner_output_is_usable(incumbent.structured),
         )
         return self._succeed(incumbent, self.fallback_incumbent,
-                             "fallback_incumbent_opus", used_fallback=True)
+                             "fallback_cross_family", used_fallback=True)

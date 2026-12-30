@@ -351,7 +351,7 @@ def test_glm_editor_routing_constant_is_fp8_and_fail_loud():
     assert all(t.endswith("/fp8") for t in GLM_5_2_EDITOR_FP8_ROUTING["order"])
 
 
-def test_create_agents_editor_is_glm_with_sonnet5_fallback(monkeypatch):
+def test_create_agents_editor_is_glm_with_cross_family_fallback(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake-key-for-unit-test")
     # create_agents() needs a DeepSeek key too since 2026-08-24: the three
     # flash stages run channel C (api.deepseek.com) as primary
@@ -370,11 +370,12 @@ def test_create_agents_editor_is_glm_with_sonnet5_fallback(monkeypatch):
         assert editor.primary.reasoning == "xhigh"
         assert editor.primary._provider_routing == GLM_5_2_EDITOR_FP8_ROUTING
         assert editor.primary.output_schema == EDITOR_SCHEMA
-        # fallback — Sonnet-5 (the eval's 22/22 point), NOT the Opus-4.6 incumbent
-        assert editor.fallback.model == "anthropic/claude-sonnet-5"
-        assert editor.fallback.temperature is None       # omitted (5-family)
+        # fallback — open weights, other model family (2026-12-30)
+        assert editor.fallback.model == "deepseek/deepseek-v4-pro-0813"
+        assert editor.fallback.temperature is None
         assert editor.fallback.max_tokens == 64000
-        assert editor.fallback.reasoning == {"enabled": True, "effort": "high"}
-        assert not editor.fallback._provider_routing      # no provider pin (== {})
+        assert editor.fallback.reasoning == "high"
+        assert editor.fallback.structured_output_mode == "json_object"
+        assert editor.fallback._provider_routing == {
+            "order": ["deepseek"], "allow_fallbacks": False}
         assert editor.fallback.output_schema == EDITOR_SCHEMA
-        assert "opus" not in editor.fallback.model.lower()  # deliberately not the Opus-4.6 incumbent

@@ -390,18 +390,18 @@ The authoritative table, with max_tokens, routing constants and every fallback r
 | Agent | Model (route) | Temp | Level | Fallback | Notes |
 |-------|-------|---:|---|---|---|
 | curator_topic_discovery | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | medium | channel C (transport) | Only Curator-side LLM. RUN-LEVEL: final failure kills the run |
-| editor | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | sonnet-5 | TASK-EDITOR-SWAP-GLM; marker `editor_fallback_used` |
-| researcher_hydrated_plan | deepseek-v4-pro (channel C, `deepseek_direct`) | omitted | low | ① deepseek/deepseek-v4-pro-0813 (OpenRouter, pinned `deepseek`) ② opus-4.6 | `PlannerWithFallbackLadder`; marker `planner_fallback_used` |
-| researcher_plan *(non-hydrated only)* | anthropic/claude-opus-4.6 | 0.5 | none | — | Not used by the production runner |
+| editor | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-EDITOR-SWAP-GLM; marker `editor_fallback_used` |
+| researcher_hydrated_plan | deepseek-v4-pro (channel C, `deepseek_direct`) | omitted | low | ① deepseek/deepseek-v4-pro-0813 (OpenRouter, pinned `deepseek`) ② z-ai/glm-5.4 (strict) | `PlannerWithFallbackLadder`; marker `planner_fallback_used` |
+| researcher_plan *(non-hydrated only)* | deepseek/deepseek-v4-pro-0813 | omitted | low | — | Not used by the production runner |
 | researcher_assemble | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | low | channel C (transport) | |
 | resolve_actor_aliases | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | low | channel C (transport) | Empty-answer gate + merge-validation detector (below) |
 | hydration_aggregator_phase1 | deepseek/deepseek-v4.1-flash (channel A) | 0.3 | medium | channel C (transport) | Per-chunk extraction (parallel, chunked) |
-| hydration_aggregator_phase2 | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | opus-4.6 | Cross-corpus reducer (single call). TASK-SWAP-FM-BUNDLE; confirmed swap |
-| perspective | draft z-ai/glm-5.3 → verify z-ai/glm-5.3-flash (Z.AI pin) | omitted / 1.0, top_p 0.95 | high / high | sonnet-5 | `PerspectiveDraftVerifyChain`, TASK-PERSPECTIVE-SWAP; one logged repair of a schema-invalid draft; `model_used` names the authoring leg |
-| writer | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | opus-4.6 | TASK-WRITER-SWAP-GLM; marker `writer_fallback_used` |
-| qa_analyze | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | sonnet-5 | TASK-SWAP-FM-BUNDLE; cost-led swap (two failed pre-registered confirmations on record) |
+| hydration_aggregator_phase2 | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | Cross-corpus reducer (single call). TASK-SWAP-FM-BUNDLE; confirmed swap |
+| perspective | draft z-ai/glm-5.3 → verify z-ai/glm-5.3-flash (Z.AI pin) | omitted / 1.0, top_p 0.95 | high / high | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `PerspectiveDraftVerifyChain`, TASK-PERSPECTIVE-SWAP; one logged second attempt of the draft on SiliconFlow / Sail Research (same weights); `model_used` names the authoring leg |
+| writer | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-WRITER-SWAP-GLM; marker `writer_fallback_used` |
+| qa_analyze | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-SWAP-FM-BUNDLE; cost-led swap (two failed pre-registered confirmations on record) |
 | consolidator | deepseek/deepseek-v4.1-flash (channel A) | 0.3 | minimal | channel C (transport) | Post-QA: voices_missing + topics_missing |
-| bias_language | composite: extractor deepseek/deepseek-v4.1-flash ×3 (+1 adaptive) → judge z-ai/glm-5.3 ×2 | 0.8 / omitted | minimal / high | extractor: channel C; judge: opus-4.6 | `BiasComposite`: Python union (+ lexicon) and Python tier assignment. Judge on glm-5.3 since TASK-BIASJUDGE-SWAP |
+| bias_language | composite: extractor deepseek/deepseek-v4.1-flash ×3 (+1 adaptive) → judge z-ai/glm-5.3 ×2 | 0.8 / omitted | minimal / high | extractor: channel C; judge: deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `BiasComposite`: Python union (+ lexicon) and Python tier assignment. Judge on glm-5.3 since TASK-BIASJUDGE-SWAP |
 
 **Routes.**
 - **Channel A** is OpenRouter pinned to the vendor's own endpoint (`{"order": ["deepseek"], "allow_fallbacks": false}`).
@@ -412,7 +412,7 @@ The authoritative table, with max_tokens, routing constants and every fallback r
 - **Named substitution:** the primary is a named substitution. It states the vendor's current first-party build so `model_used` is checkable and cost is measured on every call; it is not backed by a per-stage quality eval.
 - **Transport fallback:** rung 2 is a transport fallback to the same vendor. Its alias is unverifiable, so no identity with the primary is claimed, and its calls are unpriced.
 
-**Migration pending:** All `anthropic/claude-opus-4.6` agents and rungs above are staged for simultaneous migration to `anthropic/claude-opus-4.7` as a single workstream (`WP-OPUS-4.7-MIGRATION`). Opus 4.7 removes `temperature`, `top_p`, `top_k` as supported parameters (returns 400 on any non-default value) and replaces discrete reasoning levels with `output_config.effort` (low / medium / high / xhigh / max, always active). This requires `src/agent.py` refactor plus per-agent effort-level evaluation before cutover — not a drop-in swap.
+**No Anthropic models.** Owner rule, 2026-12-28: every primary and every fallback runs on open weights. Fallback rungs cross the model family of the primary they protect (GLM → DeepSeek V4 Pro, DeepSeek → GLM-5.4). `tests/test_open_weight_models_only.py` enforces it.
 
 ---
 

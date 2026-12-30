@@ -243,6 +243,66 @@ GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING = {
 }
 
 
+# --- Cross-family fallback pins (open-weight models only) --------------------
+# Owner rule, 2026-12-28: no Anthropic model anywhere in the pipeline — the
+# project is open source, so every rung runs on open weights. Each rung crosses
+# the model family of the primary it protects, so a model- or vendor-specific
+# failure is not repeated: GLM primaries fall back to DeepSeek V4 Pro (0813),
+# DeepSeek primaries to GLM-5.4.
+#
+# DeepSeek V4 Pro stays on the vendor's own endpoint (DEEPSEEK_NATIVE_ROUTING):
+# tests/test_agent_provider_routing.py forbids third-party hosts for this model,
+# after quantized hosts produced fabrications. That endpoint has no strict
+# json_schema, so these rungs run ``json_object`` and the local schema check of
+# the wrappers applies, as for the planner. Not yet exercised per stage.
+
+# No ``quantizations`` filter: Modal and Crusoe report "unknown", and a filter
+# would drop them from the route. All three declare ``structured_outputs``.
+GLM_5_4_FALLBACK_ROUTING = {
+    "order": ["parasail/fp8", "modal", "crusoe"],
+    "allow_fallbacks": False,
+}
+
+# Second attempt of the perspective draft: the SAME open weights (glm-5.3, fp8)
+# on hosts other than Z.AI. The observed failure is an almost empty body from
+# the vendor endpoint, delivered as HTTP 200 — OpenRouter does not move on to
+# the next provider for that, so the retry has to name other hosts itself.
+# SiliconFlow has no strict json_schema, hence json_object on this leg too.
+GLM_5_3_PERSPECTIVE_REPAIR_ROUTING = {
+    "order": ["siliconflow/fp8", "sail-research/fp8", "sail-research/us"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp8"],
+}
+
+
+def _deepseek_pro_fallback(
+    *,
+    name: str,
+    system_prompt_path: str,
+    instructions_path: str,
+    output_schema: dict,
+    reasoning: str = "high",
+    max_tokens: int = 64000,
+) -> Agent:
+    """Cross-family rung for a GLM primary: DeepSeek V4 Pro (0813) at the
+    vendor endpoint, json_object. Temperature is omitted — the model ignores it
+    while thinking. Not backed by a per-stage quality eval."""
+    return Agent(
+        name=name,
+        model="deepseek/deepseek-v4-pro-0813",
+        system_prompt_path=system_prompt_path,
+        instructions_path=instructions_path,
+        tools=[],
+        temperature=None,
+        max_tokens=max_tokens,
+        provider="openrouter",
+        reasoning=reasoning,
+        provider_routing=DEEPSEEK_NATIVE_ROUTING,
+        output_schema=output_schema,
+        structured_output_mode="json_object",
+    )
+
+
 def setup_logging():
     logging.basicConfig(
         level=logging.INFO,
@@ -470,19 +530,10 @@ def create_agents() -> dict[str, Agent]:
         # EDITOR_SCHEMA at xhigh (55% first-attempt valid, 22/22 after retries),
         # and the editor runs once per day with no native fallback, so it is
         # wrapped in EditorWithFallback: primary GLM-5.2 (fp8-pinned), and exactly
-        # one Sonnet-5 fallback if GLM finally fails (transport across all pinned
-        # providers, or a schema-invalid/structured=None output) — loud, never
+        # one cross-family fallback if GLM finally fails (transport across all
+        # pinned providers, or a schema-invalid/structured=None output) — loud, never
         # silent (model_used/provider_used/editor_fallback_used in
-        # run_stage_log.jsonl). Sonnet-5 was the eval's 22/22 first-attempt arm
-        # and editorial #2 — a validated known-good safety net.
-        #
-        # ROLLBACK (single-edit revert to the pre-swap production editor):
-        #   "editor": Agent(
-        #       name="editor", model="anthropic/claude-opus-4.6",
-        #       system_prompt_path=str(agents_dir / "editor" / "SYSTEM.md"),
-        #       instructions_path=str(agents_dir / "editor" / "INSTRUCTIONS.md"),
-        #       tools=[], temperature=0.3, provider="openrouter",
-        #       reasoning="none", output_schema=EDITOR_SCHEMA),
+        # run_stage_log.jsonl).
         "editor": EditorWithFallback(
             primary=Agent(
                 name="editor",
@@ -497,35 +548,28 @@ def create_agents() -> dict[str, Agent]:
                 provider_routing=GLM_5_2_EDITOR_FP8_ROUTING,
                 output_schema=EDITOR_SCHEMA,
             ),
-            # 4th line of defence. Sonnet-5 (Claude 5 family): adaptive thinking
-            # via reasoning {enabled:true, effort:high} — the eval's exact 22/22
-            # first-attempt operating point — and NO temperature (the 5 family
-            # 400s on any non-default temperature). Deliberately Sonnet-5, not
-            # the pre-swap Opus-4.6 incumbent: Sonnet-5 is the validated
-            # known-good reliability net for this stage.
-            fallback=Agent(
+            # Cross-family rung on open weights, see _deepseek_pro_fallback.
+            fallback=_deepseek_pro_fallback(
                 name="editor_fallback",
-                model="anthropic/claude-sonnet-5",
                 system_prompt_path=str(agents_dir / "editor" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "editor" / "INSTRUCTIONS.md"),
-                tools=[],
-                temperature=None,
-                max_tokens=64000,
-                provider="openrouter",
-                reasoning={"enabled": True, "effort": "high"},
                 output_schema=EDITOR_SCHEMA,
             ),
             output_schema=EDITOR_SCHEMA,
         ),
         "researcher_plan": Agent(
             name="researcher_plan",
-            model="anthropic/claude-opus-4.6",
+            # Non-hydrated variant only, not used by the production runner.
+            model="deepseek/deepseek-v4-pro-0813",
             system_prompt_path=str(agents_dir / "researcher" / "PLAN-SYSTEM.md"),
             instructions_path=str(agents_dir / "researcher" / "PLAN-INSTRUCTIONS.md"),
             tools=[],
-            temperature=0.5,
+            temperature=None,
+            max_tokens=24000,
             provider="openrouter",
-            reasoning="none",
+            reasoning="low",
+            provider_routing=DEEPSEEK_NATIVE_ROUTING,
+            structured_output_mode="json_object",
             output_schema=RESEARCHER_PLAN_SCHEMA,
         ),
         # v4-flash-0731 since 2026-08-24 (TASK-FLASH-0731-SWAP); DeepSeek V4
@@ -642,15 +686,15 @@ def create_agents() -> dict[str, Agent]:
         # 10 785 for the verify, so 40 000 (2.06x) and 24 000 (2.23x) hold the
         # >=2x convention every other stage here uses. Both are well under the
         # 64 000 the eval ran at — a cap only binds on a runaway, and a runaway
-        # produces no usable output at any ceiling. A truncated DRAFT costs a
-        # Sonnet-5 fallback; a truncated VERIFY costs only the repair attempt and
+        # produces no usable output at any ceiling. A truncated DRAFT costs the
+        # second attempt; a truncated VERIFY costs only the repair attempt and
         # then ships the draft.
         #
         # Wrapped in PerspectiveDraftVerifyChain, whose ladder is pre-registered:
         #   (a) draft failure (transport after retries, OR schema-invalid) ->
-        #       ONE full single-call Sonnet-5 attempt at the champion operating
-        #       point, and the verify pass is SKIPPED (Sonnet-5 is the incumbent
-        #       as it shipped; the verify prompt exists to correct glm-5.3).
+        #       ONE second attempt on the same weights at other hosts, then ONE
+        #       single-call attempt on the cross-family model, whose output is
+        #       NOT verified (the verify prompt exists to correct glm-5.3).
         #       Marker perspective_fallback_used.
         #   (b) verify failure -> one logged repair, then ship the UNVERIFIED
         #       draft. Markers perspective_verify_skipped +
@@ -666,25 +710,6 @@ def create_agents() -> dict[str, Agent]:
         # PERSPECTIVE_SCHEMA and both bus slots are unchanged — the verify pass
         # emits the same object shape — so downstream deterministic enrichment
         # (enrich_perspective_clusters) is untouched.
-        #
-        # ROLLBACK (single-edit revert to the pre-swap Sonnet-5 perspective;
-        # PerspectiveWithFallback is still imported and tested for exactly this):
-        #   "perspective": PerspectiveWithFallback(
-        #       primary=Agent(
-        #           name="perspective", model="anthropic/claude-sonnet-5",
-        #           system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
-        #           instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
-        #           tools=[], temperature=None, max_tokens=64000,
-        #           provider="openrouter",
-        #           reasoning={"enabled": True, "effort": "high"},
-        #           output_schema=PERSPECTIVE_SCHEMA),
-        #       fallback=Agent(
-        #           name="perspective_fallback", model="anthropic/claude-opus-4.6",
-        #           system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
-        #           instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
-        #           tools=[], temperature=0.1, provider="openrouter",
-        #           reasoning="none", output_schema=PERSPECTIVE_SCHEMA),
-        #       output_schema=PERSPECTIVE_SCHEMA),
         "perspective": PerspectiveDraftVerifyChain(
             # Draft — glm-5.3 at the Phase-A operating point: reasoning `high`,
             # temperature AND top_p omitted entirely (the vendor documents
@@ -700,6 +725,22 @@ def create_agents() -> dict[str, Agent]:
                 max_tokens=40000,          # 2.06x worst observed (19 389)
                 provider="openrouter",
                 provider_routing=GLM_5_3_PERSPECTIVE_ZAI_ROUTING,
+                reasoning="high",
+                output_schema=PERSPECTIVE_SCHEMA,
+                structured_output_mode="json_object",
+            ),
+            # Second attempt — the same weights at the same operating point on
+            # other hosts, see GLM_5_3_PERSPECTIVE_REPAIR_ROUTING.
+            draft_repair=Agent(
+                name="perspective_repair",
+                model="z-ai/glm-5.3",
+                system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
+                instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
+                tools=[],
+                temperature=None,
+                max_tokens=40000,
+                provider="openrouter",
+                provider_routing=GLM_5_3_PERSPECTIVE_REPAIR_ROUTING,
                 reasoning="high",
                 output_schema=PERSPECTIVE_SCHEMA,
                 structured_output_mode="json_object",
@@ -724,22 +765,12 @@ def create_agents() -> dict[str, Agent]:
                 output_schema=PERSPECTIVE_SCHEMA,
                 structured_output_mode="json_object",
             ),
-            # Safety net — the PRE-SWAP production perspective VERBATIM: the
-            # Sonnet-5 champion at its own operating point (temperature omitted,
-            # reasoning {enabled, effort:"high"}, max_tokens 64000, no provider
-            # pin, strict json_schema), on the UNCHANGED draft prompts. Its
-            # output is never verified. Only the name differs, for log clarity.
-            fallback=Agent(
+            # Safety net — the other model family. Its output is never verified (the
+            # verify prompt exists to correct glm-5.3), see _deepseek_pro_fallback.
+            fallback=_deepseek_pro_fallback(
                 name="perspective_fallback",
-                model="anthropic/claude-sonnet-5",
                 system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
-                tools=[],
-                # 5-family rejects non-default temperature -> omit it entirely.
-                temperature=None,
-                max_tokens=64000,
-                provider="openrouter",
-                reasoning={"enabled": True, "effort": "high"},
                 output_schema=PERSPECTIVE_SCHEMA,
             ),
             output_schema=PERSPECTIVE_SCHEMA,
@@ -753,20 +784,6 @@ def create_agents() -> dict[str, Agent]:
         # (fp8-pinned), and exactly ONE fallback attempt if GLM finally fails
         # (transport across all pinned providers after retries, OR schema-
         # invalid/truncated output) — loud, never silent.
-        #
-        # Deliberate difference from qa_analyze: the writer fallback is the
-        # PRE-SWAP incumbent (Opus 4.6, reasoning=none), NOT Sonnet-5. Sonnet-5's
-        # citation hygiene proved unstable twice in the eval (empty sources[]
-        # with inline cites on 1/3 of the completion window), so it is not a safe
-        # last resort for the writer.
-        #
-        # ROLLBACK (single revert): replace this whole entry with the incumbent
-        #   "writer": Agent(
-        #       name="writer", model="anthropic/claude-opus-4.6",
-        #       system_prompt_path=str(agents_dir / "writer" / "SYSTEM.md"),
-        #       instructions_path=str(agents_dir / "writer" / "INSTRUCTIONS.md"),
-        #       tools=[], temperature=0.3, provider="openrouter",
-        #       reasoning="none", output_schema=WRITER_SCHEMA),
         "writer": WriterWithFallback(
             primary=Agent(
                 name="writer",
@@ -781,19 +798,11 @@ def create_agents() -> dict[str, Agent]:
                 provider_routing=GLM_5_2_WRITER_FP8_ROUTING,
                 output_schema=WRITER_SCHEMA,
             ),
-            # 4th line of defence — the PRE-SWAP production writer VERBATIM:
-            # Opus 4.6, temperature 0.3, reasoning="none", the current default
-            # max_tokens (32000, unset on the pre-swap entry), same prompts +
-            # WRITER_SCHEMA. Only the name differs (for log/metric clarity).
-            fallback=Agent(
+            # Cross-family rung on open weights, see _deepseek_pro_fallback.
+            fallback=_deepseek_pro_fallback(
                 name="writer_fallback",
-                model="anthropic/claude-opus-4.6",
                 system_prompt_path=str(agents_dir / "writer" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "writer" / "INSTRUCTIONS.md"),
-                tools=[],
-                temperature=0.3,
-                provider="openrouter",
-                reasoning="none",
                 output_schema=WRITER_SCHEMA,
             ),
             output_schema=WRITER_SCHEMA,
@@ -803,15 +812,8 @@ def create_agents() -> dict[str, Agent]:
         # incumbent 19/21, 1 vs 11 confirmed fabrications, plays at the golden
         # ceiling — docs/QA-STAGE-MODEL-EVAL-SHADOW-BACKFILL.md v2). Wrapped in
         # QaAnalyzeWithFallback: primary GLM-5.2 (fp8-pinned), and exactly one
-        # Sonnet-5 fallback if GLM finally fails (transport across all pinned
+        # cross-family fallback if GLM finally fails (transport across all pinned
         # providers, or schema-invalid/truncated output) — loud, never silent.
-        #
-        # ROLLBACK (single revert): replace this whole entry with the incumbent
-        #   "qa_analyze": Agent(
-        #       name="qa_analyze", model="anthropic/claude-sonnet-4.6",
-        #       system_prompt_path=..., instructions_path=..., tools=[],
-        #       temperature=0.1, max_tokens=64000, provider="openrouter",
-        #       reasoning="none", output_schema=QA_ANALYZE_SCHEMA),
         "qa_analyze": QaAnalyzeWithFallback(
             # glm-5.3-flash @ max since TASK-SWAP-FM-BUNDLE (2026-09-16).
             #
@@ -848,19 +850,11 @@ def create_agents() -> dict[str, Agent]:
                 output_schema=QA_ANALYZE_SCHEMA,
                 structured_output_mode="json_object",
             ),
-            # 4th line of defence. Sonnet-5 (Claude 5 family): adaptive thinking
-            # via reasoning.enabled=true (effort:none would be a no-op), and NO
-            # temperature — the 4.7/5 family 400s on any non-default temperature.
-            fallback=Agent(
+            # Cross-family rung on open weights, see _deepseek_pro_fallback.
+            fallback=_deepseek_pro_fallback(
                 name="qa_analyze_fallback",
-                model="anthropic/claude-sonnet-5",
                 system_prompt_path=str(agents_dir / "qa_analyze" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "qa_analyze" / "INSTRUCTIONS.md"),
-                tools=[],
-                temperature=None,
-                max_tokens=64000,
-                provider="openrouter",
-                reasoning={"enabled": True},
                 output_schema=QA_ANALYZE_SCHEMA,
             ),
             output_schema=QA_ANALYZE_SCHEMA,
@@ -878,7 +872,7 @@ def create_agents() -> dict[str, Agent]:
         #     channel C primary + channel A one-shot fallback,
         #     max_tokens 32 000 (caps.json bias_extractor@minimal).
         #   Phase B: glm-5.3 @ high since 2026-09-08 (TASK-BIASJUDGE-SWAP),
-        #     temperature omitted, json_object, one-shot Opus-4.6 rung on
+        #     temperature omitted, json_object, one-shot DeepSeek V4 Pro rung on
         #     failure; opus-4.6 @ temp 0.1 / reasoning none before that. Closed
         #     per-candidate judgment (BIAS_JUDGE_SCHEMA field order is
         #     load-bearing).
@@ -965,14 +959,6 @@ def create_agents() -> dict[str, Agent]:
             # field order stays load-bearing: the explanation precedes the
             # verdict, and Phase 0-light re-verified declaration order on the
             # wire for this model (0 violations).
-            #
-            # ROLLBACK (single-edit revert to the incumbent):
-            #   judge=Agent(
-            #       name="bias_judge", model="anthropic/claude-opus-4.6",
-            #       system_prompt_path=str(agents_dir / "bias_judge" / "SYSTEM.md"),
-            #       instructions_path=str(agents_dir / "bias_judge" / "INSTRUCTIONS.md"),
-            #       tools=[], temperature=0.1, provider="openrouter",
-            #       reasoning="none", output_schema=BIAS_JUDGE_SCHEMA),
             judge=FlashStageWithFallback(
                 primary=Agent(
                     name="bias_judge",
@@ -993,21 +979,12 @@ def create_agents() -> dict[str, Agent]:
                 # Rung, never a shadow (owner directive: no parallel running).
                 # Fires only after the primary has finally failed — transport
                 # across the pin, or an output the local schema check rejects
-                # after Agent's own parse repair. The PRE-SWAP production judge
-                # VERBATIM: Opus 4.6, temperature 0.1, reasoning "none", the
-                # default max_tokens the pre-swap entry left unset, same
-                # prompts, same schema. Only the name differs, for log clarity.
-                fallback=Agent(
+                # after Agent's own parse repair. Cross-family on open weights, see
+                # _deepseek_pro_fallback.
+                fallback=_deepseek_pro_fallback(
                     name="bias_judge_fallback",
-                    model="anthropic/claude-opus-4.6",
-                    system_prompt_path=str(
-                        agents_dir / "bias_judge" / "SYSTEM.md"),
-                    instructions_path=str(
-                        agents_dir / "bias_judge" / "INSTRUCTIONS.md"),
-                    tools=[],
-                    temperature=0.1,
-                    provider="openrouter",
-                    reasoning="none",
+                    system_prompt_path=str(agents_dir / "bias_judge" / "SYSTEM.md"),
+                    instructions_path=str(agents_dir / "bias_judge" / "INSTRUCTIONS.md"),
                     output_schema=BIAS_JUDGE_SCHEMA,
                 ),
                 output_schema=BIAS_JUDGE_SCHEMA,
@@ -1153,19 +1130,19 @@ def create_agents_hydrated() -> dict[str, Agent]:
                 # out of its own route (404).
                 structured_output_mode="json_object",
             ),
-            # Rung 3 — the incumbent as safety net, at the operating point it
-            # ran in production up to this swap. Reached only when BOTH
-            # DeepSeek routes fail, and loud when it is.
+            # Rung 3 — the other model family (GLM-5.4) as safety net. Reached
+            # only when BOTH DeepSeek routes fail, and loud when it is.
             fallback_incumbent=Agent(
                 name="researcher_hydrated_plan_incumbent",
-                model="anthropic/claude-opus-4.6",
+                model="z-ai/glm-5.4",
                 system_prompt_path=str(agents_dir / "researcher_hydrated" / "PLAN-SYSTEM.md"),
                 instructions_path=str(agents_dir / "researcher_hydrated" / "PLAN-INSTRUCTIONS.md"),
                 tools=[],
-                temperature=0.5,
-                max_tokens=16384,
+                temperature=None,
+                max_tokens=24000,
                 provider="openrouter",
-                reasoning="none",
+                reasoning="low",
+                provider_routing=GLM_5_4_FALLBACK_ROUTING,
                 output_schema=RESEARCHER_PLAN_SCHEMA,
             ),
             output_schema=RESEARCHER_PLAN_SCHEMA,
@@ -1235,19 +1212,6 @@ def create_agents_hydrated() -> dict[str, Agent]:
         # pinned providers after retries, OR schema-invalid/structured=None
         # output) — loud, never silent (model_used/provider_used/
         # hydration_phase2_fallback_used in run_stage_log.jsonl).
-        #
-        # The fallback is the PRE-SWAP production incumbent VERBATIM (Opus 4.6,
-        # temperature 0.1, reasoning=none, max_tokens 32000), so the worst case
-        # degrades to the exact prior behaviour — same rationale as the writer swap.
-        #
-        # ROLLBACK (single-edit revert to the pre-swap production reducer):
-        #   "hydration_aggregator_phase2": Agent(
-        #       name="hydration_aggregator_phase2",
-        #       model="anthropic/claude-opus-4.6",
-        #       system_prompt_path=str(agents_dir / "hydration_aggregator" / "PHASE2-SYSTEM.md"),
-        #       instructions_path=str(agents_dir / "hydration_aggregator" / "PHASE2-INSTRUCTIONS.md"),
-        #       tools=[], temperature=0.1, max_tokens=32000, provider="openrouter",
-        #       reasoning="none", output_schema=HYDRATION_PHASE2_SCHEMA),
         "hydration_aggregator_phase2": HydrationPhase2WithFallback(
             # glm-5.3-flash @ max since TASK-SWAP-FM-BUNDLE (2026-09-16).
             #
@@ -1277,20 +1241,11 @@ def create_agents_hydrated() -> dict[str, Agent]:
                 output_schema=HYDRATION_PHASE2_SCHEMA,
                 structured_output_mode="json_object",
             ),
-            # 4th line of defence — the PRE-SWAP production reducer VERBATIM:
-            # Opus 4.6, temperature 0.1, reasoning="none", max_tokens 32000, same
-            # PHASE2 prompts + HYDRATION_PHASE2_SCHEMA. Only the name differs (for
-            # log/metric clarity).
-            fallback=Agent(
+            # Cross-family rung on open weights, see _deepseek_pro_fallback.
+            fallback=_deepseek_pro_fallback(
                 name="hydration_aggregator_phase2_fallback",
-                model="anthropic/claude-opus-4.6",
                 system_prompt_path=str(agents_dir / "hydration_aggregator" / "PHASE2-SYSTEM.md"),
                 instructions_path=str(agents_dir / "hydration_aggregator" / "PHASE2-INSTRUCTIONS.md"),
-                tools=[],
-                temperature=0.1,
-                max_tokens=32000,
-                provider="openrouter",
-                reasoning="none",
                 output_schema=HYDRATION_PHASE2_SCHEMA,
             ),
             output_schema=HYDRATION_PHASE2_SCHEMA,
