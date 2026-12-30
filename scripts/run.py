@@ -158,56 +158,76 @@ DEEPSEEK_NATIVE_ROUTING = {
 #
 # The values are set inline at each of the three registrations below.
 
-# --- GLM-5.2 fp8 pin for writer (TASK-WRITER-SWAP-GLM) -----------------------
-# The writer eval (docs/WRITER-STAGE-MODEL-EVAL-2026-07.md, FINAL section) ran
-# GLM-5.2 @ xhigh under an fp8 pin — the three fp8 providers then verified
-# for GLM strict structured outputs with >= the 120000 completion-budget floor
-# (docs/GLM-PROVIDER-VERIFICATION-2026-07.md). Kept as a separate named constant
-# so stages can diverge independently — which is exactly what happened: the qa
-# and hydration-phase-2 pins that used to sit beside this one are gone with
-# their glm-5.2 primaries (TASK-SWAP-FM-BUNDLE). Writer and editor stay on
-# glm-5.2 and keep theirs.
-# ``allow_fallbacks:false`` + ``quantizations:["fp8"]`` fail LOUD rather than
-# dropping to an unverified/fp4 provider.
+# --- GLM-5.4 fp8 pins (editor, writer, perspective, bias judge) ---------------
+# Owner rule: the newest model of a family. glm-5.4 (listed 2026-12-02) replaces
+# glm-5.2 in editor and writer and glm-5.3 in the perspective draft and the bias
+# judge, as the Ollama map (src/ollama_backend.py) has done since it was built.
+# The per-stage evals cited at the registrations were run on the older models;
+# there is none for glm-5.4 yet.
 #
-# Provider list renewed 2026-12-30: the previous pin (Baidu, Venice) had served
-# neither stage on any day since at least 2026-12-24. Venice no longer offers
-# glm-5.2 and Baidu answered every call with 429, so each article and each
-# topic selection came from the fallback. The four below are, by OpenRouter's
-# endpoint listing of that day, the fp8 hosts with strict ``structured_outputs``
-# and an output limit of at least 120000 tokens, cheapest first. Listing only:
-# no call has been made against them yet. Comments: USD per 1M tokens
-# (input / output), output limit.
-GLM_5_2_WRITER_FP8_ROUTING = {
+# Hosts, from OpenRouter's endpoint listing of 2026-12-30: every fp8 host that
+# declares strict ``structured_outputs`` and ``response_format`` and allows at
+# least 120000 output tokens, cheapest first. Listing only, no call made.
+# Baseten (fp8) declares neither format and is left out. Z.AI returned almost
+# empty bodies as HTTP 200 on glm-5.3, for which OpenRouter does not move on to
+# the next host, so it is only the last resort of the perspective's second
+# attempt. Comments: USD per 1M tokens (input / output), output limit.
+#
+# One constant per stage, so that a stage can be repinned on its own.
+# ``allow_fallbacks: False`` and ``quantizations`` fail loud rather than
+# dropping to an fp4 host.
+GLM_5_4_WRITER_FP8_ROUTING = {
     "order": [
-        "streamlake/fp8",  # 0.61 / 1.93, 128000
-        "doubleword/fp8",  # 0.75 / 2.25, 131072
-        "alibaba/fp8",     # 0.97 / 3.04, 131072
-        "baseten/fp8",     # 1.40 / 4.40, 262144
+        "pearl-research/fp8",  # 1.08 / 3.40, 943718
+        "wafer/fp8",           # 1.20 / 4.00, 262144
+        "parasail/fp8",        # 1.40 / 4.40, 131072
+        "venice/fp8",          # 1.40 / 4.40, 131072
     ],
     "allow_fallbacks": False,
     "quantizations": ["fp8"],
 }
 
-# Editor GLM-5.2 fp8 pin (TASK-EDITOR-SWAP-GLM). Same providers as the writer
-# pin, but named separately so a per-stage divergence never requires editing
-# another stage's routing.
-GLM_5_2_EDITOR_FP8_ROUTING = {
+GLM_5_4_EDITOR_FP8_ROUTING = {
     "order": [
-        "streamlake/fp8",  # 0.61 / 1.93, 128000
-        "doubleword/fp8",  # 0.75 / 2.25, 131072
-        "alibaba/fp8",     # 0.97 / 3.04, 131072
-        "baseten/fp8",     # 1.40 / 4.40, 262144
+        "pearl-research/fp8",
+        "wafer/fp8",
+        "parasail/fp8",
+        "venice/fp8",
     ],
     "allow_fallbacks": False,
     "quantizations": ["fp8"],
 }
 
-# --- Z.AI pin for the perspective chain (TASK-PERSPECTIVE-SWAP) --------------
-# Both legs of the perspective chain (glm-5.3 draft, glm-5.3-flash verify) run
+GLM_5_4_BIAS_JUDGE_FP8_ROUTING = {
+    "order": [
+        "pearl-research/fp8",
+        "wafer/fp8",
+        "parasail/fp8",
+        "venice/fp8",
+    ],
+    "allow_fallbacks": False,
+    "quantizations": ["fp8"],
+}
+
+# The perspective draft and its second attempt share no host: the second attempt
+# exists because an almost empty answer does not clear on the same host.
+GLM_5_4_PERSPECTIVE_FP8_ROUTING = {
+    "order": ["pearl-research/fp8", "wafer/fp8"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp8"],
+}
+
+GLM_5_4_PERSPECTIVE_REPAIR_ROUTING = {
+    "order": ["parasail/fp8", "venice/fp8", "z-ai/fp8"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp8"],
+}
+
+# --- Z.AI pin for the perspective verify leg (TASK-PERSPECTIVE-SWAP) ----------
+# The verify leg (glm-5.3-flash, still the newest flash GLM on 2026-12-30) runs
 # under this pin, which is the pin every T4 arm ran under from Phase A onward:
 # ``order: ["z-ai"]`` + ``allow_fallbacks: false``. Deliberately NO
-# ``quantizations`` filter and NO ``require_parameters`` — unlike the GLM-5.2
+# ``quantizations`` filter and NO ``require_parameters`` — unlike the GLM-5.4
 # fp8 pins above, this is a first-party vendor route, and Phase A established
 # empirically that the Z.AI endpoint exposes no strict ``json_schema``
 # (`scratch/eval/t4-perspective/REPORT.md` Phase 0: "strict json_schema: no" for
@@ -223,18 +243,8 @@ GLM_5_3_PERSPECTIVE_ZAI_ROUTING = {
     "allow_fallbacks": False,
 }
 
-# Same pin, same reasoning, for the bias judge (TASK-BIASJUDGE-SWAP). Kept as a
-# SEPARATE constant rather than shared with the perspective chain: the two
-# stages were evaluated independently (T4 vs T5b) and either may be repinned
-# without dragging the other along. Contents are identical today by
-# coincidence of both landing on the same vendor endpoint, not by dependency.
-GLM_5_3_BIAS_JUDGE_ZAI_ROUTING = {
-    "order": ["z-ai"],
-    "allow_fallbacks": False,
-}
-
 # --- Z.AI pins for the glm-5.3-flash stages (TASK-SWAP-FM-BUNDLE) ------------
-# Same first-party vendor route as the perspective and bias-judge pins above,
+# Same first-party vendor route as the perspective verify pin above,
 # and for the same reasons: no ``quantizations`` filter and no
 # ``require_parameters`` (both agents run ``structured_output_mode=
 # "json_object"``, which is what keeps that flag off the wire — it is exactly
@@ -279,17 +289,6 @@ GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING = {
 GLM_5_4_FALLBACK_ROUTING = {
     "order": ["parasail/fp8", "modal", "crusoe"],
     "allow_fallbacks": False,
-}
-
-# Second attempt of the perspective draft: the SAME open weights (glm-5.3, fp8)
-# on hosts other than Z.AI. The observed failure is an almost empty body from
-# the vendor endpoint, delivered as HTTP 200 — OpenRouter does not move on to
-# the next provider for that, so the retry has to name other hosts itself.
-# SiliconFlow has no strict json_schema, hence json_object on this leg too.
-GLM_5_3_PERSPECTIVE_REPAIR_ROUTING = {
-    "order": ["siliconflow/fp8", "sail-research/fp8", "sail-research/us"],
-    "allow_fallbacks": False,
-    "quantizations": ["fp8"],
 }
 
 
@@ -541,13 +540,15 @@ def create_agents() -> dict[str, Agent]:
             reasoning="none",
             output_schema=CLUSTER_ASSIGNMENT_SCHEMA,
         ),
-        # editor — swapped to GLM-5.2 @ xhigh (TASK-EDITOR-SWAP-GLM). The
+        # editor — glm-5.4 @ max since 2026-12-30 (owner rule: newest model). `max` is what glm-5.2
+        # called `xhigh`; glm-5.4 knows only low, high and max. The eval below ran on glm-5.2.
+        # Swapped to GLM-5.2 @ xhigh in July (TASK-EDITOR-SWAP-GLM). The
         # editor-stage eval made this operating point binding (GLM won the blind
         # Architect tally 13/20 and is the cheapest arm — docs/EDITOR-STAGE-MODEL-
         # EVAL-2026-07.md, FINAL). GLM is retry-fragile under the strict
         # EDITOR_SCHEMA at xhigh (55% first-attempt valid, 22/22 after retries),
         # and the editor runs once per day with no native fallback, so it is
-        # wrapped in EditorWithFallback: primary GLM-5.2 (fp8-pinned), and exactly
+        # wrapped in EditorWithFallback: primary GLM (fp8-pinned), and exactly
         # one cross-family fallback if GLM finally fails (transport across all
         # pinned providers, or a schema-invalid/structured=None output) — loud, never
         # silent (model_used/provider_used/editor_fallback_used in
@@ -555,15 +556,15 @@ def create_agents() -> dict[str, Agent]:
         "editor": EditorWithFallback(
             primary=Agent(
                 name="editor",
-                model="z-ai/glm-5.2",
+                model="z-ai/glm-5.4",
                 system_prompt_path=str(agents_dir / "editor" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "editor" / "INSTRUCTIONS.md"),
                 tools=[],
                 temperature=0.3,
                 max_tokens=120000,
                 provider="openrouter",
-                reasoning="xhigh",
-                provider_routing=GLM_5_2_EDITOR_FP8_ROUTING,
+                reasoning="max",
+                provider_routing=GLM_5_4_EDITOR_FP8_ROUTING,
                 output_schema=EDITOR_SCHEMA,
             ),
             # Cross-family rung on open weights, see _deepseek_pro_fallback.
@@ -712,7 +713,7 @@ def create_agents() -> dict[str, Agent]:
         #   (a) draft failure (transport after retries, OR schema-invalid) ->
         #       ONE second attempt on the same weights at other hosts, then ONE
         #       single-call attempt on the cross-family model, whose output is
-        #       NOT verified (the verify prompt exists to correct glm-5.3).
+        #       NOT verified (the verify prompt was written against glm-5.3 drafts).
         #       Marker perspective_fallback_used.
         #   (b) verify failure -> one logged repair, then ship the UNVERIFIED
         #       draft. Markers perspective_verify_skipped +
@@ -729,36 +730,37 @@ def create_agents() -> dict[str, Agent]:
         # emits the same object shape — so downstream deterministic enrichment
         # (enrich_perspective_clusters) is untouched.
         "perspective": PerspectiveDraftVerifyChain(
-            # Draft — glm-5.3 at the Phase-A operating point: reasoning `high`,
+            # Draft — glm-5.4 since 2026-12-30 (owner rule: newest model), at the
+            # operating point Phase A set for glm-5.3: reasoning `high`,
             # temperature AND top_p omitted entirely (the vendor documents
-            # neither for this model, and Phase A ran it that way), json_object
-            # because the Z.AI endpoint has no strict json_schema.
+            # neither for glm-5.3, and Phase A ran it that way), json_object
+            # because Phase A ran on Z.AI, which had no strict json_schema.
             draft=Agent(
                 name="perspective",
-                model="z-ai/glm-5.3",
+                model="z-ai/glm-5.4",
                 system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
                 tools=[],
-                temperature=None,          # vendor publishes none -> omit
+                temperature=None,          # as evaluated
                 max_tokens=40000,          # 2.06x worst observed (19 389)
                 provider="openrouter",
-                provider_routing=GLM_5_3_PERSPECTIVE_ZAI_ROUTING,
+                provider_routing=GLM_5_4_PERSPECTIVE_FP8_ROUTING,
                 reasoning="high",
                 output_schema=PERSPECTIVE_SCHEMA,
                 structured_output_mode="json_object",
             ),
             # Second attempt — the same weights at the same operating point on
-            # other hosts, see GLM_5_3_PERSPECTIVE_REPAIR_ROUTING.
+            # other hosts, see GLM_5_4_PERSPECTIVE_REPAIR_ROUTING.
             draft_repair=Agent(
                 name="perspective_repair",
-                model="z-ai/glm-5.3",
+                model="z-ai/glm-5.4",
                 system_prompt_path=str(agents_dir / "perspective" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "perspective" / "INSTRUCTIONS.md"),
                 tools=[],
                 temperature=None,
                 max_tokens=40000,
                 provider="openrouter",
-                provider_routing=GLM_5_3_PERSPECTIVE_REPAIR_ROUTING,
+                provider_routing=GLM_5_4_PERSPECTIVE_REPAIR_ROUTING,
                 reasoning="high",
                 output_schema=PERSPECTIVE_SCHEMA,
                 structured_output_mode="json_object",
@@ -793,27 +795,29 @@ def create_agents() -> dict[str, Agent]:
             ),
             output_schema=PERSPECTIVE_SCHEMA,
         ),
-        # writer — swapped to GLM-5.2 @ xhigh (TASK-WRITER-SWAP-GLM). The
+        # writer — glm-5.4 @ max since 2026-12-30 (owner rule: newest model). `max` is what glm-5.2
+        # called `xhigh`; glm-5.4 knows only low, high and max. The eval below ran on glm-5.2.
+        # Swapped to GLM-5.2 @ xhigh in July (TASK-WRITER-SWAP-GLM). The
         # authoritative full-21 eval (docs/WRITER-STAGE-MODEL-EVAL-2026-07.md,
         # FINAL section) made this operating point binding: GLM leads pooled
         # correctness (3.75 vs incumbent 3.30) and rubric, is deterministically
         # clean 21/21 (0 invented/phantom/orphan ids), and is the cheapest arm
-        # (~$0.049/topic). Wrapped in WriterWithFallback: primary GLM-5.2
+        # (~$0.049/topic). Wrapped in WriterWithFallback: primary GLM
         # (fp8-pinned), and exactly ONE fallback attempt if GLM finally fails
         # (transport across all pinned providers after retries, OR schema-
         # invalid/truncated output) — loud, never silent.
         "writer": WriterWithFallback(
             primary=Agent(
                 name="writer",
-                model="z-ai/glm-5.2",
+                model="z-ai/glm-5.4",
                 system_prompt_path=str(agents_dir / "writer" / "SYSTEM.md"),
                 instructions_path=str(agents_dir / "writer" / "INSTRUCTIONS.md"),
                 tools=[],
                 temperature=0.3,
                 max_tokens=120000,
                 provider="openrouter",
-                reasoning="xhigh",
-                provider_routing=GLM_5_2_WRITER_FP8_ROUTING,
+                reasoning="max",
+                provider_routing=GLM_5_4_WRITER_FP8_ROUTING,
                 output_schema=WRITER_SCHEMA,
             ),
             # Cross-family rung on open weights, see _deepseek_pro_fallback.
@@ -963,7 +967,9 @@ def create_agents() -> dict[str, Agent]:
             # did. Fewer wrong publications, more misses. That trade is the
             # swap, and it is deliberate.
             #
-            # Operating point is the eval's, verbatim: reasoning `high` (a
+            # glm-5.4 since 2026-12-30 (owner rule: newest model); the numbers above
+            # are glm-5.3's. Everything else is the eval's operating point,
+            # verbatim: reasoning `high` (a
             # documented level for this family — low/high/max), temperature AND
             # top_p omitted entirely (the vendor publishes neither for
             # glm-5.3), `json_object` because the Z.AI endpoint has no strict
@@ -980,16 +986,16 @@ def create_agents() -> dict[str, Agent]:
             judge=FlashStageWithFallback(
                 primary=Agent(
                     name="bias_judge",
-                    model="z-ai/glm-5.3",
+                    model="z-ai/glm-5.4",
                     system_prompt_path=str(
                         agents_dir / "bias_judge" / "SYSTEM.md"),
                     instructions_path=str(
                         agents_dir / "bias_judge" / "INSTRUCTIONS.md"),
                     tools=[],
-                    temperature=None,      # vendor publishes none -> omit
+                    temperature=None,      # as evaluated
                     max_tokens=32000,      # eval value; worst observed 5 922
                     provider="openrouter",
-                    provider_routing=GLM_5_3_BIAS_JUDGE_ZAI_ROUTING,
+                    provider_routing=GLM_5_4_BIAS_JUDGE_FP8_ROUTING,
                     reasoning="high",
                     output_schema=BIAS_JUDGE_SCHEMA,
                     structured_output_mode="json_object",

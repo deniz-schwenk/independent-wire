@@ -186,26 +186,27 @@ def _chain(draft, verify, fallback):
 
 
 @pytest.mark.asyncio
-async def test_draft_glm53_request_body_exact(prompt_file):
-    """Draft = glm-5.3, reasoning high, NO temperature, NO top_p, json_object,
-    z-ai pin, and crucially NO require_parameters (which would filter the
-    schema-less Z.AI endpoint out of its own route)."""
+async def test_draft_glm54_request_body_exact(prompt_file):
+    """Draft = glm-5.4 (2026-12-30), reasoning high, NO temperature, NO top_p,
+    json_object, fp8 hosts, NO require_parameters."""
+    PIN = {"order": ["pearl-research/fp8", "wafer/fp8"],
+           "allow_fallbacks": False, "quantizations": ["fp8"]}
     agent = _mk_agent(
         prompt_file,
-        model="z-ai/glm-5.3",
+        model="z-ai/glm-5.4",
         temperature=None,
         max_tokens=40000,
         reasoning="high",
-        provider_routing={"order": ["z-ai"], "allow_fallbacks": False},
+        provider_routing=PIN,
         structured_output_mode="json_object",
     )
     kw = await _captured_kwargs(agent, output_schema=PERSPECTIVE_SCHEMA)
-    assert kw["model"] == "z-ai/glm-5.3"
+    assert kw["model"] == "z-ai/glm-5.4"
     assert "temperature" not in kw          # vendor publishes none -> omitted
     assert "top_p" not in kw
     assert kw["max_tokens"] == 40000
     assert kw["extra_body"]["reasoning"] == {"effort": "high"}
-    assert kw["extra_body"]["provider"] == {"order": ["z-ai"], "allow_fallbacks": False}
+    assert kw["extra_body"]["provider"] == PIN
     assert "require_parameters" not in kw["extra_body"]["provider"]
     assert kw["response_format"] == {"type": "json_object"}
 
@@ -639,13 +640,14 @@ def test_create_agents_wires_the_chain(monkeypatch, factory_name):
     assert isinstance(perspective, PerspectiveDraftVerifyChain)
     assert perspective.fallback_marker_key == "perspective_fallback_used"
 
-    assert perspective.draft.model == "z-ai/glm-5.3"
+    assert perspective.draft.model == "z-ai/glm-5.4"
     assert perspective.draft.temperature is None
     assert perspective.draft.max_tokens == 40000
     assert perspective.draft.reasoning == "high"
     assert perspective.draft.structured_output_mode == "json_object"
     assert perspective.draft._provider_routing == {
-        "order": ["z-ai"], "allow_fallbacks": False,
+        "order": ["pearl-research/fp8", "wafer/fp8"],
+        "allow_fallbacks": False, "quantizations": ["fp8"],
     }
     assert perspective.draft._extra_body_override == {}      # no top_p on the draft
 
@@ -663,9 +665,11 @@ def test_create_agents_wires_the_chain(monkeypatch, factory_name):
     assert repair.reasoning == "high"
     assert repair.structured_output_mode == "json_object"
     assert repair._provider_routing == {
-        "order": ["siliconflow/fp8", "sail-research/fp8", "sail-research/us"],
+        "order": ["parasail/fp8", "venice/fp8", "z-ai/fp8"],
         "allow_fallbacks": False, "quantizations": ["fp8"],
     }
+    assert not (set(repair._provider_routing["order"])       # really other hosts
+                & set(perspective.draft._provider_routing["order"]))
     assert repair.system_prompt_path == perspective.draft.system_prompt_path
     assert repair.instructions_path == perspective.draft.instructions_path
 

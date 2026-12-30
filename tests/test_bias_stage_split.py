@@ -722,21 +722,21 @@ async def test_extractor_fallback_request_body_exact(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_judge_request_body_exact(monkeypatch):
-    """The PRIMARY judge since 2026-09-08 (TASK-BIASJUDGE-SWAP): glm-5.3 at the
-    T5b operating point. Temperature is OMITTED, not defaulted — the vendor
+    """The PRIMARY judge: glm-5.4 since 2026-12-30, at the T5b operating point
+    measured for glm-5.3 (TASK-BIASJUDGE-SWAP). Temperature is OMITTED, not defaulted — the vendor
     publishes none for this model and the eval ran it that way; a temperature
     here would be a different arm from the one that was measured. `json_object`
-    rather than a strict schema, and consequently NO ``require_parameters``:
-    that flag is exactly what filters the schema-less Z.AI endpoint off its own
-    pin."""
+    rather than a strict schema, as measured, and hence NO
+    ``require_parameters``."""
     comp = _composite(monkeypatch)
     kw = await _captured_kwargs(comp.judge.primary, output_schema=BIAS_JUDGE_SCHEMA)
-    assert kw["model"] == "z-ai/glm-5.3"
+    assert kw["model"] == "z-ai/glm-5.4"
     assert "temperature" not in kw
     assert kw["max_tokens"] == 32000
     assert kw["extra_body"]["reasoning"] == {"effort": "high"}
     assert kw["extra_body"]["provider"] == {
-        "order": ["z-ai"], "allow_fallbacks": False}
+        "order": ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"],
+        "allow_fallbacks": False, "quantizations": ["fp8"]}
     assert "require_parameters" not in kw["extra_body"]["provider"]
     assert kw["response_format"] == {"type": "json_object"}
 
@@ -772,7 +772,7 @@ def test_create_agents_bias_is_composite_both_variants(monkeypatch):
         assert bl.extractor.fallback_marker_key == "extractor_fallback_used"
         # Judge is a fallback wrapper since 2026-09-08, not a bare Agent.
         assert isinstance(bl.judge, FlashStageWithFallback)
-        assert bl.judge.model == "z-ai/glm-5.3"          # display = primary
+        assert bl.judge.model == "z-ai/glm-5.4"          # display = primary
         assert bl.judge.temperature is None              # mirrors the primary
         assert bl.judge.reasoning == "high"
         assert bl.judge.fallback_marker_key == "bias_judge_fallback_used"

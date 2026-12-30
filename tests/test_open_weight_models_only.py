@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from src.agent import Agent
-from src.ollama_backend import MODEL_MAP, _iter_agent_slots
+from src.ollama_backend import GLM_FLAGSHIP, MODEL_MAP, _iter_agent_slots
 
 ROOT = Path(__file__).resolve().parents[1]
 CLOSED = re.compile(r"anthropic|claude|openai|gpt-|gemini", re.I)
@@ -41,6 +41,13 @@ def test_glm_and_deepseek_protect_each_other(monkeypatch):
         assert by_name[f"{stage}_fallback"].startswith("deepseek/"), stage
     assert by_name["researcher_hydrated_plan"].startswith("deepseek")
     assert by_name["researcher_hydrated_plan_incumbent"].startswith("z-ai/")
+
+
+def test_flagship_glm_stages_run_the_newest_version(monkeypatch):
+    """Owner rule: always the newest model. OpenRouter and Ollama agree."""
+    for a in _agents(monkeypatch, "create_agents_hydrated"):
+        if a.model.startswith("z-ai/") and "flash" not in a.model:
+            assert a.model == f"z-ai/{GLM_FLAGSHIP}", a.name
 
 
 def test_no_anthropic_model_id_is_configured():

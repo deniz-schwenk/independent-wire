@@ -8,31 +8,31 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
 
 > **Since 2026-12-15 production runs these agents on Ollama Cloud** (`IW_LLM_BACKEND=ollama`): `src/ollama_backend.py` swaps model, think tier and transport per `MODEL_MAP` and keeps prompts, temperature, max_tokens and schemas. The table below is the OpenRouter configuration the runner falls back to; the Ollama mapping is summarised in `docs/ARCHITECTURE.md` (*Ollama backend*).
 
-> The table reflects the **hydrated** pipeline (`create_agents_hydrated()`, the production runner's variant) plus `researcher_plan`, which only the non-hydrated variant uses. Every row is what `scripts/run.py` constructs at HEAD. "Level" is the literal `reasoning` string shipped; "omitted" means the parameter is not sent. The DeepSeek and GLM-5.3 rungs run `structured_output_mode="json_object"` (no strict decoding on those routes), so schema conformance is checked locally by the wrapper, and a schema-invalid final answer counts as a failure that engages the next rung.
+> The table reflects the **hydrated** pipeline (`create_agents_hydrated()`, the production runner's variant) plus `researcher_plan`, which only the non-hydrated variant uses. Every row is what `scripts/run.py` constructs at HEAD. "Level" is the literal `reasoning` string shipped; "omitted" means the parameter is not sent. The DeepSeek rungs, the GLM-5.3-flash legs, the perspective draft and the bias judge run `structured_output_mode="json_object"` (no strict decoding), so schema conformance is checked locally by the wrapper, and a schema-invalid final answer counts as a failure that engages the next rung.
 
 | Agent | Primary (model · route) | Temp | Level | max_tokens | Fallback rung(s) |
 |---|---|---|---|---|---|
 | curator_topic_discovery | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | medium | 128000 | channel C @ medium |
-| editor | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| editor | `z-ai/glm-5.4` · OpenRouter fp8 pin, strict schema | 0.3 | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 | researcher_hydrated_plan | `deepseek-v4-pro` · channel C (`deepseek_direct`) | omitted | low | 24000 | ① `deepseek/deepseek-v4-pro-0813` · OpenRouter pinned `deepseek` @ low, 24000 → ② `z-ai/glm-5.4` · parasail/fp8, modal, crusoe, strict schema (temp omitted, low, 24000) |
 | researcher_plan *(non-hydrated only)* | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object | omitted | low | 24000 | — |
 | researcher_assemble | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | low | 128000 | channel C @ low |
 | resolve_actor_aliases | `deepseek/deepseek-v4.1-flash` · channel A | 0.5 | low | 16000 | channel C @ low |
 | hydration_aggregator_phase1 | `deepseek/deepseek-v4.1-flash` · channel A | 0.3 | medium | 160000 | channel C @ medium |
 | hydration_aggregator_phase2 | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
-| perspective | draft `z-ai/glm-5.3` (temp omitted, high, 40000) → verify `z-ai/glm-5.3-flash` (1.0 / top_p 0.95, high, 24000) · both Z.AI pin | see cell | high | see cell | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000); verify is skipped when the fallback serves |
-| writer | `z-ai/glm-5.2` · OpenRouter fp8 pin, strict schema | 0.3 | xhigh | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| perspective | draft `z-ai/glm-5.4` · fp8 pin (temp omitted, high, 40000) → verify `z-ai/glm-5.3-flash` · Z.AI pin (1.0 / top_p 0.95, high, 24000) | see cell | high | see cell | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000); verify is skipped when the fallback serves |
+| writer | `z-ai/glm-5.4` · OpenRouter fp8 pin, strict schema | 0.3 | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 | qa_analyze | `z-ai/glm-5.3-flash` · Z.AI pin | 1.0 (top_p 0.95) | max | 120000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 | consolidator | `deepseek/deepseek-v4.1-flash` · channel A | 0.3 | minimal | 32000 | channel C @ minimal |
 | bias_language | composite, see below | — | — | — | per sub-agent |
 | ↳ bias_candidate_extractor | `deepseek/deepseek-v4.1-flash` · channel A, ×3 passes (+1 adaptive) | 0.8 | minimal | 32000 | channel C @ minimal |
-| ↳ bias_judge | `z-ai/glm-5.3` · Z.AI pin, ×2 votes | omitted | high | 32000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
+| ↳ bias_judge | `z-ai/glm-5.4` · fp8 pin, ×2 votes | omitted | high | 32000 | `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) |
 
 **Routes.**
 - **Channel A** is OpenRouter pinned to the vendor's own endpoint: `DEEPSEEK_NATIVE_ROUTING = {"order": ["deepseek"], "allow_fallbacks": false}`.
 - **Channel C** is `api.deepseek.com` direct (`provider="deepseek_direct"`) on the vendor's undated alias `deepseek-v4-flash`.
 - **Z.AI pin** is `{"order": ["z-ai"], "allow_fallbacks": false}`.
-- **GLM-5.2 fp8 pins** (editor and writer, each its own constant) are `order ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"]` (since 2026-12-30), `allow_fallbacks: false`, `quantizations: ["fp8"]`.
+- **GLM-5.4 fp8 pins** (editor, writer, bias judge, each its own constant) are `order ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"]` (since 2026-12-30), `allow_fallbacks: false`, `quantizations: ["fp8"]`. The perspective draft uses the first two of them; its second attempt uses `["parasail/fp8", "venice/fp8", "z-ai/fp8"]`, so the two share no host.
 - `top_p` has no Agent parameter; it is sent via `extra_body_override={"top_p": 0.95}`.
 
 **The six flash stages** (curator_topic_discovery, researcher_assemble, resolve_actor_aliases, hydration_aggregator_phase1, consolidator, bias_candidate_extractor) run `FlashStageWithFallback` over `_flash_primary` / `_flash_transport_fallback` (TASK-FLASH-CHANNEL-PIN, 2026-09-18). That swapped the two rungs' roles:
@@ -56,7 +56,7 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
   - The stage row gains `merges_rejected` / `merges_rejected_detail` / `merge_validation_mode` only when something is flagged.
   - `"reject"` mode (drop flagged pairs) exists but is not enabled.
 - **Bias telemetry (compound, per sub-agent).**
-  - The `bias_language` row's `model_used` is a compound label naming every call, e.g. `deepseek/deepseek-v4.1-flash x3 -> z-ai/glm-5.3 x2`; a mixed leg keeps every distinct value, joined with `|`.
+  - The `bias_language` row's `model_used` is a compound label naming every call, e.g. `deepseek/deepseek-v4.1-flash x3 -> z-ai/glm-5.4 x2`; a mixed leg keeps every distinct value, joined with `|`.
   - `extra_log_fields` carry `<agent>_model_used`, `<agent>_provider_used` and `<agent>_fallback_used` under each sub-agent's own registered name (`bias_candidate_extractor`, `bias_judge`).
   - Also recorded: `extractor_fallback_passes`, `bias_judge_fallback_votes`, `extraction_passes`, `extractor_extra_pass`, the union/lexicon counts and confirmed/borderline/cleared counts.
 
@@ -158,8 +158,8 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::EditorStage`
-- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_EDITOR_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `EditorWithFallback`, marker `editor_fallback_used`
-- **Params:** temp=0.3, reasoning=`xhigh`, max_tokens=120000
+- **Model:** `z-ai/glm-5.4` @ max, OpenRouter fp8 pin `GLM_5_4_EDITOR_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `EditorWithFallback`, marker `editor_fallback_used`
+- **Params:** temp=0.3, reasoning=`max`, max_tokens=120000
 - **Prompt:** `agents/editor/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `curator_topics`, `previous_coverage` — RunBus
 - **Writes (Bus):** `editor_assignments` — RunBus
@@ -345,7 +345,7 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::PerspectiveStage`
-- **Model:** draft → verify chain `PerspectiveDraftVerifyChain` (`src/perspective_chain.py`, TASK-PERSPECTIVE-SWAP): draft `z-ai/glm-5.3` → verify `z-ai/glm-5.3-flash`, both on Z.AI pin `GLM_5_3_PERSPECTIVE_ZAI_ROUTING`; fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000), marker `perspective_fallback_used`. `model_used` names the leg that authored the output.
+- **Model:** draft → verify chain `PerspectiveDraftVerifyChain` (`src/perspective_chain.py`, TASK-PERSPECTIVE-SWAP): draft `z-ai/glm-5.4` on fp8 pin `GLM_5_4_PERSPECTIVE_FP8_ROUTING` (second attempt: `GLM_5_4_PERSPECTIVE_REPAIR_ROUTING`) → verify `z-ai/glm-5.3-flash` on Z.AI pin `GLM_5_3_PERSPECTIVE_ZAI_ROUTING`; fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000), marker `perspective_fallback_used`. `model_used` names the leg that authored the output.
 - **Params:** draft temp omitted, reasoning=`high`, max_tokens=40000; verify temp=1.0 + top_p=0.95, reasoning=`high`, max_tokens=24000; both `structured_output_mode=json_object`
 - **Prompt:** draft + fallback `agents/perspective/SYSTEM.md` + `INSTRUCTIONS.md`; verify `agents/perspective_verify/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `editor_selected_topic`, `final_sources`, `canonical_actors_stated`, `canonical_actors_reported`, `canonical_actors_mentioned`, `merged_preliminary_divergences`, `merged_coverage_gaps` — TopicBus
@@ -373,8 +373,8 @@ The single-pass V1 Curator was removed in the Brief 5 cutover (`docs/ADR-CURATOR
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::WriterStage`
-- **Model:** `z-ai/glm-5.2` @ xhigh, OpenRouter fp8 pin `GLM_5_2_WRITER_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `WriterWithFallback`, marker `writer_fallback_used`
-- **Params:** temp=0.3, reasoning=`xhigh`, max_tokens=120000
+- **Model:** `z-ai/glm-5.4` @ max, OpenRouter fp8 pin `GLM_5_4_WRITER_FP8_ROUTING`, strict schema; one-shot fallback `deepseek/deepseek-v4-pro-0813` · `deepseek` pin, json_object (temp omitted, high, 64000) via `WriterWithFallback`, marker `writer_fallback_used`
+- **Params:** temp=0.3, reasoning=`max`, max_tokens=120000
 - **Prompt:** `agents/writer/SYSTEM.md` + `INSTRUCTIONS.md` (plus optional `FOLLOWUP.md` addendum when `editor_selected_topic.follow_up_to` is set)
 - **Reads (Bus):** `editor_selected_topic`, `final_sources`, `canonical_actors`, `perspective_clusters_synced`, `perspective_missing_positions`, `merged_coverage_gaps` — TopicBus
 - **Writes (Bus):** `writer_article` — TopicBus (`headline`, `subheadline`, `body`, `summary`)
@@ -450,7 +450,7 @@ Removed in the Consolidator refactor. Its responsibility (falsifying coverage ga
 
 - **Kind:** agent (LLM)
 - **Source:** `src/agent_stages.py::BiasLanguageStage`
-- **Model:** `BiasComposite` (`src/bias_composite.py`): extractor `deepseek/deepseek-v4.1-flash` ×3 passes (+1 adaptive pass when one pass is an outlier-thin pass) on channel A with channel C transport fallback (marker `extractor_fallback_used`) → Python union + lexicon → judge `z-ai/glm-5.3` ×2 votes on Z.AI pin `GLM_5_3_BIAS_JUDGE_ZAI_ROUTING` with one-shot `anthropic/claude-opus-4.6` fallback (temp 0.1, none; marker `bias_judge_fallback_used`) → Python tier assignment. Compound `model_used` + per-sub-agent telemetry: §1.1.
+- **Model:** `BiasComposite` (`src/bias_composite.py`): extractor `deepseek/deepseek-v4.1-flash` ×3 passes (+1 adaptive pass when one pass is an outlier-thin pass) on channel A with channel C transport fallback (marker `extractor_fallback_used`) → Python union + lexicon → judge `z-ai/glm-5.4` ×2 votes on fp8 pin `GLM_5_4_BIAS_JUDGE_FP8_ROUTING` with one-shot `deepseek/deepseek-v4-pro-0813` fallback (`deepseek` pin, json_object, temp omitted, high; marker `bias_judge_fallback_used`) → Python tier assignment. Compound `model_used` + per-sub-agent telemetry: §1.1.
 - **Params:** extractor temp=0.8, reasoning=`minimal`, max_tokens=32000; judge temp omitted, reasoning=`high`, max_tokens=32000; both `structured_output_mode=json_object`
 - **Prompt:** `agents/bias_candidate_extractor/SYSTEM.md` + `INSTRUCTIONS.md`; `agents/bias_judge/SYSTEM.md` + `INSTRUCTIONS.md`
 - **Reads (Bus):** `qa_corrected_article`, `final_sources`, `canonical_actors`, `perspective_clusters_synced`, `qa_problems_found`, `qa_corrections`, `qa_divergences` — TopicBus. (`perspective_missing_positions` and `coverage_gaps_validated` were dropped in the Consolidator refactor + reader_note scope-narrowing, `3f59ab9`: the reader_note no longer comments on coverage gaps.) All inputs are post-prune + post-cleanup, so the `reader_note` source/country counts match what the rendered TP carries.

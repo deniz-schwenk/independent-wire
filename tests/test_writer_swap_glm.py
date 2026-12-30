@@ -1,7 +1,7 @@
-"""writer swap to GLM-5.2 + Opus-4.6 model fallback — TASK-WRITER-SWAP-GLM.
+"""writer swap to GLM (5.2 in July, 5.4 since 2026-12-30) + Opus-4.6 model fallback — TASK-WRITER-SWAP-GLM.
 
 Covers:
-  * exact request bodies for the primary (GLM-5.2 @ xhigh, temp 0.3, max_tokens
+  * exact request bodies for the primary (GLM-5.4 @ max, since 2026-12-30, temp 0.3, max_tokens
     120000, fp8 pin) and the fallback (the PRE-SWAP incumbent VERBATIM: Opus 4.6,
     temp 0.3, reasoning=none, default max_tokens 32000, no provider pin);
   * the fallback fires on a simulated final transport failure AND on
@@ -26,7 +26,7 @@ from src.agent import Agent, AgentAPIError, AgentResult
 from src.runner.runner import _collect_agent_metrics
 from src.schemas import WRITER_SCHEMA
 from src.writer_fallback import WriterWithFallback, output_is_schema_valid
-from scripts.run import GLM_5_2_WRITER_FP8_ROUTING
+from scripts.run import GLM_5_4_WRITER_FP8_ROUTING
 
 # Minimal WRITER_SCHEMA-valid output (sources items require only `src_id`).
 VALID_OUTPUT = {
@@ -48,7 +48,7 @@ def prompt_file(tmp_path) -> str:
 def _mk_agent(prompt_file, **kw) -> Agent:
     return Agent(
         name="t",
-        model=kw.pop("model", "z-ai/glm-5.2"),
+        model=kw.pop("model", "z-ai/glm-5.4"),
         system_prompt_path=prompt_file,
         instructions_path=prompt_file,
         api_key="fake-key-for-unit-test",
@@ -72,22 +72,22 @@ async def _captured_kwargs(agent: Agent, output_schema=None) -> dict:
 
 @pytest.mark.asyncio
 async def test_primary_glm_request_body_exact(prompt_file):
-    """Primary = GLM-5.2 @ xhigh, temp 0.3, max_tokens 120000, fp8 pin."""
+    """Primary = GLM-5.4 @ max, temp 0.3, max_tokens 120000, fp8 pin."""
     agent = _mk_agent(
         prompt_file,
-        model="z-ai/glm-5.2",
+        model="z-ai/glm-5.4",
         temperature=0.3,
         max_tokens=120000,
-        reasoning="xhigh",
-        provider_routing=GLM_5_2_WRITER_FP8_ROUTING,
+        reasoning="max",
+        provider_routing=GLM_5_4_WRITER_FP8_ROUTING,
     )
     kw = await _captured_kwargs(agent, output_schema=WRITER_SCHEMA)
-    assert kw["model"] == "z-ai/glm-5.2"
+    assert kw["model"] == "z-ai/glm-5.4"
     assert kw["temperature"] == 0.3
     assert kw["max_tokens"] == 120000
-    assert kw["extra_body"]["reasoning"] == {"effort": "xhigh"}
+    assert kw["extra_body"]["reasoning"] == {"effort": "max"}
     assert kw["extra_body"]["provider"] == {
-        "order": ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"],
+        "order": ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"],
         "allow_fallbacks": False,
         "quantizations": ["fp8"],
         "require_parameters": True,  # added by Agent for schema calls
@@ -162,8 +162,8 @@ def _result(model, structured, cost=0.0, tokens=0, provider=""):
 @pytest.mark.asyncio
 async def test_no_fallback_on_valid_primary_output(caplog):
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.02, tokens=500, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.02, tokens=500, provider="Baidu"),
     )
     fallback = _FakeAgent("anthropic/claude-opus-4.6")
     w = WriterWithFallback(primary, fallback, WRITER_SCHEMA)
@@ -174,7 +174,7 @@ async def test_no_fallback_on_valid_primary_output(caplog):
     assert res is primary._result
     assert fallback.run_calls == 0
     assert w.last_fallback_used is False
-    assert w.last_model_used == "z-ai/glm-5.2"
+    assert w.last_model_used == "z-ai/glm-5.4"
     assert w.last_provider_used == "Baidu"
     assert w.last_cost_usd == 0.02 and w.last_tokens == 500
     assert "FALLBACK" not in caplog.text        # nothing loud on the happy path
@@ -182,7 +182,7 @@ async def test_no_fallback_on_valid_primary_output(caplog):
 
 @pytest.mark.asyncio
 async def test_fallback_on_transport_failure(caplog):
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("all providers down", status_code=502))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("all providers down", status_code=502))
     fallback = _FakeAgent(
         "anthropic/claude-opus-4.6",
         result=_result("anthropic/claude-opus-4.6", VALID_OUTPUT, cost=0.13, tokens=800, provider="Anthropic"),
@@ -215,8 +215,8 @@ async def test_fallback_on_transport_failure(caplog):
 )
 async def test_fallback_on_schema_invalid_output(bad_structured, caplog):
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", bad_structured, cost=0.03, tokens=120000, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", bad_structured, cost=0.03, tokens=120000, provider="Baidu"),
     )
     fallback = _FakeAgent(
         "anthropic/claude-opus-4.6",
@@ -240,7 +240,7 @@ async def test_fallback_on_schema_invalid_output(bad_structured, caplog):
 async def test_fallback_transport_failure_propagates_loudly():
     """A transport failure on the *fallback* is the loud terminal failure —
     it propagates (topic fails); it is never swallowed into a silent success."""
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("primary down", status_code=500))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("primary down", status_code=500))
     fallback = _FakeAgent("anthropic/claude-opus-4.6", exc=AgentAPIError("fallback down", status_code=500))
     w = WriterWithFallback(primary, fallback, WRITER_SCHEMA)
 
@@ -251,11 +251,11 @@ async def test_fallback_transport_failure_propagates_loudly():
 
 @pytest.mark.asyncio
 async def test_reset_call_metrics_clears_markers_and_underlying():
-    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.02, tokens=5))
+    primary = _FakeAgent("z-ai/glm-5.4", result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.02, tokens=5))
     fallback = _FakeAgent("anthropic/claude-opus-4.6")
     w = WriterWithFallback(primary, fallback, WRITER_SCHEMA)
     await w.run("msg")
-    assert w.last_model_used == "z-ai/glm-5.2"
+    assert w.last_model_used == "z-ai/glm-5.4"
 
     w.reset_call_metrics()
     assert w.last_cost_usd == 0.0 and w.last_tokens == 0
@@ -274,7 +274,7 @@ class _Stage:
 
 @pytest.mark.asyncio
 async def test_runner_surfaces_writer_fallback_marker():
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("down", status_code=500))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("down", status_code=500))
     fallback = _FakeAgent(
         "anthropic/claude-opus-4.6",
         result=_result("anthropic/claude-opus-4.6", VALID_OUTPUT, cost=0.13, tokens=800, provider="Anthropic"),
@@ -293,15 +293,15 @@ async def test_runner_surfaces_writer_fallback_marker():
 @pytest.mark.asyncio
 async def test_runner_marks_writer_no_fallback_on_happy_path():
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.05, tokens=600, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.05, tokens=600, provider="Baidu"),
     )
     fallback = _FakeAgent("anthropic/claude-opus-4.6")
     w = WriterWithFallback(primary, fallback, WRITER_SCHEMA)
     await w.run("msg")
 
     metrics = _collect_agent_metrics(_Stage(w))
-    assert metrics["model_used"] == "z-ai/glm-5.2"
+    assert metrics["model_used"] == "z-ai/glm-5.4"
     assert metrics["provider_used"] == "Baidu"
     assert metrics["writer_fallback_used"] is False   # present + False on the happy path
 
@@ -339,11 +339,11 @@ def test_writer_output_schema_validity_gate():
 
 
 def test_glm_writer_routing_constant_is_fp8_and_fail_loud():
-    assert GLM_5_2_WRITER_FP8_ROUTING["order"] == [
-        "streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"]
-    assert GLM_5_2_WRITER_FP8_ROUTING["allow_fallbacks"] is False
-    assert GLM_5_2_WRITER_FP8_ROUTING["quantizations"] == ["fp8"]
-    assert all(t.endswith("/fp8") for t in GLM_5_2_WRITER_FP8_ROUTING["order"])
+    assert GLM_5_4_WRITER_FP8_ROUTING["order"] == [
+        "pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"]
+    assert GLM_5_4_WRITER_FP8_ROUTING["allow_fallbacks"] is False
+    assert GLM_5_4_WRITER_FP8_ROUTING["quantizations"] == ["fp8"]
+    assert all(t.endswith("/fp8") for t in GLM_5_4_WRITER_FP8_ROUTING["order"])
 
 
 def test_create_agents_writer_is_glm_with_cross_family_fallback(monkeypatch):
@@ -359,11 +359,11 @@ def test_create_agents_writer_is_glm_with_cross_family_fallback(monkeypatch):
         assert isinstance(writer, WriterWithFallback)
         assert writer.fallback_marker_key == "writer_fallback_used"
         # primary — the binding GLM operating point
-        assert writer.primary.model == "z-ai/glm-5.2"
+        assert writer.primary.model == "z-ai/glm-5.4"
         assert writer.primary.temperature == 0.3
         assert writer.primary.max_tokens == 120000
-        assert writer.primary.reasoning == "xhigh"
-        assert writer.primary._provider_routing == GLM_5_2_WRITER_FP8_ROUTING
+        assert writer.primary.reasoning == "max"
+        assert writer.primary._provider_routing == GLM_5_4_WRITER_FP8_ROUTING
         assert writer.primary.output_schema == WRITER_SCHEMA
         # fallback — open weights, other model family (2026-12-30)
         assert writer.fallback.model == "deepseek/deepseek-v4-pro-0813"

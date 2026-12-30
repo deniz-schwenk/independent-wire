@@ -98,7 +98,7 @@ class AgentResult:
 - **Tool calls handled inside the agent loop** — same pattern as Nanobot's `loop.py`
 - **Structured output** via `output_schema`, in one of two modes (`structured_output_mode`):
   - **`strict_schema`** (the default): the schema is wired as `response_format: {type: "json_schema", strict: true, schema: ...}` on the OpenRouter API call. For Anthropic models, OpenRouter applies the `anthropic-beta: structured-outputs-2025-11-13` header automatically. The decoder masks tokens that would violate the schema before sampling, so an agent in this mode cannot emit fields outside its schema.
-  - **`json_object`**: only `{type: "json_object"}` is sent, and `deepseek_direct` is always coerced to it. It is used where the route offers no strict decoding: every DeepSeek rung and every GLM-5.3 Z.AI route. There, conformance is enforced by the stage's fallback wrapper, which validates against the live schema, so a schema-invalid final answer engages the next rung (see *Error Handling and Retries*).
+  - **`json_object`**: only `{type: "json_object"}` is sent, and `deepseek_direct` is always coerced to it. It is used where the route offers no strict decoding: every DeepSeek rung and every GLM-5.3-flash Z.AI route. The perspective draft and the bias judge (GLM-5.4) keep it as measured, although their hosts offer strict decoding. There, conformance is enforced by the stage's fallback wrapper, which validates against the live schema, so a schema-invalid final answer engages the next rung (see *Error Handling and Retries*).
   - In both modes, all production agent schemas live in `src/schemas.py` as a single source of truth. Defense-in-depth (`_extract_dict`, `_extract_list`, `_parse_json`, the in-Agent truncated-JSON repair, `_parse_or_retry_structured`) preserved as fallback when the schema fails to compile or a provider falls back.
 - **Memory is a file path**, not a framework feature; loaded into the User-turn `<memory>` block when set
 - **Two-file prompt convention** (S13): every agent has `agents/{name}/SYSTEM.md` (identity) + `agents/{name}/INSTRUCTIONS.md` (per-run task spec). Researcher and Hydration Aggregator use phase-named pairs (`PLAN-*`, `ASSEMBLE-*`, `PHASE1-*`, `PHASE2-*`).
@@ -390,18 +390,18 @@ The authoritative table, with max_tokens, routing constants and every fallback r
 | Agent | Model (route) | Temp | Level | Fallback | Notes |
 |-------|-------|---:|---|---|---|
 | curator_topic_discovery | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | medium | channel C (transport) | Only Curator-side LLM. RUN-LEVEL: final failure kills the run |
-| editor | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-EDITOR-SWAP-GLM; marker `editor_fallback_used` |
+| editor | z-ai/glm-5.4 (OpenRouter fp8 pin, strict schema) | 0.3 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-EDITOR-SWAP-GLM; marker `editor_fallback_used` |
 | researcher_hydrated_plan | deepseek-v4-pro (channel C, `deepseek_direct`) | omitted | low | ① deepseek/deepseek-v4-pro-0813 (OpenRouter, pinned `deepseek`) ② z-ai/glm-5.4 (strict) | `PlannerWithFallbackLadder`; marker `planner_fallback_used` |
 | researcher_plan *(non-hydrated only)* | deepseek/deepseek-v4-pro-0813 | omitted | low | — | Not used by the production runner |
 | researcher_assemble | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | low | channel C (transport) | |
 | resolve_actor_aliases | deepseek/deepseek-v4.1-flash (channel A) | 0.5 | low | channel C (transport) | Empty-answer gate + merge-validation detector (below) |
 | hydration_aggregator_phase1 | deepseek/deepseek-v4.1-flash (channel A) | 0.3 | medium | channel C (transport) | Per-chunk extraction (parallel, chunked) |
 | hydration_aggregator_phase2 | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | Cross-corpus reducer (single call). TASK-SWAP-FM-BUNDLE; confirmed swap |
-| perspective | draft z-ai/glm-5.3 → verify z-ai/glm-5.3-flash (Z.AI pin) | omitted / 1.0, top_p 0.95 | high / high | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `PerspectiveDraftVerifyChain`, TASK-PERSPECTIVE-SWAP; one logged second attempt of the draft on SiliconFlow / Sail Research (same weights); `model_used` names the authoring leg |
-| writer | z-ai/glm-5.2 (OpenRouter fp8 pin, strict schema) | 0.3 | xhigh | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-WRITER-SWAP-GLM; marker `writer_fallback_used` |
+| perspective | draft z-ai/glm-5.4 (fp8 pin) → verify z-ai/glm-5.3-flash (Z.AI pin) | omitted / 1.0, top_p 0.95 | high / high | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `PerspectiveDraftVerifyChain`, TASK-PERSPECTIVE-SWAP; one logged second attempt of the draft on Parasail / Venice / Z.AI (same weights); `model_used` names the authoring leg |
+| writer | z-ai/glm-5.4 (OpenRouter fp8 pin, strict schema) | 0.3 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-WRITER-SWAP-GLM; marker `writer_fallback_used` |
 | qa_analyze | z-ai/glm-5.3-flash (Z.AI pin) | 1.0, top_p 0.95 | max | deepseek-v4-pro-0813 (`deepseek` pin, json_object) | TASK-SWAP-FM-BUNDLE; cost-led swap (two failed pre-registered confirmations on record) |
 | consolidator | deepseek/deepseek-v4.1-flash (channel A) | 0.3 | minimal | channel C (transport) | Post-QA: voices_missing + topics_missing |
-| bias_language | composite: extractor deepseek/deepseek-v4.1-flash ×3 (+1 adaptive) → judge z-ai/glm-5.3 ×2 | 0.8 / omitted | minimal / high | extractor: channel C; judge: deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `BiasComposite`: Python union (+ lexicon) and Python tier assignment. Judge on glm-5.3 since TASK-BIASJUDGE-SWAP |
+| bias_language | composite: extractor deepseek/deepseek-v4.1-flash ×3 (+1 adaptive) → judge z-ai/glm-5.4 ×2 | 0.8 / omitted | minimal / high | extractor: channel C; judge: deepseek-v4-pro-0813 (`deepseek` pin, json_object) | `BiasComposite`: Python union (+ lexicon) and Python tier assignment. Judge on GLM since TASK-BIASJUDGE-SWAP (5.3, then 5.4 since 2026-12-30) |
 
 **Routes.**
 - **Channel A** is OpenRouter pinned to the vendor's own endpoint (`{"order": ["deepseek"], "allow_fallbacks": false}`).

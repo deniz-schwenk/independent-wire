@@ -121,8 +121,8 @@ def test_a_zero_dollar_flash_call_now_means_a_fallback_fired(monkeypatch):
 
 
 @pytest.mark.parametrize("key,expected", [
-    ("editor", "z-ai/glm-5.2"),
-    ("writer", "z-ai/glm-5.2"),
+    ("editor", "z-ai/glm-5.4"),
+    ("writer", "z-ai/glm-5.4"),
     ("qa_analyze", "z-ai/glm-5.3-flash"),
     ("hydration_aggregator_phase2", "z-ai/glm-5.3-flash"),
 ])

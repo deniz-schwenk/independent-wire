@@ -1,7 +1,7 @@
-"""editor swap to GLM-5.2 + Sonnet-5 model fallback — TASK-EDITOR-SWAP-GLM.
+"""editor swap to GLM (5.2 in July, 5.4 since 2026-12-30) + Sonnet-5 model fallback — TASK-EDITOR-SWAP-GLM.
 
 Covers:
-  * exact request bodies for the primary (GLM-5.2 @ xhigh, temp 0.3, max_tokens
+  * exact request bodies for the primary (GLM-5.4 @ max, since 2026-12-30, temp 0.3, max_tokens
     120000, fp8 pin) and the fallback (Sonnet-5, reasoning {enabled,effort:high},
     NO temperature, max_tokens 64000, no provider pin — the eval's 22/22 point);
   * the fallback fires on a simulated final transport failure AND on
@@ -27,7 +27,7 @@ from src.agent import Agent, AgentAPIError, AgentError, AgentResult
 from src.editor_fallback import EditorWithFallback, output_is_schema_valid
 from src.runner.runner import _collect_agent_metrics
 from src.schemas import EDITOR_SCHEMA
-from scripts.run import GLM_5_2_EDITOR_FP8_ROUTING
+from scripts.run import GLM_5_4_EDITOR_FP8_ROUTING
 
 # Minimal EDITOR_SCHEMA-valid output (one assignment, all six required keys).
 VALID_OUTPUT = {
@@ -54,7 +54,7 @@ def prompt_file(tmp_path) -> str:
 def _mk_agent(prompt_file, **kw) -> Agent:
     return Agent(
         name="t",
-        model=kw.pop("model", "z-ai/glm-5.2"),
+        model=kw.pop("model", "z-ai/glm-5.4"),
         system_prompt_path=prompt_file,
         instructions_path=prompt_file,
         api_key="fake-key-for-unit-test",
@@ -78,22 +78,22 @@ async def _captured_kwargs(agent: Agent, output_schema=None) -> dict:
 
 @pytest.mark.asyncio
 async def test_primary_glm_request_body_exact(prompt_file):
-    """Primary = GLM-5.2 @ xhigh, temp 0.3, max_tokens 120000, fp8 pin."""
+    """Primary = GLM-5.4 @ max, temp 0.3, max_tokens 120000, fp8 pin."""
     agent = _mk_agent(
         prompt_file,
-        model="z-ai/glm-5.2",
+        model="z-ai/glm-5.4",
         temperature=0.3,
         max_tokens=120000,
-        reasoning="xhigh",
-        provider_routing=GLM_5_2_EDITOR_FP8_ROUTING,
+        reasoning="max",
+        provider_routing=GLM_5_4_EDITOR_FP8_ROUTING,
     )
     kw = await _captured_kwargs(agent, output_schema=EDITOR_SCHEMA)
-    assert kw["model"] == "z-ai/glm-5.2"
+    assert kw["model"] == "z-ai/glm-5.4"
     assert kw["temperature"] == 0.3
     assert kw["max_tokens"] == 120000
-    assert kw["extra_body"]["reasoning"] == {"effort": "xhigh"}
+    assert kw["extra_body"]["reasoning"] == {"effort": "max"}
     assert kw["extra_body"]["provider"] == {
-        "order": ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"],
+        "order": ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"],
         "allow_fallbacks": False,
         "quantizations": ["fp8"],
         "require_parameters": True,  # added by Agent for schema calls
@@ -166,8 +166,8 @@ def _result(model, structured, cost=0.0, tokens=0, provider=""):
 @pytest.mark.asyncio
 async def test_no_fallback_on_valid_primary_output(caplog):
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.02, tokens=500, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.02, tokens=500, provider="Baidu"),
     )
     fallback = _FakeAgent("anthropic/claude-sonnet-5")
     e = EditorWithFallback(primary, fallback, EDITOR_SCHEMA)
@@ -178,7 +178,7 @@ async def test_no_fallback_on_valid_primary_output(caplog):
     assert res is primary._result
     assert fallback.run_calls == 0
     assert e.last_fallback_used is False
-    assert e.last_model_used == "z-ai/glm-5.2"
+    assert e.last_model_used == "z-ai/glm-5.4"
     assert e.last_provider_used == "Baidu"
     assert e.last_cost_usd == 0.02 and e.last_tokens == 500
     assert "FALLBACK" not in caplog.text        # nothing loud on the happy path
@@ -187,7 +187,7 @@ async def test_no_fallback_on_valid_primary_output(caplog):
 @pytest.mark.asyncio
 async def test_fallback_on_transport_failure(caplog):
     """Simulated exhausted-retries transport failure across all pinned providers."""
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("all providers down", status_code=502))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("all providers down", status_code=502))
     fallback = _FakeAgent(
         "anthropic/claude-sonnet-5",
         result=_result("anthropic/claude-sonnet-5", VALID_OUTPUT, cost=0.07, tokens=800, provider="Azure"),
@@ -222,8 +222,8 @@ async def test_fallback_on_transport_failure(caplog):
 )
 async def test_fallback_on_schema_invalid_output(bad_structured, caplog):
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", bad_structured, cost=0.03, tokens=13000, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", bad_structured, cost=0.03, tokens=13000, provider="Baidu"),
     )
     fallback = _FakeAgent(
         "anthropic/claude-sonnet-5",
@@ -247,7 +247,7 @@ async def test_fallback_on_schema_invalid_output(bad_structured, caplog):
 async def test_fallback_transport_failure_propagates_loudly():
     """A transport failure on the *fallback* is the loud terminal failure — it
     propagates (the run fails); it is never swallowed into a silent success."""
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("primary down", status_code=500))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("primary down", status_code=500))
     fallback = _FakeAgent("anthropic/claude-sonnet-5", exc=AgentAPIError("fallback down", status_code=500))
     e = EditorWithFallback(primary, fallback, EDITOR_SCHEMA)
 
@@ -258,11 +258,11 @@ async def test_fallback_transport_failure_propagates_loudly():
 
 @pytest.mark.asyncio
 async def test_reset_call_metrics_clears_markers_and_underlying():
-    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.02, tokens=5))
+    primary = _FakeAgent("z-ai/glm-5.4", result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.02, tokens=5))
     fallback = _FakeAgent("anthropic/claude-sonnet-5")
     e = EditorWithFallback(primary, fallback, EDITOR_SCHEMA)
     await e.run("msg")
-    assert e.last_model_used == "z-ai/glm-5.2"
+    assert e.last_model_used == "z-ai/glm-5.4"
 
     e.reset_call_metrics()
     assert e.last_cost_usd == 0.0 and e.last_tokens == 0
@@ -281,7 +281,7 @@ class _Stage:
 
 @pytest.mark.asyncio
 async def test_runner_surfaces_editor_fallback_marker():
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentAPIError("down", status_code=500))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentAPIError("down", status_code=500))
     fallback = _FakeAgent(
         "anthropic/claude-sonnet-5",
         result=_result("anthropic/claude-sonnet-5", VALID_OUTPUT, cost=0.07, tokens=800, provider="Azure"),
@@ -301,15 +301,15 @@ async def test_runner_surfaces_editor_fallback_marker():
 @pytest.mark.asyncio
 async def test_runner_marks_editor_no_fallback_on_happy_path():
     primary = _FakeAgent(
-        "z-ai/glm-5.2",
-        result=_result("z-ai/glm-5.2", VALID_OUTPUT, cost=0.03, tokens=600, provider="Baidu"),
+        "z-ai/glm-5.4",
+        result=_result("z-ai/glm-5.4", VALID_OUTPUT, cost=0.03, tokens=600, provider="Baidu"),
     )
     fallback = _FakeAgent("anthropic/claude-sonnet-5")
     e = EditorWithFallback(primary, fallback, EDITOR_SCHEMA)
     await e.run("msg")
 
     metrics = _collect_agent_metrics(_Stage(e))
-    assert metrics["model_used"] == "z-ai/glm-5.2"
+    assert metrics["model_used"] == "z-ai/glm-5.4"
     assert metrics["provider_used"] == "Baidu"
     assert metrics["editor_fallback_used"] is False   # present + False on the happy path
 
@@ -345,11 +345,11 @@ def test_editor_output_schema_validity_gate():
 
 
 def test_glm_editor_routing_constant_is_fp8_and_fail_loud():
-    assert GLM_5_2_EDITOR_FP8_ROUTING["order"] == [
-        "streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"]
-    assert GLM_5_2_EDITOR_FP8_ROUTING["allow_fallbacks"] is False
-    assert GLM_5_2_EDITOR_FP8_ROUTING["quantizations"] == ["fp8"]
-    assert all(t.endswith("/fp8") for t in GLM_5_2_EDITOR_FP8_ROUTING["order"])
+    assert GLM_5_4_EDITOR_FP8_ROUTING["order"] == [
+        "pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"]
+    assert GLM_5_4_EDITOR_FP8_ROUTING["allow_fallbacks"] is False
+    assert GLM_5_4_EDITOR_FP8_ROUTING["quantizations"] == ["fp8"]
+    assert all(t.endswith("/fp8") for t in GLM_5_4_EDITOR_FP8_ROUTING["order"])
 
 
 def test_create_agents_editor_is_glm_with_cross_family_fallback(monkeypatch):
@@ -365,11 +365,11 @@ def test_create_agents_editor_is_glm_with_cross_family_fallback(monkeypatch):
         assert isinstance(editor, EditorWithFallback)
         assert editor.fallback_marker_key == "editor_fallback_used"
         # primary — the binding GLM operating point
-        assert editor.primary.model == "z-ai/glm-5.2"
+        assert editor.primary.model == "z-ai/glm-5.4"
         assert editor.primary.temperature == 0.3
         assert editor.primary.max_tokens == 120000
-        assert editor.primary.reasoning == "xhigh"
-        assert editor.primary._provider_routing == GLM_5_2_EDITOR_FP8_ROUTING
+        assert editor.primary.reasoning == "max"
+        assert editor.primary._provider_routing == GLM_5_4_EDITOR_FP8_ROUTING
         assert editor.primary.output_schema == EDITOR_SCHEMA
         # fallback — open weights, other model family (2026-12-30)
         assert editor.fallback.model == "deepseek/deepseek-v4-pro-0813"
@@ -396,7 +396,7 @@ def _editor(primary, fallback):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("empty", [{"assignments": []}, REJECTED])
 async def test_empty_primary_selection_triggers_the_fallback(empty):
-    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", empty))
+    primary = _FakeAgent("z-ai/glm-5.4", result=_result("z-ai/glm-5.4", empty))
     fallback = _FakeAgent("other/model", result=_result("other/model", VALID_OUTPUT))
     e = _editor(primary, fallback)
     res = await e.run("msg", context=TOPICS)
@@ -408,7 +408,7 @@ async def test_empty_primary_selection_triggers_the_fallback(empty):
 @pytest.mark.parametrize("answer", [
     {"assignments": []}, {"topics": VALID_OUTPUT["assignments"]}, None])
 async def test_empty_fallback_selection_fails_loudly(answer):
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentError("429"))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentError("429"))
     fallback = _FakeAgent("other/model", result=_result("other/model", answer))
     with pytest.raises(AgentError, match="no accepted topic"):
         await _editor(primary, fallback).run("msg", context=TOPICS)
@@ -417,7 +417,7 @@ async def test_empty_fallback_selection_fails_loudly(answer):
 @pytest.mark.asyncio
 async def test_bare_array_from_the_fallback_is_a_selection():
     """The prompt shows a bare array and EditorStage accepts one."""
-    primary = _FakeAgent("z-ai/glm-5.2", exc=AgentError("429"))
+    primary = _FakeAgent("z-ai/glm-5.4", exc=AgentError("429"))
     fallback = _FakeAgent("other/model", result=_result(
         "other/model", VALID_OUTPUT["assignments"]))
     res = await _editor(primary, fallback).run("msg", context=TOPICS)
@@ -426,7 +426,7 @@ async def test_bare_array_from_the_fallback_is_a_selection():
 
 @pytest.mark.asyncio
 async def test_no_candidates_means_an_empty_selection_is_fine():
-    primary = _FakeAgent("z-ai/glm-5.2", result=_result("z-ai/glm-5.2", {"assignments": []}))
+    primary = _FakeAgent("z-ai/glm-5.4", result=_result("z-ai/glm-5.4", {"assignments": []}))
     fallback = _FakeAgent("other/model")
     await _editor(primary, fallback).run("msg", context={"topics": []})
     assert fallback.run_calls == 0

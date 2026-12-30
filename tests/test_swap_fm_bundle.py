@@ -95,18 +95,17 @@ def test_the_fallback_rungs_are_cross_family(agents, stage, model, max_tokens):
     assert f.max_tokens == max_tokens, stage
 
 
-def test_writer_and_editor_stay_on_glm_5_2(agents):
-    """Explicitly out of scope, and the easiest thing to break by accident:
-    all four prose stages ran GLM-5.2 under near-identical fp8 pins, so a
-    careless swap takes the wrong pair with it."""
+def test_writer_and_editor_run_glm_5_4_on_fp8_hosts(agents):
+    """Newest flagship GLM since 2026-12-30, on third-party fp8 hosts with a
+    strict schema. The qa and phase-2 stages stay on the flash model."""
     for stage in ("writer", "editor"):
         p = agents[stage].primary
-        assert p.model == "z-ai/glm-5.2", stage
-        assert p.reasoning == "xhigh", stage
+        assert p.model == "z-ai/glm-5.4", stage
+        assert p.reasoning == "max", stage
         assert p.temperature != 1.0, stage
         # still on the third-party fp8 route, not the vendor endpoint
         assert p._provider_routing["quantizations"] == ["fp8"], stage
-        assert p._provider_routing["order"] == ["streamlake/fp8", "doubleword/fp8", "alibaba/fp8", "baseten/fp8"], stage
+        assert p._provider_routing["order"] == ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"], stage
 
 
 def test_no_other_stage_moved_to_glm_5_3_flash(agents):
@@ -141,14 +140,16 @@ def test_no_other_stage_moved_to_glm_5_3_flash(agents):
     assert "z-ai/glm-5.3-flash" not in models(agents["bias_language"])
 
 
-def test_the_dead_glm_5_2_pins_are_gone():
+def test_the_dead_glm_pins_are_gone():
     """Both stages' fp8 constants died with their primaries. Leaving a pin
     nothing references is how a future reader concludes the stage still runs
     under it."""
     import scripts.run as run
 
-    assert not hasattr(run, "GLM_5_2_QA_FP8_ROUTING")
-    assert not hasattr(run, "GLM_5_2_HYDRATION_P2_FP8_ROUTING")
+    dead = [n for n in vars(run) if n.startswith(("GLM_5_2_", "GLM_5_3_"))]
+    assert sorted(dead) == [
+        "GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING", "GLM_5_3_FLASH_QA_ZAI_ROUTING",
+        "GLM_5_3_PERSPECTIVE_ZAI_ROUTING"]  # the three flash legs, still live
     # ...and the two that are still live are still live
-    assert hasattr(run, "GLM_5_2_WRITER_FP8_ROUTING")
-    assert hasattr(run, "GLM_5_2_EDITOR_FP8_ROUTING")
+    assert hasattr(run, "GLM_5_4_WRITER_FP8_ROUTING")
+    assert hasattr(run, "GLM_5_4_EDITOR_FP8_ROUTING")
