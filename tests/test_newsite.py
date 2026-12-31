@@ -7,8 +7,21 @@ from pathlib import Path
 
 import pytest
 
-from newsite import build, draw, model
+from newsite import build, draw, land, model
 from newsite.themes import Register
+
+
+
+@pytest.fixture(autouse=True)
+def lists(monkeypatch):
+    """Die meisten Tests prüfen auch die zwei Listen, die zurzeit abgeschaltet sind."""
+    monkeypatch.setattr(model, "LISTS", True)
+
+
+@pytest.fixture(autouse=True)
+def drawer(monkeypatch, tmp_path_factory):
+    """Landschaften landen nicht im echten Ablageordner."""
+    monkeypatch.setattr(land, "FOLDER", tmp_path_factory.getbasetemp() / "landscape")
 
 
 def tp(i="tp-2026-12-25-001"):
@@ -207,3 +220,38 @@ def test_a_role_that_repeats_the_name_is_left_out():
     from newsite.pages import tells
     assert not tells({"name": "Bundesregierung", "role": "Bundesregierung"}) and not tells({"name": "Generalstab der Ukraine", "role": "Generalstab"})
     assert tells({"name": "Kim", "role": "Staatschef"}) and tells({"name": "Anna", "role": "Ministerin"}) and not tells({"name": "Anna", "role": ""})
+
+
+def test_a_statement_without_a_tier_is_a_voice():
+    t = tp()
+    t["actors"] += [{"id": f"actor-00{i}", "name": n, "type": "civil_society", "role": "", "quotes": [q]} for i, n, q in (
+        (4, "Dora", {"evidence_type": None, "position": "Prices must fall.", "verbatim": None}), (5, "Emil", {"evidence_type": None, "position": None, "verbatim": None}))]
+    d = model.build(t, t, "en")
+    assert {a["name"] for a in d["actors"] if a["speaks"]} == {"Anna", "Cem", "Dora"} and d["counts"]["groups"]["civil_society"] == 1
+
+
+def test_a_role_nobody_translated_stays_off_the_german_page():
+    t = tp()
+    assert not any(a["role"] for a in model.build(t, t, "de")["actors"]) and all(a["role"] for a in model.build(t, t, "en")["actors"])
+
+
+def test_every_source_is_one_layer_and_a_missing_region_is_a_hole():
+    regs = dict.fromkeys(land.REGIONS["en"], 0) | {"europe_central_asia": 6, "south_asia": 2}
+    svg = land.get(regs, "mark", "de")
+    assert svg.count("<path") == 3 + 6, "drei Stufen Sockel, dann je Quelle eine Schicht"
+    assert svg.count("<ellipse") == 5 and "<text" not in svg and 'aria-hidden="true"' in svg
+    named = land.get(regs, "narrow", "de")
+    assert "S\u00fcdasien" in named and named.count(">0</text>") == 5 and 'aria-label="Europa und Zentralasien 6, S\u00fcdasien 2' in named
+
+
+def test_landscapes_are_kept_and_a_failed_one_leaves_the_bars(world, monkeypatch):
+    regs = dict.fromkeys(land.REGIONS["en"], 0) | {"south_asia": 3}
+    land.get(regs, "mark", "en")
+    monkeypatch.setattr(land, "_seen", {})
+    monkeypatch.setattr(land, "landscape", lambda *a: 1 / 0)
+    assert land.warm([(regs, "mark", "en")]) == 0, "liegt schon im Ordner"
+    monkeypatch.setattr(land, "FOLDER", world / "leer")
+    monkeypatch.setattr(land, "ProcessPoolExecutor", lambda n: __import__("contextlib").nullcontext(type("P", (), {"map": staticmethod(map)})))
+    assert not run(world)["failed"]
+    assert '<ul class="reg">' in (world / "site/neu/reports/tp-2026-12-25-001.html").read_text()
+    assert land.get(dict.fromkeys(regs, 0), "wide", "en") == ""

@@ -1,0 +1,631 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-001",
+ "facts": [
+  {
+   "statement": "US-Streitkräfte haben am 28. Dezember eine Marinewerft und Militäranlagen in Havanna getroffen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-016",
+    "src-021",
+    "src-023"
+   ]
+  },
+  {
+   "statement": "Kubas Außenminister Bruno Rodríguez gab bekannt, Kuba habe die diplomatischen Beziehungen zu den Vereinigten Staaten abgebrochen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-020",
+    "src-034"
+   ]
+  },
+  {
+   "statement": "Bei einer Dringlichkeitssitzung des UN-Sicherheitsrats verurteilten Russland und China den Schlag, eine Resolution wurde nicht verabschiedet.",
+   "stated_by": null,
+   "source_ids": [
+    "src-016",
+    "src-018",
+    "src-023",
+    "src-024"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Haben die in Havanna getroffenen Anlagen Angriffsdrohnen und Raketen produziert?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, die Anlagen bauten und testeten Angriffsdrohnen und Raketen, die die Vereinigten Staaten bedrohen",
+     "label": "Ja, Drohnen- und Raketenanlagen",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Präsident Donald Trump",
+     "source_ids": [
+      "src-009",
+      "src-023",
+      "src-032"
+     ]
+    },
+    {
+     "answer": "Nein, ein Teil der beschädigten Anlage fertigte Herde und Töpfe, und Kuba hat keine auf die USA gerichteten Waffen",
+     "label": "Herde und Töpfe, keine Angriffsdrohnen",
+     "value": null,
+     "unit": null,
+     "held_by": "Kubas Präsident Miguel Díaz-Canel",
+     "source_ids": [
+      "src-009",
+      "src-027"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US-Streitkräfte haben am 28. Dezember eine Werft und Militäranlagen in Havanna getroffen; nach Angaben Washingtons beherbergten sie ein Drohnen- und Raketenprogramm.",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-021",
+    "src-023",
+    "src-006"
+   ]
+  },
+  {
+   "text": "Kuba bestreitet, Waffen auf die USA gerichtet zu haben, erklärt, dass ein Teil der beschädigten Anlage Haushaltswaren herstellte, und hat die Beziehungen zu Washington abgebrochen.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-020",
+    "src-027"
+   ]
+  },
+  {
+   "text": "Russland und China verurteilten den Schlag bei den Vereinten Nationen; Argentinien und Kolumbien unterstützten ihn, Brasilien, Mexiko und Kanada äußerten tiefe Besorgnis.",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Trump sagt, Rubio führe täglich Gespräche mit Kuba und ein weiterer Schlag sei möglich; Kubas stellvertretender Außenminister sagt, es gebe keine Verhandlungen.",
+   "source_ids": [
+    "src-001",
+    "src-027",
+    "src-020"
+   ]
+  }
+ ],
+ "headline": "Trump warnt vor weiteren Angriffen, während Regierungen US-Schlag auf Kuba verurteilen",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "USA: Offensivwaffen Kubas rechtfertigten den Schlag",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Ziel ist ein „freies Kuba“ und das Ende der kommunistischen Herrschaft",
+   "not_holders": [
+    "actor-023"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump: weitere Schläge möglich, falls Kuba sich widersetzt",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kuba: keine Angriffswaffen, Vorwand der USA falsch",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "US-Schlag verstößt gegen Völkerrecht und UN-Charta",
+   "not_holders": [],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Großbritannien und Deutschland: keine Rechtsbelege, keine Unterstützung",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Skeptiker: kein Nachweis für eine Bedrohung der USA durch Kuba",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "US-Demokraten: Kongress muss Angriffe auf Kuba stoppen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kolumbien und Argentinien unterstützen US-Schlag auf Kuba",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Internationale Stimmen fordern ein Ende der Angriffe und mehr Diplomatie",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "US-Flugzeugbesatzungen, die den Schlag flogen"
+  },
+  {
+   "index": 1,
+   "short_name": "Kubanische Offiziere in den getroffenen Anlagen"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Waffenermittler vor Ort"
+  },
+  {
+   "index": 3,
+   "short_name": "Reedereien in der Floridastraße"
+  },
+  {
+   "index": 4,
+   "short_name": "Rechtsberater im US-Außenamt und Pentagon"
+  },
+  {
+   "index": 5,
+   "short_name": "Familien kubanischer politischer Gefangener"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Cuba was developing an offensive drone and missile programme that threatened the United States, so the strike was necessary to protect US security.",
+    "source_ids": [
+     "src-003",
+     "src-004",
+     "src-005",
+     "src-006",
+     "src-007",
+     "src-009",
+     "src-011",
+     "src-012",
+     "src-016",
+     "src-018",
+     "src-019",
+     "src-020",
+     "src-021",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-029",
+     "src-030",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-034",
+     "src-036",
+     "src-037",
+     "src-042",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-004",
+     "actor-001",
+     "actor-032",
+     "actor-064",
+     "actor-087",
+     "actor-124"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "Ending Communist rule in Cuba and bringing about a “free Cuba” is the goal of US pressure and military action.",
+    "source_ids": [
+     "src-007",
+     "src-009",
+     "src-012",
+     "src-014",
+     "src-020",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-026"
+    ],
+    "stated": [
+     "actor-023",
+     "actor-004",
+     "actor-001",
+     "actor-002",
+     "actor-077"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "Further US strikes or military action remain possible, especially if Cuba retaliates or refuses to comply.",
+    "source_ids": [
+     "src-001",
+     "src-011",
+     "src-012",
+     "src-014",
+     "src-021",
+     "src-022",
+     "src-026",
+     "src-034",
+     "src-037",
+     "src-049"
+    ],
+    "stated": [
+     "actor-001"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Cuba has not acquired or developed offensive weapons aimed at the United States, and the US pretext for the strike is false.",
+    "source_ids": [
+     "src-006",
+     "src-007",
+     "src-009",
+     "src-011",
+     "src-016",
+     "src-019",
+     "src-020",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-026",
+     "src-027",
+     "src-032",
+     "src-036",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-026",
+     "actor-028",
+     "actor-061",
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "The US strike violates international law and the UN Charter and constitutes unlawful aggression.",
+    "source_ids": [
+     "src-003",
+     "src-009",
+     "src-010",
+     "src-011",
+     "src-012",
+     "src-016",
+     "src-019",
+     "src-020",
+     "src-021",
+     "src-023",
+     "src-024",
+     "src-028",
+     "src-029",
+     "src-030",
+     "src-032",
+     "src-047"
+    ],
+    "stated": [
+     "actor-003",
+     "actor-007",
+     "actor-037",
+     "actor-040",
+     "actor-043",
+     "actor-047",
+     "actor-056",
+     "actor-061",
+     "actor-065",
+     "actor-026",
+     "actor-071",
+     "actor-062",
+     "actor-112",
+     "actor-115",
+     "actor-106",
+     "actor-017",
+     "actor-171"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "The UK and Germany have seen no evidence that the strike is consistent with international law and cannot support it.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-023",
+     "src-024"
+    ],
+    "stated": [
+     "actor-038",
+     "actor-042",
+     "actor-104"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "There is no credible evidence that Cuba posed an imminent or capable threat to the United States.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-020",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-034",
+     "actor-067",
+     "actor-075",
+     "actor-158",
+     "actor-159",
+     "actor-160",
+     "actor-162",
+     "actor-163",
+     "actor-164"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Congress did not authorize the strike and must act to block further military action against Cuba.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-020",
+     "src-022",
+     "src-024",
+     "src-046"
+    ],
+    "stated": [
+     "actor-035",
+     "actor-067",
+     "actor-166"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "The US strike against Cuba is justified and deserves support.",
+    "source_ids": [
+     "src-003",
+     "src-004",
+     "src-021",
+     "src-031",
+     "src-035"
+    ],
+    "stated": [
+     "actor-013",
+     "actor-014",
+     "actor-020",
+     "actor-021"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "All parties must halt further military action, show restraint and resolve the crisis through diplomacy.",
+    "source_ids": [
+     "src-003",
+     "src-006",
+     "src-008",
+     "src-010",
+     "src-011",
+     "src-015",
+     "src-016",
+     "src-022",
+     "src-024",
+     "src-032",
+     "src-036",
+     "src-043",
+     "src-047",
+     "src-048"
+    ],
+    "stated": [
+     "actor-007",
+     "actor-019",
+     "actor-030",
+     "actor-043",
+     "actor-044",
+     "actor-047",
+     "actor-049",
+     "actor-027",
+     "actor-090",
+     "actor-017",
+     "actor-137",
+     "actor-140",
+     "actor-143",
+     "actor-157",
+     "actor-167",
+     "actor-168",
+     "actor-169",
+     "actor-170",
+     "actor-173",
+     "actor-175",
+     "actor-029"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "military",
+    "description": "US aircrews who carried out the strike. They can describe the targeting, munitions and civilian-harm precautions used, which official accounts summarise only in general terms."
+   },
+   {
+    "type": "military",
+    "description": "Cuban officers at the struck facilities. They can say what the installations housed, handled or produced, beyond ministers’ denials and US targeting claims."
+   },
+   {
+    "type": "academia",
+    "description": "Independent on-site arms investigators. They could inspect debris and site damage to determine what was destroyed, beyond official claims and remote imagery."
+   },
+   {
+    "type": "industry",
+    "description": "Shipping operators in Florida Straits. Their vessels are invoked as the interest protected and they can assess whether Cuban drones actually endangered their routes."
+   },
+   {
+    "type": "government",
+    "description": "US State and Pentagon legal advisers. They could explain the legal test and evidence the administration relied on to justify pre-emptive force, which political officials have not set out."
+   },
+   {
+    "type": "civil_society",
+    "description": "Cuban dissidents and prisoners' families. They can say whether US pressure helps or worsens repression inside Cuba and whether they want further confrontation, unlike exile groups."
+   }
+  ]
+ },
+ "holders": {
+  "actor-004": {
+   "name": "Mike Waltz",
+   "role": "US-Botschafter bei den Vereinten Nationen"
+  },
+  "actor-001": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-032": {
+   "name": "Pete Hegseth",
+   "role": "US-Verteidigungsminister"
+  },
+  "actor-064": {
+   "name": "Weißes Haus",
+   "role": "Exekutivamt des US-Präsidenten"
+  },
+  "actor-087": {
+   "name": "Mario Díaz-Balart",
+   "role": "Republikanischer US-Kongressabgeordneter"
+  },
+  "actor-124": {
+   "name": "Washington",
+   "role": "US-Regierung"
+  },
+  "actor-002": {
+   "name": "Marco Rubio",
+   "role": "US-Außenminister"
+  },
+  "actor-077": {
+   "name": "Clara Maria Del Valle",
+   "role": "Vizepräsidentin der Cuban American National Foundation"
+  },
+  "actor-026": {
+   "name": "Miguel Díaz-Canel",
+   "role": "Präsident von Kuba"
+  },
+  "actor-028": {
+   "name": "Carlos Fernández de Cossío",
+   "role": "Stellvertretender Außenminister Kubas"
+  },
+  "actor-061": {
+   "name": "Ernesto Soberón Guzmán",
+   "role": "Kubanischer Vertreter bei den Vereinten Nationen"
+  },
+  "actor-006": {
+   "name": "Kubanische Regierung",
+   "role": "Regierung Kubas"
+  },
+  "actor-003": {
+   "name": "Sérgio França Danese",
+   "role": "Botschafter Brasiliens bei den Vereinten Nationen"
+  },
+  "actor-007": {
+   "name": "António Guterres",
+   "role": "UN-Generalsekretär"
+  },
+  "actor-037": {
+   "name": "Emmanuel Macron",
+   "role": "Präsident Frankreichs"
+  },
+  "actor-040": {
+   "name": "Russlands Vertreter",
+   "role": "Vertreter Russlands bei den Vereinten Nationen"
+  },
+  "actor-043": {
+   "name": "Fu Cong",
+   "role": "Chinas Botschafter bei den Vereinten Nationen"
+  },
+  "actor-047": {
+   "name": "Angola",
+   "role": "Regierung Angolas"
+  },
+  "actor-038": {
+   "name": "Bundesregierung",
+   "role": "Bundesregierung"
+  },
+  "actor-042": {
+   "name": "Britischer Botschafter bei den Vereinten Nationen",
+   "role": "Botschafter des Vereinigten Königreichs bei den Vereinten Nationen"
+  },
+  "actor-104": {
+   "name": "Andy Burnham",
+   "role": "Premierminister des Vereinigten Königreichs"
+  },
+  "actor-034": {
+   "name": "Chuck Schumer",
+   "role": "Fraktionschef der Demokraten im US-Senat"
+  },
+  "actor-067": {
+   "name": "18 demokratische Senatorinnen und Senatoren",
+   "role": "US-Senatoren"
+  },
+  "actor-075": {
+   "name": "Chris Van Hollen",
+   "role": "Demokratischer US-Senator"
+  },
+  "actor-158": {
+   "name": "CIA",
+   "role": "US-Geheimdienst"
+  },
+  "actor-159": {
+   "name": "Jim Himes",
+   "role": "US-Abgeordneter"
+  },
+  "actor-160": {
+   "name": "Mark Warner",
+   "role": "US-Senator"
+  },
+  "actor-035": {
+   "name": "Hakeem Jeffries",
+   "role": "Demokratischer Abgeordneter"
+  },
+  "actor-166": {
+   "name": "Gregory Meeks",
+   "role": "US-Abgeordneter und künftiger Vorsitzender des Auswärtigen Ausschusses"
+  },
+  "actor-013": {
+   "name": "Kolumbien",
+   "role": "Regierung Kolumbiens"
+  },
+  "actor-014": {
+   "name": "Argentinien",
+   "role": "Regierung Argentiniens"
+  },
+  "actor-020": {
+   "name": "Abelardo de la Espriella",
+   "role": "Präsident von Kolumbien"
+  },
+  "actor-021": {
+   "name": "Javier Milei",
+   "role": "Präsident von Argentinien"
+  },
+  "actor-019": {
+   "name": "Brasilien, Mexiko und Kanada",
+   "role": "Regierungen Brasiliens, Mexikos und Kanadas"
+  },
+  "actor-030": {
+   "name": "Toshimitsu Mogi",
+   "role": "Außenminister Japans"
+  },
+  "actor-044": {
+   "name": "Kommission der Afrikanischen Union",
+   "role": "Kommission der Afrikanischen Union"
+  }
+ },
+ "missing_checked": true
+}

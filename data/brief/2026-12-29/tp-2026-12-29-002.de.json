@@ -1,0 +1,329 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-002",
+ "facts": [
+  {
+   "statement": "Am 28. Dezember sagte Wladimir Putin dem finnischen Präsidenten Alexander Stubb telefonisch, dass ein russischer Marschflugkörper wegen einer technischen Störung in den finnischen Luftraum eingedrungen sei.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-022",
+    "src-028",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Finnische Ermittler identifizierten die am 23. Dezember über Finnland abgeschossene Rakete als russischen Marschflugkörper vom Typ Kh-101.",
+   "stated_by": "Finnische Ermittler",
+   "source_ids": [
+    "src-006",
+    "src-011",
+    "src-032",
+    "src-040"
+   ]
+  },
+  {
+   "statement": "Präsident Wolodymyr Selenskyj sagte, die Ukraine habe das Werk Elektrodetal im Gebiet Brjansk angegriffen und dabei erstmals ausschließlich im Inland hergestellte Raketen eingesetzt.",
+   "stated_by": "Präsident Wolodymyr Selenskyj",
+   "source_ids": [
+    "src-008",
+    "src-020",
+    "src-034"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Ist am 26. Dezember eine russische Drohne in den polnischen Luftraum eingedrungen?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Nein, die Drohne traf ein Ziel im ukrainischen Gebiet Riwne und hätte Polen nicht erreichen können.",
+     "label": "Nein, Drohne zielte auf die Ukraine",
+     "value": null,
+     "unit": null,
+     "held_by": "Wladimir Putin",
+     "source_ids": [
+      "src-001",
+      "src-049"
+     ]
+    },
+    {
+     "answer": "Ja, eine mutmaßlich russische Drohne wurde im polnischen Luftraum verfolgt; der Verstoß wird nicht unbeantwortet bleiben.",
+     "label": "Ja, Drohne drang nach Polen ein",
+     "value": null,
+     "unit": null,
+     "held_by": "Polnische Verteidigungs- und Außenminister",
+     "source_ids": [
+      "src-036",
+      "src-049"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Putin sagte dem finnischen Präsidenten Alexander Stubb, dass ein russischer Marschflugkörper wegen einer technischen Störung in den finnischen Luftraum eingedrungen sei, und Finnland identifizierte das abgeschossene Objekt als eine russische Kh-101.",
+   "source_ids": [
+    "src-009",
+    "src-022",
+    "src-032",
+    "src-040",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Stubb forderte eine vollständige russische Aufklärung und Zusammenarbeit; NATO und EU verurteilten Moskau, und der NATO-Generalsekretär versprach Finnland Solidarität.",
+   "source_ids": [
+    "src-009",
+    "src-013",
+    "src-012"
+   ]
+  },
+  {
+   "text": "Ein finnischer Sicherheitsexperte sagte, er bezweifle, dass der Vorfall ein Versehen gewesen sei.",
+   "source_ids": [
+    "src-045"
+   ]
+  },
+  {
+   "text": "Die Ukraine erklärte, sie habe ein Werk im Gebiet Brjansk ausschließlich mit im Inland hergestellten Raketen angegriffen; ein ukrainischer Unterhändler sagte, ein Gefangenenaustausch im Verhältnis 700 zu 700 sei für den 30. Dezember angesetzt.",
+   "source_ids": [
+    "src-008",
+    "src-034",
+    "src-010",
+    "src-017"
+   ]
+  }
+ ],
+ "headline": "Putin: Russische Rakete dringt wegen technischer Störung in finnischen Luftraum ein",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kreml: Es war eine technische Störung",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Finnland: schwerwiegend, derzeit kein Anhaltspunkt für Absicht",
+   "not_holders": [
+    "actor-003",
+    "actor-004",
+    "actor-014",
+    "actor-016",
+    "actor-017",
+    "actor-018",
+    "actor-023",
+    "actor-034",
+    "actor-055",
+    "actor-080",
+    "actor-019",
+    "actor-040",
+    "actor-095"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "NATO: gefährlicher Vorfall; EU: rücksichtslose Provokationen",
+   "not_holders": [
+    "actor-031",
+    "actor-057",
+    "actor-091",
+    "actor-092",
+    "actor-029",
+    "actor-096",
+    "actor-103",
+    "actor-104",
+    "actor-105",
+    "actor-106"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Stubb: eine seltene Entschuldigung Putins",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Experten: Zweifel an einem Versehen",
+   "not_holders": [
+    "actor-004",
+    "actor-032"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kreml: keine Drohne drang nach Polen ein",
+   "not_holders": [
+    "actor-062"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kiew: erster Angriff nur mit eigenen Raketen",
+   "not_holders": [
+    "actor-012",
+    "actor-021",
+    "actor-027"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Zivilisten tragen die Last des Krieges",
+   "not_holders": [
+    "actor-077",
+    "actor-090",
+    "actor-078",
+    "actor-098",
+    "actor-099",
+    "actor-101"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Russland: keine dauerhafte Waffenruhe",
+   "not_holders": [
+    "actor-010",
+    "actor-049",
+    "actor-056",
+    "actor-051"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kiew: Russland bereitet neuen massiven Angriff vor",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Engagement bringt weiter Ergebnisse",
+   "not_holders": [
+    "actor-011",
+    "actor-030"
+   ]
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Russland, Iran: US-Angriffe auf Kuba rechtswidrig",
+   "not_holders": [
+    "actor-007",
+    "actor-069"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Deserteure schwächen Russlands Armee",
+   "not_holders": [
+    "actor-042"
+   ]
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 2,
+   "short_name": "Familien von Kriegsgefangenen und Zivilopfern"
+  },
+  {
+   "index": 3,
+   "short_name": "Rechtsexperten von UN, OSZE oder einem Bündnis"
+  },
+  {
+   "index": 4,
+   "short_name": "Unabhängige verteidigungstechnische Experten"
+  }
+ ],
+ "not_missing": [
+  1
+ ],
+ "holders": {
+  "actor-001": {
+   "name": "Wladimir Putin",
+   "role": "Präsident Russlands"
+  },
+  "actor-002": {
+   "name": "Alexander Stubb",
+   "role": "Präsident Finnlands"
+  },
+  "actor-035": {
+   "name": "Mark Rutte",
+   "role": "NATO-Generalsekretär"
+  },
+  "actor-044": {
+   "name": "Kaja Kallas",
+   "role": "Hohe Vertreterin der EU für Außen- und Sicherheitspolitik"
+  },
+  "actor-097": {
+   "name": "Ursula von der Leyen",
+   "role": "Präsidentin der Europäischen Kommission"
+  },
+  "actor-102": {
+   "name": "Henri Vanhanen",
+   "role": "Sicherheitsexperte"
+  },
+  "actor-011": {
+   "name": "Wolodymyr Selenskyj",
+   "role": "Präsident der Ukraine"
+  },
+  "actor-009": {
+   "name": "Staatsanwaltschaft Charkiw",
+   "role": "Staatsanwaltschaft der Region Charkiw"
+  },
+  "actor-026": {
+   "name": "Vitali Klitschko",
+   "role": "Bürgermeister von Kiew"
+  },
+  "actor-072": {
+   "name": "Tetiana",
+   "role": "Personalmanagerin auf Militärstützpunkt und Bewohnerin von Odessa"
+  },
+  "actor-073": {
+   "name": "Wolodymyr Fesenko",
+   "role": "Leiter des Kiewer Thinktanks Penta"
+  },
+  "actor-074": {
+   "name": "Wiktor Ljaschko",
+   "role": "Gesundheitsminister der Ukraine"
+  },
+  "actor-075": {
+   "name": "Iryna Omeltschenko",
+   "role": "Pensionierte Krankenschwester im Osten von Kiew"
+  },
+  "actor-047": {
+   "name": "Sergej Lawrow",
+   "role": "Außenminister Russlands"
+  },
+  "actor-012": {
+   "name": "Generalstab der ukrainischen Streitkräfte",
+   "role": "Generalstab der ukrainischen Streitkräfte"
+  },
+  "actor-013": {
+   "name": "Außenministerium der Ukraine",
+   "role": "Außenministerium der Ukraine"
+  },
+  "actor-046": {
+   "name": "Oleh Iwaschtschenko",
+   "role": "Chef des ukrainischen Militärgeheimdienstes"
+  },
+  "actor-024": {
+   "name": "Robert Fico",
+   "role": "Ministerpräsident der Slowakei"
+  },
+  "actor-025": {
+   "name": "David Arachamija",
+   "role": "Fraktionsvorsitzender der Partei Diener des Volkes"
+  },
+  "actor-005": {
+   "name": "Juri Uschakow",
+   "role": "Präsidentenberater Russlands"
+  },
+  "actor-006": {
+   "name": "Esmail Baghaei",
+   "role": "Sprecher des Außenministeriums des Iran"
+  },
+  "actor-041": {
+   "name": "Swerdlin",
+   "role": "Russischer Oppositioneller"
+  }
+ }
+}

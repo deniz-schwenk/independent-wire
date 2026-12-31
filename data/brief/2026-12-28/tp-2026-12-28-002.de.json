@@ -1,0 +1,172 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-002",
+ "facts": [
+  {
+   "statement": "Ein israelischer Angriff auf den Berg Libanon südlich von Beirut tötete den Hisbollah-Stabschef Bilal Abu Issa, auch Mohammad Ali Sharaf genannt; beide Seiten bestätigten seinen Tod.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-010",
+    "src-022",
+    "src-028"
+   ]
+  },
+  {
+   "statement": "Israel griff am Sonntag die Bekaa-Ebene an, darunter Nabi Chit und das Gebiet Schaara, nachdem es Evakuierungswarnungen herausgegeben hatte.",
+   "stated_by": null,
+   "source_ids": [
+    "src-002",
+    "src-009",
+    "src-025",
+    "src-036"
+   ]
+  },
+  {
+   "statement": "Bei dem Angriff nahe Beirut wurden drei Menschen getötet, darunter eine Frau.",
+   "stated_by": "Libanesisches Gesundheitsministerium",
+   "source_ids": [
+    "src-008",
+    "src-035",
+    "src-043"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Was trafen die israelischen Angriffe in der Bekaa-Ebene?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Zwei militärische Einrichtungen der Hisbollah: ein Waffenlager und ein früher genutzter Standort zur Raketenproduktion",
+     "label": "Waffenlager, früherer Raketenstandort",
+     "value": null,
+     "unit": null,
+     "held_by": "Israelische Armee",
+     "source_ids": [
+      "src-002",
+      "src-014",
+      "src-017",
+      "src-025"
+     ]
+    },
+    {
+     "answer": "Acht zivile Wohnhäuser, ohne militärische Einrichtungen in den Gebäuden",
+     "label": "Acht zerstörte zivile Wohnhäuser",
+     "value": null,
+     "unit": null,
+     "held_by": "Libanesische Armee",
+     "source_ids": [
+      "src-002",
+      "src-025",
+      "src-046",
+      "src-048"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Ein israelischer Angriff auf den Berg Libanon nahe Beirut tötete den Hisbollah-Stabschef Bilal Abu Issa, die erste derartige Tötung unter Ministerpräsident Gadi Eisenkot; nach Angaben des libanesischen Gesundheitsministeriums starben drei Menschen.",
+   "source_ids": [
+    "src-008",
+    "src-010",
+    "src-035"
+   ]
+  },
+  {
+   "text": "Einen Tag später griff Israel die Bekaa-Ebene an und erklärte, es habe ein Waffenlager und einen früher genutzten Standort zur Raketenproduktion getroffen; die libanesische Armee erklärt, Wohnhäuser seien zerstört worden.",
+   "source_ids": [
+    "src-002",
+    "src-009",
+    "src-025"
+   ]
+  },
+  {
+   "text": "Präsident Joseph Aoun nannte die Angriffe eine gefährliche Eskalation und eine Verletzung der Souveränität, während die Hisbollah ihre Sitzblockade an der Flughafenstraße für die Beerdigung aussetzte, bevor die Blockaden wieder aufgenommen wurden.",
+   "source_ids": [
+    "src-008",
+    "src-025",
+    "src-035"
+   ]
+  }
+ ],
+ "headline": "Israelische Angriffe treffen die Bekaa am Tag nach Tötung des Hisbollah-Chefs bei Beirut",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Israel: Angriffe beseitigen akute Gefahr"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Hisbollah: neue Phase, keine Entwaffnung"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Libanon: Angriffe verletzen Souveränität"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Staat Libanon: entwaffnen, Blockaden beenden"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Libanesische Armee: Angriffe auf Zivilhäuser",
+   "text": "Die Angriffe treffen zivile Wohnhäuser und töten Zivilisten, nicht die militärischen Ziele, die Israel behauptet. Die libanesische Armee widerspricht direkt Israels Darstellung der Ziele in der Bekaa als Waffen- und Raketenproduktionsstätten und erklärt, die zerstörten Gebäude seien Wohnhäuser gewesen, während Gesundheitsministerien, Zivilschutzbehörden und Anwohner Tote, Verletzte und verwundete Rettungskräfte dokumentieren und das libanesische Gesundheitsministerium die weiterhin steigenden Opferzahlen erfasst, was eine Gegendarstellung zu Israels Darstellung präziser Angriffe ist."
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Syrien: Einfälle verletzen Abkommen von 1974"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: terroristischer Akt, UN muss handeln"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "US, Frankreich, Israel: Abrüstung je Zone"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysten: Tötung erschwert Entwaffnung",
+   "text": "Die Tötung stürzt den fragilen Status quo des Libanon um, erschwert die Entwaffnung und erhöht das Risiko einer regionalen Eskalation. Analysten urteilen, dass Israel nun ein aktiver Akteur in der inneren Krise des Libanon ist, dessen Zeitplan die libanesische Politik unter Druck setzt und der Regierung indirekt hilft, während er der Hisbollah ein Argument gegen die Entwaffnung liefert, solange sie angegriffen wird; sie schätzen, dass die Gruppe kaum eine weitere Tötung eines ranghohen Mitglieds unbeantwortet lassen kann, dass eine Reaktion das Behalten ihrer Waffen rechtfertigen könnte und dass die zuvor angekündigte Vergeltung Irans die entscheidende, aber ungewisse Variable ist."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Israel: keine gewaltsamen Proteste"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Forscher: vorerst keine Reaktion"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Tokioter Professor: Eisenkot ist keine Taube"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Amtierende US-Vertreter"
+  },
+  {
+   "index": 1,
+   "short_name": "Iranische Entscheidungsträger zur Vergeltung"
+  },
+  {
+   "index": 2,
+   "short_name": "UN-Vertreter zur Überwachung nach UNIFIL"
+  },
+  {
+   "index": 3,
+   "short_name": "Familien der Opfer und gestrandete Reisende"
+  },
+  {
+   "index": 4,
+   "short_name": "Nicht-Hisbollah-libanesische Parteien und Blöcke"
+  }
+ ],
+ "not_missing": []
+}

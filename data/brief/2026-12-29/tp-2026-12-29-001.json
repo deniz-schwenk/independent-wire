@@ -1,0 +1,242 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-001",
+ "facts": [
+  {
+   "statement": "US warplanes struck Havana early on 28 December. Trump said they hit a military facility and a naval shipyard; Cuba says the site belongs to a business arm of its armed forces.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-010",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Cuba announced the severance of diplomatic relations with the United States.",
+   "stated_by": "Cuban government",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-034"
+   ]
+  },
+  {
+   "statement": "Cuban President Díaz-Canel says one person was injured in the strike.",
+   "stated_by": "Miguel Díaz-Canel",
+   "source_ids": [
+    "src-003",
+    "src-015",
+    "src-018"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Was Cuba building offensive drones or missiles that threatened the United States?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes: Cuba was covertly building, assembling and testing attack drones",
+     "label": "Cuba was building attack drones",
+     "value": null,
+     "unit": null,
+     "held_by": "Trump administration",
+     "source_ids": [
+      "src-003",
+      "src-008",
+      "src-020"
+     ]
+    },
+    {
+     "answer": "No: Cuba has not acquired or developed offensive weapons",
+     "label": "Cuba has no offensive weapons",
+     "value": null,
+     "unit": null,
+     "held_by": "Miguel Díaz-Canel",
+     "source_ids": [
+      "src-003",
+      "src-018",
+      "src-029"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Have Washington and Havana been in direct talks since the strike?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes: Cuba wants to talk and Rubio has had direct contacts with Cuban leaders",
+     "label": "Rubio in direct contact with Cuba",
+     "value": null,
+     "unit": null,
+     "held_by": "Donald Trump",
+     "source_ids": [
+      "src-004",
+      "src-014"
+     ]
+    },
+    {
+     "answer": "No: Cuba categorically denies any talks with Washington",
+     "label": "Cuba denies any talks",
+     "value": null,
+     "unit": null,
+     "held_by": "Cuban government",
+     "source_ids": [
+      "src-009",
+      "src-014"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US warplanes struck Havana early on 28 December; Trump said the strike destroyed a military facility and naval shipyard in the port and Cuba's offensive drone and missile programme, and he warned of harsher strikes if Cuba retaliates.",
+   "source_ids": [
+    "src-003",
+    "src-007"
+   ]
+  },
+  {
+   "text": "Cuba denies possessing offensive weapons, calls the attack unjustified aggression, says one person was injured, and has severed diplomatic relations with Washington.",
+   "source_ids": [
+    "src-003",
+    "src-015",
+    "src-034",
+    "src-014"
+   ]
+  },
+  {
+   "text": "UN Secretary-General António Guterres called the strike a violation of international law; Trump said Havana wants to talk, which Cuban officials deny.",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-014"
+   ]
+  }
+ ],
+ "headline": "US warplanes strike Havana; Cuba denies offensive arms, severs ties",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "US: strike destroyed drone threat",
+   "not_holders": [
+    "actor-105",
+    "actor-106",
+    "actor-131"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Cuba: no offensive weapons",
+   "not_holders": [
+    "actor-011",
+    "actor-087",
+    "actor-116"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Strike violates international law",
+   "not_holders": [
+    "actor-020",
+    "actor-023",
+    "actor-045",
+    "actor-056",
+    "actor-057",
+    "actor-058",
+    "actor-066",
+    "actor-100",
+    "actor-149",
+    "actor-151",
+    "actor-163",
+    "actor-167"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Western allies urge restraint",
+   "not_holders": [
+    "actor-041",
+    "actor-053",
+    "actor-064",
+    "actor-077",
+    "actor-092",
+    "actor-094",
+    "actor-099",
+    "actor-102",
+    "actor-120",
+    "actor-127"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Backers hail strike as path to freedom",
+   "not_holders": [
+    "actor-099",
+    "actor-152",
+    "actor-153",
+    "actor-159"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "US critics: illegal, unauthorized",
+   "not_holders": [
+    "actor-113",
+    "actor-007"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Analysts doubt Cuban threat",
+   "not_holders": [
+    "actor-034",
+    "actor-133"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Caribbean split over response to the strike",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Markets shrug off Cuba threat",
+   "not_holders": [
+    "actor-134",
+    "actor-136"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Ukraine: Cuba backed Russia",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Judicial bodies assessing legality"
+  },
+  {
+   "index": 1,
+   "short_name": "Ordinary Cubans on daily life"
+  },
+  {
+   "index": 2,
+   "short_name": "Humanitarian and human rights monitors"
+  },
+  {
+   "index": 3,
+   "short_name": "Cuban military officials on readiness"
+  },
+  {
+   "index": 4,
+   "short_name": "Caribbean-based business operators"
+  }
+ ],
+ "not_missing": []
+}

@@ -1,0 +1,201 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-003",
+ "facts": [
+  {
+   "statement": "Pakistani airstrikes hit the Barmal district of Afghanistan's Paktika province.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-010"
+   ]
+  },
+  {
+   "statement": "The Afghan government says the strikes killed 12 civilians, mostly women and children, and wounded about 20.",
+   "stated_by": "Afghan Taliban government",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-007",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "The UN mission in Afghanistan says at least eight civilians were killed and 19 injured, including children.",
+   "stated_by": "UN Assistance Mission in Afghanistan",
+   "source_ids": [
+    "src-006",
+    "src-010",
+    "src-013"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Who was killed in the Pakistani airstrikes in Paktika?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Civilians, mostly women and children, killed in three civilian homes",
+     "label": "Civilians",
+     "value": null,
+     "unit": null,
+     "held_by": "Afghan Taliban government",
+     "source_ids": [
+      "src-002",
+      "src-006",
+      "src-007",
+      "src-008",
+      "src-013",
+      "src-017",
+      "src-020"
+     ]
+    },
+    {
+     "answer": "Only militants: 19 killed at TTP hideouts, with no civilians present",
+     "label": "Only 19 militants, no civilians",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistani government",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-006",
+      "src-007",
+      "src-010",
+      "src-013"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Does Afghanistan shelter armed groups that attack Pakistan?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Afghan soil hosts the TTP and other armed groups behind attacks in Pakistan",
+     "label": "Yes, Afghan soil hosts armed groups",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistani government",
+     "source_ids": [
+      "src-003",
+      "src-009",
+      "src-010",
+      "src-013"
+     ]
+    },
+    {
+     "answer": "No, Afghanistan does not shelter militants; terrorism is Pakistan's internal problem",
+     "label": "No, Afghanistan shelters none",
+     "value": null,
+     "unit": null,
+     "held_by": "Afghan government",
+     "source_ids": [
+      "src-003",
+      "src-006",
+      "src-009",
+      "src-010"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Pakistani airstrikes hit Afghanistan's Paktika province overnight, killing at least eight civilians, the UN mission in Afghanistan said.",
+   "source_ids": [
+    "src-006",
+    "src-010",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Afghan authorities say the strikes hit three civilian homes, killing at least 12 people, mostly women and children, and wounding about 20.",
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-009",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Pakistan says it killed 19 militants at TTP hideouts and denies civilian deaths.",
+   "source_ids": [
+    "src-002",
+    "src-004",
+    "src-006",
+    "src-010"
+   ]
+  },
+  {
+   "text": "Afghanistan's defence ministry said it struck a Pakistani intelligence facility in North Waziristan in retaliation.",
+   "source_ids": [
+    "src-006",
+    "src-013",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Pakistan accuses Kabul of sheltering militants behind attacks; Kabul rejects the charge.",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-010"
+   ]
+  }
+ ],
+ "headline": "Pakistani airstrikes kill at least eight civilians in Afghanistan, UN says",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Pakistan: only militants killed"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Taliban: war crime against civilian homes"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "UN mission: civilians were killed"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kabul: Afghanistan shelters no militants"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kabul: retaliatory strike justified"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "UN and Russia: calls for dialogue",
+   "text": "The UN mission in Afghanistan calls for de-escalation, a durable ceasefire and open dialogue. The Russian embassy in Kabul offers condolences and urges a political and diplomatic solution. Saudi Arabia and Turkey are seeking to mediate."
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "India: rejects Pakistan's accusations"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Victims' families and wounded survivors"
+  },
+  {
+   "index": 1,
+   "short_name": "Independent military and security experts"
+  },
+  {
+   "index": 2,
+   "short_name": "China, the US and Central Asian states"
+  },
+  {
+   "index": 3,
+   "short_name": "Reko Diq operators and cross-border traders"
+  }
+ ],
+ "not_missing": []
+}

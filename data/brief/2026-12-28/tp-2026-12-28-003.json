@@ -1,0 +1,175 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-003",
+ "facts": [
+  {
+   "statement": "Saudi Civil Defense says debris from an intercepted Houthi cruise missile killed two women and injured 24 people in Riyadh.",
+   "stated_by": "Saudi Civil Defense",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-007"
+   ]
+  },
+  {
+   "statement": "Yemeni government forces say a Houthi drone strike killed seven civilians and wounded 60 at a school sheltering displaced people in Taiz.",
+   "stated_by": "Yemeni government forces",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-014",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Houthi military spokesman Yahya Saree announced four operations against targets in Riyadh, Jeddah and Jazan.",
+   "stated_by": "Yahya Saree",
+   "source_ids": [
+    "src-002",
+    "src-008"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "What caused the deaths at the Mafraq market in Taiz?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "A Saudi airstrike on the market, which killed 18 people",
+     "label": "A Saudi airstrike",
+     "value": null,
+     "unit": null,
+     "held_by": "Houthis",
+     "source_ids": [
+      "src-005",
+      "src-018"
+     ]
+    },
+    {
+     "answer": "A missile fired by the Houthis at Taiz fell on the market",
+     "label": "A fallen Houthi missile",
+     "value": null,
+     "unit": null,
+     "held_by": "Yemeni government armed forces",
+     "source_ids": [
+      "src-005",
+      "src-018"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Must the Houthi strikes on Saudi territory stop?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "No, they will continue until Saudi attacks and the siege end",
+     "label": "No, until attacks and siege end",
+     "value": null,
+     "unit": null,
+     "held_by": "Houthis",
+     "source_ids": [
+      "src-002",
+      "src-004"
+     ]
+    },
+    {
+     "answer": "Yes, they violate Saudi sovereignty and international law and must stop immediately",
+     "label": "Yes, illegal and must stop",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistan's Foreign Office",
+     "source_ids": [
+      "src-007",
+      "src-015"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Debris from an intercepted Houthi cruise missile killed two women and injured 24 people in Riyadh, Saudi Civil Defense says.",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-007"
+   ]
+  },
+  {
+   "text": "Yemeni government forces say a Houthi drone strike killed seven civilians and wounded 60 at a school sheltering displaced people in Taiz.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Houthis say a Saudi airstrike killed 18 people at a Taiz market; Yemen's government says a Houthi missile fell there.",
+   "source_ids": [
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Houthi spokesman Yahya Saree announced four operations against targets in Riyadh, Jeddah and Jazan.",
+   "source_ids": [
+    "src-002",
+    "src-008"
+   ]
+  }
+ ],
+ "headline": "Riyadh missile debris kills two; Taiz school strike kills seven",
+ "position_names": [
+  {
+   "position_id": "pc-004",
+   "short_name": "Coalition: acting defensively",
+   "text": "The Saudi-led coalition is acting defensively, and the Riyadh civilian deaths are the direct result of Houthi missile fire Saudi civil defense attributes the two deaths and 24 injuries in Riyadh to debris from an intercepted Houthi cruise missile, coalition spokesmen tout successful interceptions of missiles and drones and justify action against ships accused of smuggling Houthi supplies, and allied governments insist regional defense arrangements carry no offensive intent."
+  },
+  {
+   "position_id": "pc-001",
+   "short_name": "Houthis: strikes are retaliation"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Govt: Houthis kill Taiz civilians"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Houthis: Saudi strikes kill in Taiz"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "States: Houthi strikes violate law"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "UN: a million trapped in Taiz"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Civilians killed, wounded or displaced"
+  },
+  {
+   "index": 1,
+   "short_name": "Iran and governments of foreign victims"
+  },
+  {
+   "index": 2,
+   "short_name": "Independent weapons and forensic analysts"
+  },
+  {
+   "index": 3,
+   "short_name": "Independent Yemeni and Saudi journalists"
+  },
+  {
+   "index": 4,
+   "short_name": "Shipping, aviation and Red Sea operators"
+  }
+ ],
+ "not_missing": []
+}

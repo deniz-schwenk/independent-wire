@@ -1,0 +1,181 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-003",
+ "facts": [
+  {
+   "statement": "Der US-Senat verabschiedete das Paket zur Exportkontrolle von KI-Chips einstimmig, und das Repräsentantenhaus verabschiedete es mit 331:0 und leitete es an Präsident Trump weiter.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-003",
+    "src-005",
+    "src-011"
+   ]
+  },
+  {
+   "statement": "Der Abstimmung war ein Skandal über Nvidia-KI-Chips vorausgegangen, die angeblich über die Firma Megaspeed nach China umgeleitet wurden.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-003",
+    "src-015",
+    "src-021"
+   ]
+  },
+  {
+   "statement": "Das chinesische Außenministerium erklärte, China werde mit entschlossenen Maßnahmen auf das Vorhaben reagieren.",
+   "stated_by": "Chinas Außenministerium",
+   "source_ids": [
+    "src-004",
+    "src-008",
+    "src-016",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Sind die geplanten schärferen US-Exportkontrollen für KI-Chips gerechtfertigt?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Ja: Die Kontrollen sind nötig, um zu verhindern, dass US-Technologie nach China gelangt, und um die nationale Sicherheit zu schützen.",
+     "label": "Ja, nötig zum Schutz der Sicherheit der USA",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Abgeordnete beider Parteien",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-008",
+      "src-012",
+      "src-021"
+     ]
+    },
+    {
+     "answer": "Nein: Es überdehnt den Begriff der nationalen Sicherheit, missbraucht Exportkontrollen und führt zu entschlossenen Gegenmaßnahmen.",
+     "label": "Nein, überdehnt nationale Sicherheit",
+     "value": null,
+     "unit": null,
+     "held_by": "Chinas Außenministerium",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-005",
+      "src-016",
+      "src-017"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Der US-Kongress verabschiedete ein Paket von Exportkontrollen für KI-Chips nach einer einstimmigen Abstimmung im Senat und einem 331:0-Votum im Repräsentantenhaus und leitete es an Präsident Trump weiter.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-005"
+   ]
+  },
+  {
+   "text": "Das chinesische Außenministerium kündigte entschlossene Maßnahmen an und warf Washington vor, den Begriff der nationalen Sicherheit zu überdehnen.",
+   "source_ids": [
+    "src-004",
+    "src-016",
+    "src-017"
+   ]
+  },
+  {
+   "text": "EU-Kommissionspräsidentin von der Leyen lehnt die extraterritorialen Maßnahmen des darin enthaltenen MATCH Act ab; der niederländische Ministerpräsident Jetten nennt ihn unnötig.",
+   "source_ids": [
+    "src-004",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Trump hat nicht gesagt, ob er das Paket unterzeichnen wird.",
+   "source_ids": [
+    "src-005",
+    "src-011",
+    "src-012"
+   ]
+  }
+ ],
+ "headline": "US-Kongress verabschiedet Exportkontrollen für KI-Chips; China kündigt Gegenmaßnahmen an",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kongress: Kontrollen schützen US-Sicherheit"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Abgeordnete: Profite vor Sicherheit"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Lutnick: Schuld liegt bei anderen"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Nvidia: Keine Chips von uns umgeleitet"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "China: Kontrollen sind Eindämmung"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "EU: extraterritoriale Beschränkungen falsch"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Niederlande und Südkorea: Kosten"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Indien/Golfmedien: Vertrauensnetzwerk"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Singapur: untersucht Megaspeed"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: Beschränkungen kontraproduktiv"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Analysten: Schlupflöcher bleiben bestehen"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Analysten: China könnte Vergeltung üben"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Beschuldigte Firmen und verbündete Chipkonzerne"
+  },
+  {
+   "index": 1,
+   "short_name": "Einschätzung der chinesischen Halbleiterbranche"
+  },
+  {
+   "index": 2,
+   "short_name": "Taiwanische und japanische Akteure"
+  },
+  {
+   "index": 3,
+   "short_name": "KI-Betreiber und Chipkäufer im Ausland"
+  },
+  {
+   "index": 4,
+   "short_name": "Verbraucher- und Bürgerrechtler zur Ortung"
+  }
+ ],
+ "not_missing": []
+}

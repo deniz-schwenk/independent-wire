@@ -1,0 +1,193 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-001",
+ "facts": [
+  {
+   "statement": "The first of three planned 48-hour Christmas ceasefires between Russia and Ukraine took effect late on 23 December, Kyiv time.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-019",
+    "src-024"
+   ]
+  },
+  {
+   "statement": "The ceasefire began with no major assaults reported on its first day.",
+   "stated_by": null,
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-016",
+    "src-026"
+   ]
+  },
+  {
+   "statement": "Russian strikes in the hours before the ceasefire killed at least 20 people across Ukraine.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-016"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Has Russia observed the Christmas ceasefire?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, its forces strictly observe the truce; Ukraine violated it 346 times",
+     "label": "Yes, strictly observed",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian Defence Ministry",
+     "source_ids": [
+      "src-006",
+      "src-010",
+      "src-016"
+     ]
+    },
+    {
+     "answer": "No, Russian forces violated it more than 100 times on the first day",
+     "label": "No, more than 100 violations",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukraine's General Staff",
+     "source_ids": [
+      "src-006",
+      "src-008",
+      "src-016",
+      "src-026",
+      "src-029"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Should the three 48-hour truces be extended into one continuous ceasefire through 8 January?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Yes: merge the three pauses into one continuous ceasefire through 8 January",
+     "label": "Yes, one truce through 8 January",
+     "value": null,
+     "unit": null,
+     "held_by": "Zelensky and European leaders",
+     "source_ids": [
+      "src-003",
+      "src-010",
+      "src-012",
+      "src-029"
+     ]
+    },
+    {
+     "answer": "No: only the three agreed 48-hour truces apply and no extension has been discussed",
+     "label": "No, only three 48-hour truces",
+     "value": null,
+     "unit": null,
+     "held_by": "Kremlin",
+     "source_ids": [
+      "src-003",
+      "src-009",
+      "src-012",
+      "src-013",
+      "src-028"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "The first of three US-brokered 48-hour Christmas ceasefires between Russia and Ukraine took effect late on 23 December, hours after Russian strikes killed at least 20 people.",
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-019",
+    "src-027",
+    "src-006"
+   ]
+  },
+  {
+   "text": "No major assaults were reported on the first day, but Russia's Defence Ministry said in the morning it had recorded 346 Ukrainian violations, and Ukraine's military had logged more than 100 Russian ones by the afternoon.",
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Zelensky and European leaders urged merging the pauses into one ceasefire through 8 January; the Kremlin said only the three agreed truces stand.",
+   "source_ids": [
+    "src-012",
+    "src-013",
+    "src-029",
+    "src-024"
+   ]
+  }
+ ],
+ "headline": "Russia and Ukraine trade violation claims as Christmas truce takes effect",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Truce holds, a step toward peace"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kyiv: Russia violates the truce"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moscow: Ukraine violating truce"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "One continuous truce to 8 January"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kremlin: only three short truces"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Truce a tactical move, not peace"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Civilians: truce changes nothing"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "US runs EUCOM truce monitoring"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "SpaceX curbs hurt drone warfare"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Front-line residents and freed POWs"
+  },
+  {
+   "index": 1,
+   "short_name": "Front-line combatants of both armies"
+  },
+  {
+   "index": 2,
+   "short_name": "Russian civic voices, soldiers' families"
+  },
+  {
+   "index": 3,
+   "short_name": "UN or OSCE monitoring missions"
+  }
+ ],
+ "not_missing": [
+  4
+ ]
+}

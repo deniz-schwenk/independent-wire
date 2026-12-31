@@ -1,0 +1,181 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-001",
+ "facts": [
+  {
+   "statement": "After his first meeting with Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago, Trump said there is no immediate plan for military action against Iran.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012",
+    "src-021",
+    "src-025"
+   ]
+  },
+  {
+   "statement": "Trump said he would support Israeli military action against Hamas if it refuses to disarm, leaving the decision to Eisenkot.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "Trump said he believed Israel would return the Syrian territory it holds.",
+   "stated_by": null,
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-008",
+    "src-012",
+    "src-021",
+    "src-025",
+    "src-003"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Was a major strike on Iran prepared under Netanyahu and then cancelled by Israel's new government?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, he ordered preparations for a major strike on Iran that the new government cancelled",
+     "label": "Yes, a strike was cancelled",
+     "value": null,
+     "unit": null,
+     "held_by": "Benjamin Netanyahu",
+     "source_ids": [
+      "src-004",
+      "src-007",
+      "src-012",
+      "src-014",
+      "src-028",
+      "src-032"
+     ]
+    },
+    {
+     "answer": "No, no planned attack was called off and the order had no military significance",
+     "label": "No, no attack was cancelled",
+     "value": null,
+     "unit": null,
+     "held_by": "Gadi Eisenkot",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-020"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "After his first meeting with Israel's Prime Minister Gadi Eisenkot at Mar-a-Lago, Trump said there is no immediate plan for military action against Iran.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "text": "He said he would back Israeli action against Hamas if it does not disarm, and said he believed Israel would return Syrian territory.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "text": "Netanyahu says he ordered strike preparations on Iran that the new government cancelled; Eisenkot denies any attack was called off and wants a parliamentary inquiry.",
+   "source_ids": [
+    "src-004",
+    "src-007",
+    "src-008",
+    "src-012"
+   ]
+  }
+ ],
+ "headline": "Trump tells Israel's Eisenkot there is no immediate plan to strike Iran",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump: no immediate plan on Iran"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Netanyahu: strike window lost"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Hamas must disarm or face action"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Eisenkot camp: strike claim is false"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Verified Iran talks over solo war"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Trump: Israel should leave Syria"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "US support for Israel is eroding"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Iran: no nukes, revenge promised"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Gaza's humanitarian crisis persists"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Gaza agreement must be implemented"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Lynk: Israel gains Western leeway"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Analysts: covert action, not open war",
+   "text": "A US analysis that favours restraint argues that the change of leadership enables a covert confrontation in which Eisenkot can appear tough while avoiding a costly war, and that escalation will continue as long as the blockade persists."
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Syria will not fight Hezbollah"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Gaza residents and displaced families"
+  },
+  {
+   "index": 1,
+   "short_name": "Israeli protesters and civil society"
+  },
+  {
+   "index": 2,
+   "short_name": "Independent legal experts"
+  },
+  {
+   "index": 3,
+   "short_name": "Independent arms-control experts"
+  }
+ ],
+ "not_missing": []
+}

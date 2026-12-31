@@ -1,0 +1,529 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-003",
+ "facts": [
+  {
+   "statement": "Selenskyj sagte, Russland habe mehr als 50 Raketen und etwa 350 Drohnen auf ukrainische Energie-, Heiz- und Wasserinfrastruktur abgefeuert, nur Stunden vor der Neujahrs-Waffenruhe.",
+   "stated_by": "Wolodymyr Selenskyj",
+   "source_ids": [
+    "src-002",
+    "src-006",
+    "src-011",
+    "src-018",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Das russische Verteidigungsministerium kündigte eine 48-stündige Neujahrs-Waffenruhe von 00:01 Uhr Moskauer Zeit am 31. Dezember bis 00:01 Uhr am 2. Januar 2027 an.",
+   "stated_by": "Russisches Verteidigungsministerium",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "Ukrainische Vertreter meldeten, russische Angriffe hätten in der Region Kiew mindestens einen Menschen getötet und in der Hauptstadt mehrere Menschen verletzt.",
+   "stated_by": "Ukrainische Vertreter",
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-006",
+    "src-007",
+    "src-016",
+    "src-023"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Will Präsident Putin den Krieg in der Ukraine beenden?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Trump hat das starke Gefühl, dass Putin den Krieg beenden und Frieden sehen will",
+     "label": "Trump: Putin will Frieden",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Präsident Donald Trump",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-011",
+      "src-020",
+      "src-029",
+      "src-031",
+      "src-032",
+      "src-033",
+      "src-034"
+     ]
+    },
+    {
+     "answer": "Nein, er will den Ukrainern nur Schmerz zufügen",
+     "label": "Nein, Putin will Schmerz, nicht Frieden",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainischer Präsident Wolodymyr Selenskyj",
+     "source_ids": [
+      "src-004",
+      "src-020",
+      "src-029",
+      "src-044"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Haben russische Truppen die Weihnachts-Waffenruhe eingehalten?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, russische Truppen hielten sie ein und registrierten 5.924 Verstöße der Ukraine",
+     "label": "Ja, Russland hielt die Waffenruhe ein",
+     "value": null,
+     "unit": null,
+     "held_by": "Russisches Verteidigungsministerium",
+     "source_ids": [
+      "src-002",
+      "src-009"
+     ]
+    },
+    {
+     "answer": "Nein, das ukrainische Militär registrierte 7.383 Verstöße Russlands gegen die Waffenruhe",
+     "label": "Nein, 7.383 russische Verstöße",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainische Streitkräfte",
+     "source_ids": [
+      "src-002"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Selenskyj sagte, Russland habe mehr als 50 Raketen und etwa 350 Drohnen auf ukrainische Energie-, Heiz- und Wasserinfrastruktur abgefeuert, nur Stunden bevor eine 48-stündige Neujahrs-Waffenruhe in Kraft trat.",
+   "source_ids": [
+    "src-002",
+    "src-011",
+    "src-018",
+    "src-033"
+   ]
+  },
+  {
+   "text": "Selenskyj sagte, mehr als 420.000 Haushalte hätten den Strom verloren, und der Leiter des Verteidigungsrats von Krywyj Rih sagte, ein Stromausfall habe 223 Bergleute in Krywyj Rih eingeschlossen, bevor sie gerettet wurden.",
+   "source_ids": [
+    "src-016",
+    "src-002",
+    "src-011",
+    "src-022"
+   ]
+  },
+  {
+   "text": "Ein ukrainischer Drohnenangriff auf Lgow in der russischen Region Kursk tötete nach Angaben des Gouverneurs der Region mindestens 18 Menschen.",
+   "source_ids": [
+    "src-002",
+    "src-011",
+    "src-027"
+   ]
+  },
+  {
+   "text": "Trump sagte, Putin wolle den Krieg beenden; Selenskyj wies das zurück und sagte, Putin wolle nur Schmerz zufügen.",
+   "source_ids": [
+    "src-002",
+    "src-004",
+    "src-029"
+   ]
+  }
+ ],
+ "headline": "Selenskyj: Russland feuert über 50 Raketen auf die Ukraine kurz vor Neujahrs-Waffenruhe",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Selenskyj: Russland trifft Energie, Heizung, Wasser",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Stromausfall in Krywyj Rih schloss Bergleute ein, alle gerettet",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump: Putin will den Krieg beenden und Frieden sehen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Selenskyj: Putin sucht Leid, nicht Frieden",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russisches Verteidigungsministerium: Schläge auf Militär und Energie",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Russland: hält Waffenruhe ein, reagiert auf Kiews Verstöße",
+   "not_holders": [
+    "actor-021"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Ukraine: Russland brach die Feiertags-Waffenruhen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Russland: Ukrainischer Angriff auf Lgow war Terror",
+   "not_holders": [
+    "actor-021"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Russland: keine dauerhafte Waffenruhe vor einer Lösung",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "EU-Spitzen und US-Kommando: Waffenruhe überwachen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Analysten: Angriffe vor Waffenruhe zermürben Ukraine",
+   "not_holders": [
+    "actor-109"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Einigung auf stufenweisen Austausch von Kriegsgefangenen, je 2.200",
+   "not_holders": [
+    "actor-013",
+    "actor-002"
+   ]
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Eingeschlossene Bergleute in Krywyj Rih"
+  },
+  {
+   "index": 1,
+   "short_name": "Überlebende des Angriffs auf Lgower Laden"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Beobachter, nicht aus den USA"
+  },
+  {
+   "index": 3,
+   "short_name": "Soldaten an der Front auf beiden Seiten"
+  },
+  {
+   "index": 4,
+   "short_name": "Freigelassene Kriegsgefangene und ihre Familien"
+  },
+  {
+   "index": 5,
+   "short_name": "Vermittler aus den VAE"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Zelenskyy says Russia launched a massive missile and drone attack on Ukraine's energy, heating and water infrastructure ahead of the truce.",
+    "source_ids": [
+     "src-002",
+     "src-004",
+     "src-006",
+     "src-011",
+     "src-017",
+     "src-018",
+     "src-021",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-031",
+     "src-033",
+     "src-034",
+     "src-035",
+     "src-043"
+    ],
+    "stated": [
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "A strike-caused blackout in the Kryvyi Rih area trapped hundreds of miners underground; rescuers brought all of them to the surface.",
+    "source_ids": [
+     "src-002",
+     "src-008",
+     "src-011",
+     "src-014",
+     "src-016",
+     "src-017",
+     "src-021",
+     "src-024",
+     "src-038"
+    ],
+    "stated": [
+     "actor-009",
+     "actor-029"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "Trump says he gets the strong feeling that Putin wants to end the war and see peace, and that European leaders also want peace.",
+    "source_ids": [
+     "src-002",
+     "src-004",
+     "src-011",
+     "src-015",
+     "src-020",
+     "src-021",
+     "src-029",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-034"
+    ],
+    "stated": [
+     "actor-013"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Zelenskyy rejects Trump's suggestion that Putin wants peace, saying Putin wants only to inflict pain, enjoys destruction and denies real de-escalation.",
+    "source_ids": [
+     "src-004",
+     "src-014",
+     "src-016",
+     "src-020",
+     "src-029",
+     "src-032",
+     "src-044"
+    ],
+    "stated": [
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "Russia's Defence Ministry says its massive strikes targeted Ukrainian military-industrial and energy facilities, including a cargo ship in the Black Sea.",
+    "source_ids": [
+     "src-002",
+     "src-021"
+    ],
+    "stated": [
+     "actor-002"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "Russia says its troops will observe the 48-hour New Year ceasefire but will respond appropriately to Ukrainian violations, and accuses Kyiv of 5,924 breaches of the Christmas truce.",
+    "source_ids": [
+     "src-002",
+     "src-003",
+     "src-005",
+     "src-009",
+     "src-010",
+     "src-021"
+    ],
+    "stated": [
+     "actor-002",
+     "actor-021"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "Ukraine's military and government say Russia violated the holiday truces, recording thousands of attacks during the Christmas ceasefire and continued front-line strikes.",
+    "source_ids": [
+     "src-002",
+     "src-005",
+     "src-035",
+     "src-046"
+    ],
+    "stated": [
+     "actor-003",
+     "actor-022",
+     "actor-066"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Russian officials say a Ukrainian strike on a grocery store and police station in Lgov killed civilians and was an unjustified act of terror.",
+    "source_ids": [
+     "src-019",
+     "src-039"
+    ],
+    "stated": [
+     "actor-010",
+     "actor-021",
+     "actor-011"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "Russia rejects a permanent or longer ceasefire, saying it would let Ukraine regroup, and says its army will keep fighting until a comprehensive settlement is reached.",
+    "source_ids": [
+     "src-002",
+     "src-011",
+     "src-022",
+     "src-046"
+    ],
+    "stated": [
+     "actor-012",
+     "actor-036",
+     "actor-025"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "EU leaders welcome the holiday ceasefires and call for a full monitored truce through 8 January, while US European Command facilitates a monitoring mechanism.",
+    "source_ids": [
+     "src-002",
+     "src-041",
+     "src-046"
+    ],
+    "stated": [
+     "actor-004",
+     "actor-103"
+    ]
+   },
+   {
+    "id": "pc-011",
+    "position_label": "Analysts say Russia times strikes around short ceasefires to deny Ukrainians holiday relief, wear down public resolve and gain last-minute ground.",
+    "source_ids": [
+     "src-025"
+    ],
+    "stated": [
+     "actor-088",
+     "actor-109"
+    ]
+   },
+   {
+    "id": "pc-012",
+    "position_label": "Ukraine, Russia and the US announce a phased prisoner exchange: 700 each before New Year and another 500 each around 7 January, bringing the total to 2,200 per side.",
+    "source_ids": [
+     "src-002",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-047"
+    ],
+    "stated": [
+     "actor-005",
+     "actor-013",
+     "actor-002"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "affected_community",
+    "description": "Miners trapped in Kryvyi Rih. They were underground when the blackout cut mine power and could describe the rescue, conditions and risks officials only summarized."
+   },
+   {
+    "type": "affected_community",
+    "description": "Lgov grocery-store strike survivors. They were in the crowded store or police station during the strike and could describe what happened, who was hit and how local people see the attack."
+   },
+   {
+    "type": "international_org",
+    "description": "Independent ceasefire monitors. They could verify which side violated the truce and whether strikes hit military or civilian infrastructure, claims now resting on the parties."
+   },
+   {
+    "type": "military",
+    "description": "Front-line troops on both sides. They are ordered to hold or respond to ceasefire violations and could say whether firing actually stops away from official statements."
+   },
+   {
+    "type": "affected_community",
+    "description": "Released POWs and their families. They experienced the exchange and could describe prisoners' conditions, treatment and whether the announced phases were carried out."
+   },
+   {
+    "type": "government",
+    "description": "UAE officials mediating talks and swaps. They hosted or mediated the exchanges and talks and could confirm arrangements, schedules and what both sides privately agreed."
+   }
+  ]
+ },
+ "holders": {
+  "actor-006": {
+   "name": "Wolodymyr Selenskyj",
+   "role": "Präsident der Ukraine"
+  },
+  "actor-009": {
+   "name": "Staatlicher Rettungsdienst der Ukraine",
+   "role": "Staatlicher Rettungsdienst der Ukraine"
+  },
+  "actor-029": {
+   "name": "Oleksandr Wilkul",
+   "role": "Vorsitzender des Verteidigungsrats von Krywyj Rih"
+  },
+  "actor-013": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-002": {
+   "name": "Russisches Verteidigungsministerium",
+   "role": "Russisches Verteidigungsministerium"
+  },
+  "actor-003": {
+   "name": "Ukrainische Streitkräfte",
+   "role": "Streitkräfte der Ukraine"
+  },
+  "actor-022": {
+   "name": "Ukraine",
+   "role": "Ukrainische Regierung"
+  },
+  "actor-066": {
+   "name": "Ukrainischer Generalstab",
+   "role": "Generalstab der Streitkräfte der Ukraine"
+  },
+  "actor-010": {
+   "name": "Alexander Chinschtein",
+   "role": "Gouverneur der russischen Region Kursk"
+  },
+  "actor-011": {
+   "name": "Leonid Passetschnik",
+   "role": "Von Russland eingesetzter Gouverneur im teils besetzten Gebiet Luhansk"
+  },
+  "actor-012": {
+   "name": "Kreml",
+   "role": "Kreml"
+  },
+  "actor-036": {
+   "name": "Sergei Lawrow",
+   "role": "Außenminister Russlands"
+  },
+  "actor-025": {
+   "name": "Moskau",
+   "role": "Russische Regierung"
+  },
+  "actor-004": {
+   "name": "US-Europakommando",
+   "role": "US-Europakommando"
+  },
+  "actor-103": {
+   "name": "E5-Spitzen und EU-Spitzen",
+   "role": "EU-Spitzen, Frankreich, Deutschland, Italien, Polen, Großbritannien"
+  },
+  "actor-088": {
+   "name": "Karel Svoboda",
+   "role": "Leiter der Russland- und Osteuropastudien an der Karls-Universität"
+  },
+  "actor-005": {
+   "name": "Dawyd Arachamija",
+   "role": "Ukrainischer Unterhändler"
+  }
+ },
+ "missing_checked": true
+}

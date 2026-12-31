@@ -1,0 +1,150 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-001",
+ "facts": [
+  {
+   "statement": "Irans Revolutionsgarde gab bekannt, sie habe Boden-Boden-Raketen auf ein US-Patriot-Raketenabwehrsystem auf dem kuwaitischen Luftwaffenstützpunkt Ali al-Salem abgefeuert.",
+   "stated_by": "Islamische Revolutionsgarde",
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Die kuwaitischen Streitkräfte erklärten, ihre Luftabwehr reagiere auf feindliche Raketen und Drohnen und die hörbaren Explosionen stammten von Abfangaktionen.",
+   "stated_by": "Kuwaitische Streitkräfte",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Die Revolutionsgarde erklärt, sie werde die US-Seeblockade iranischer Häfen nach eigenem Ermessen durchbrechen; das iranische Außenministerium schließt die Passage ausländischer Militärschiffe durch Hormus aus.",
+   "stated_by": "Die Revolutionsgarde und das iranische Außenministerium",
+   "source_ids": [
+    "src-007",
+    "src-011",
+    "src-017",
+    "src-028",
+    "src-029"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Irans Revolutionsgarde erklärte, sie habe Boden-Boden-Raketen auf ein US-Patriot-System auf dem kuwaitischen Luftwaffenstützpunkt Ali al-Salem abgefeuert, als Antwort auf eine US-Luftraumverletzung und einen gescheiterten US-Angriff nahe Jask.",
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Das kuwaitische Militär erklärte, seine Luftabwehr reagiere auf feindliche Raketen und Drohnen.",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Bei einem Drohnenangriff in der irakischen Provinz Dhi Qar wurden vier Menschen getötet, drei davon Iraner; ein nicht genannter US-Vertreter schrieb ihn US-Kräften zu, und Centcom lehnte eine Stellungnahme ab.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-006",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Zwei Tanker brannten vor Hormus; Irans Revolutionsgarde sprach von Minen, Omans Al Roya berichtete von Geschossen.",
+   "source_ids": [
+    "src-024",
+    "src-025",
+    "src-027"
+   ]
+  }
+ ],
+ "headline": "Irans Revolutionsgarde meldet Angriff auf US-Stützpunkt in Kuwait; vier Tote im Irak",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Iran: Antwort auf US-Aggression"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuwait: Verteidigung wehrt Angriffe ab"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Irak: Angriff verletzt Souveränität"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "US-Vertreter: USA haben Dhi Qar angegriffen"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: bereit, Seeblockade zu durchbrechen"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Iran: Tanker trafen auf Seeminen"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Schiffsangriffe treiben Preise hoch"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Iran: USA müssen Bedingungen erfüllen"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Iran: USA führen Wirtschaftskrieg"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Irans Energiewirtschaft bricht zusammen"
+  },
+  {
+   "position_id": "pc-014",
+   "short_name": "Izadi: Israel wird Iran erneut angreifen",
+   "text": "Foad Izadi, Professor an der Universität Teheran, der dem iranischen Politiker Said Dschalili nahesteht, sagt voraus, dass Israels Ministerpräsident Gadi Eisenkot den Iran mit Trumps Rückhalt erneut angreifen wird. Eisenkot reist mit dem Hauptthema Iran in die USA und hofft laut Die Zeit auf Unterstützung für eine neue Offensive."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "USA: Iran zieht Raketen dem Wohlstand vor"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Rubio: Hormus weitgehend wiedereröffnet"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Falken: schneller, risikofreier Iran-Krieg"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Zivilisten in Kuwait, Dhi Qar und Iran"
+  },
+  {
+   "index": 1,
+   "short_name": "UN oder unabhängige Rechtsinstanzen"
+  },
+  {
+   "index": 2,
+   "short_name": "Tankerbetreiber, Versicherer und Ölhändler"
+  }
+ ],
+ "not_missing": []
+}

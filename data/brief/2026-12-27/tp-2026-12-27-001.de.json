@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-27-001",
+ "facts": [
+  {
+   "statement": "Das israelische Militär griff ein Wohnhaus in Dohat al-Hoss im Libanongebirge südlich von Beirut an, der bislang nächste Angriff nahe der Hauptstadt seit der Waffenruhe im Juni.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-013",
+    "src-017",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Die Hisbollah bestätigte, dass ihr Generalstabschef Bilal Abu Issa bei dem Angriff getötet wurde.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-022"
+   ]
+  },
+  {
+   "statement": "Anhänger der Hisbollah blockierten die Straßen zum Flughafen Beirut mit Barrikaden und brennenden Reifen nach einer Weihnachtspause.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-028",
+    "src-030"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Blieb der Angriff, bei dem Abu Issa getötet wurde, im Rahmen der Waffenruhe vom Juni?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Israel erklärt, es habe angegriffen, um eine unmittelbare Bedrohung zu beseitigen, und bleibe den Vereinbarungen verpflichtet.",
+     "label": "Bedrohung beseitigt; Abmachungen eingehalten",
+     "value": null,
+     "unit": null,
+     "held_by": "Israelisches Militär",
+     "source_ids": [
+      "src-015",
+      "src-040"
+     ]
+    },
+    {
+     "answer": "Heimtückischer israelischer Angriff; ein israelischer Verstoß",
+     "label": "Heimtückischer Angriff; israelischer Verstoß",
+     "value": null,
+     "unit": null,
+     "held_by": "Hisbollah",
+     "source_ids": [
+      "src-006",
+      "src-049"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Israel griff ein Wohnhaus südlich von Beirut an, der bislang nächste Angriff nahe der Hauptstadt seit Juni. Die Hisbollah bestätigte, dass ihr Generalstabschef Bilal Abu Issa getötet wurde.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Israel erklärt, der Angriff habe eine unmittelbare Bedrohung beseitigen sollen; die Hisbollah nennt ihn einen heimtückischen Angriff und erklärt den Waffenstillstandsrahmen für null und nichtig.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-015",
+    "src-022"
+   ]
+  },
+  {
+   "text": "Anhänger der Hisbollah blockierten die Straßen zum Flughafen Beirut mit Barrikaden und brennenden Reifen nach einer Weihnachtspause und erzwangen so die Annullierung von mehr als 30 Flügen aus Protest gegen das Verbot ihrer militärischen Aktivitäten.",
+   "source_ids": [
+    "src-009",
+    "src-012",
+    "src-028"
+   ]
+  },
+  {
+   "text": "Präsident Joseph Aoun drängte auf Dialog ohne Vorbedingungen und sagte, die Entscheidungen würden nicht rückgängig gemacht.",
+   "source_ids": [
+    "src-009",
+    "src-027",
+    "src-028"
+   ]
+  }
+ ],
+ "headline": "Israel tötet Hisbollah-Generalstabschef nahe Beirut; Straßen zum Flughafen blockiert",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Israel: Angriff beseitigte Bedrohung"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Hisbollah: heimtückischer Angriff"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Libanesischer Staat: keine Rücknahme"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Hisbollah: Verbot ist existenziell"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Risiko größerer regionaler Eskalation"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Zivile Opfer im Libanon und in Gaza"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Durchsetzung der Waffenruhebedingungen"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Netanjahu: Koalition stürzen"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Stimmen der US- und iranischen Regierung"
+  },
+  {
+   "index": 1,
+   "short_name": "Kommando der libanesischen Streitkräfte"
+  },
+  {
+   "index": 2,
+   "short_name": "Vertreter der Vereinten Nationen und der UNIFIL"
+  },
+  {
+   "index": 3,
+   "short_name": "Libanesische Inlandsmedien"
+  },
+  {
+   "index": 4,
+   "short_name": "Unabhängige libanesische Zivilgesellschaft"
+  }
+ ],
+ "not_missing": []
+}

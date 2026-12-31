@@ -14,10 +14,13 @@ import sys
 import time
 from pathlib import Path
 
-from . import check, file_themes, final, german, holders, llm, material, missing, write
+from . import check, file_themes, final, german, holders, llm, material, missing, notes, write
 from .llm import dump
+from .. import model
 
 SCHEMA = "brief-1"
+# Positionen und fehlende Stimmen selbst aus den Aussagen sortieren. False nimmt die Listen des Dossiers.
+NOTES = True
 
 
 def published(b):
@@ -28,6 +31,8 @@ def published(b):
         d.pop("why_not_both", None)
         for a in d["answers"]:
             a.pop("statement_ids", None)
+    for c in (b.get("perspectives") or {}).get("position_clusters", []):
+        c.pop("statement_ids", None)
     return b
 
 
@@ -54,13 +59,20 @@ async def one(call, m):
 async def dossier(call, day, out, state, tp_id, force=False, last=False, status=None):
     f, f_de, f_log = out / f"{tp_id}.json", out / f"{tp_id}.de.json", state / f"{tp_id}.log.json"
     t0, status = time.monotonic(), {} if status is None else status
-    m = material.load(day, tp_id)
+    m, own = material.load(day, tp_id), NOTES and model.LISTS
     if f.exists() and not force:
-        b, status["brief"] = json.loads(f.read_text("utf-8")), "vorhanden"
+        b, status["brief"] = material.trim(json.loads(f.read_text("utf-8"))), "vorhanden"
+        if "perspectives" in b:
+            m.adopt(b["perspectives"])
     else:
         for old in (f, f_de):
             old.unlink(missing_ok=True)
-        b, log = await one(call, m)
+        if own:
+            m.adopt({})  # Der Text entsteht ohne die Listen, sie kommen danach dazu.
+        text, lists = await asyncio.gather(one(call, m), notes.sort(call, m) if own else asyncio.sleep(0), return_exceptions=True)
+        if isinstance(text, BaseException):
+            raise text
+        b, log = text
         dump(f_log, log)  # Schon hier, damit bei einem Abbruch der bezahlte Stand nicht verloren geht.
         if b and last:
             part = {}
@@ -69,9 +81,18 @@ async def dossier(call, day, out, state, tp_id, force=False, last=False, status=
                 status["final"] = sum(e["applied"] for e in log["final"]["edits"])
             except (llm.Failed, llm.Budget) as e:  # Ohne Schlussredaktion gilt der geprüfte Text.
                 status["final"], log["final_open"] = f"ausgefallen: {e}"[:300], part
-        if b:
+        if b and own:
+            if isinstance(lists, BaseException):  # Ohne Listen erscheint die Seite ohne die beiden Abschnitte.
+                if not isinstance(lists, (llm.Failed, llm.Budget)):
+                    raise lists
+                status["notes"], lists = f"ausgefallen: {lists}"[:300], ({"position_clusters": [], "missing_positions": []}, {"position_names": [], "missing_names": []}, {})
+            log["notes"] = lists[2]
+            notes.adopt(b, m, *lists[:2])
+        if b and "notes" not in status:
             try:
                 log["not_holders"] = await holders.check(call, b, m)
+                if own:
+                    notes.settle(b, m, log["not_holders"])
             except (llm.Failed, llm.Budget) as e:  # Ohne Prüfung steht niemand unter den Positionen.
                 log["not_holders"], status["holders"] = [], f"ausgefallen: {e}"[:300]
                 for r, p in zip(holders.table(b, m), b["position_names"]):
@@ -166,7 +187,7 @@ def main(argv=None):
     dump(o.state / o.date / "report.json", r)
     print(json.dumps(r, ensure_ascii=False, indent=1))
     # Ein ausgefallener Prüfschritt hält die Seite nicht auf, aber der Lauf soll sich melden.
-    weak = [i for i, d in r["dossiers"].items() if "error" in d or any(str(d.get(k, "")).startswith(("ausgefallen", "ohne Abgleich")) for k in ("final", "holders", "missing", "de"))]
+    weak = [i for i, d in r["dossiers"].items() if "error" in d or any(str(d.get(k, "")).startswith(("ausgefallen", "ohne Abgleich")) for k in ("notes", "final", "holders", "missing", "de"))]
     return 1 if r.get("themes_error") or weak else 0
 
 

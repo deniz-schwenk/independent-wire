@@ -1,0 +1,161 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-002",
+ "facts": [
+  {
+   "statement": "Donald Trump said in remarks to NBC that he would decide over the next couple of weeks whether military action against Cuba is necessary.",
+   "stated_by": "US President Donald Trump",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "US forces conducted military exercises in the Caribbean near the Guantanamo Bay naval base in late December.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-017",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Cuban President Miguel Díaz-Canel warned that any military attacking Cuba would face 'hell on Earth' and called for higher combat readiness.",
+   "stated_by": "Cuban President Miguel Díaz-Canel",
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-010",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Would US military action against Cuba be justified?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Cuba must not have weapons or a military that could threaten the US; if it has them, US military action may follow",
+     "label": "If Cuba has weapons, action may follow",
+     "value": null,
+     "unit": null,
+     "held_by": "US President Donald Trump",
+     "source_ids": [
+      "src-006",
+      "src-011",
+      "src-013",
+      "src-019"
+     ]
+    },
+    {
+     "answer": "No military, security or other justification exists; aggression would be a crime against humanity",
+     "label": "No justification for aggression",
+     "value": null,
+     "unit": null,
+     "held_by": "Cuban President Miguel Díaz-Canel",
+     "source_ids": [
+      "src-010"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US President Donald Trump said he would decide over the next couple of weeks whether military action against Cuba is necessary, but added that Cuba was \"a little bit early on the schedule\".",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-003",
+    "src-006"
+   ]
+  },
+  {
+   "text": "He calls Cuba a failed state that must not have weapons or a threatening military; Cuban President Miguel Díaz-Canel says aggression has no justification and warns of 'hell on Earth'.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-010",
+    "src-013"
+   ]
+  },
+  {
+   "text": "US forces held exercises near the Guantanamo Bay naval base.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-017"
+   ]
+  },
+  {
+   "text": "UN Secretary-General Antonio Guterres expressed deep concern over the rhetoric and urged a peaceful resolution.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009"
+   ]
+  }
+ ],
+ "headline": "Trump to decide within weeks whether military action on Cuba is needed",
+ "position_names": [
+  {
+   "position_id": "pc-005",
+   "short_name": "Analysts: US intervention possible"
+  },
+  {
+   "position_id": "pc-001",
+   "short_name": "US: Cuba must not have weapons"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Cuba: will resist any invasion"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Powers urge peaceful resolution"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Cubans split on change, threats"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "US skeptics urge restraint"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Havana: US media stoke attack fears"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Cuban journalists, dissidents and clergy"
+  },
+  {
+   "index": 1,
+   "short_name": "Venezuelan and Caribbean governments"
+  },
+  {
+   "index": 2,
+   "short_name": "Regional bodies and humanitarian agencies"
+  },
+  {
+   "index": 4,
+   "short_name": "International-law scholars and historians"
+  }
+ ],
+ "not_missing": []
+}

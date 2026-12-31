@@ -16,25 +16,29 @@ PROMPTS = Path(__file__).parent / "prompts"
 
 # Rolle: (Ordner, Schema, Modell, Denkstufe, Temperatur, top_p, Ausgabelimit, Ersatzmodell, Denkstufe des Ersatzes)
 ROLES = {
+    "notes": ("notes", schemas.NOTES, "deepseek-v4.1-flash", "high", None, None, 40_000, "deepseek-v4-pro", "high"),
     "brief": ("brief", schemas.BRIEF, "glm-5.4", "high", None, None, 40_000, "deepseek-v4-pro", "high"),
-    "brief_check": ("check", schemas.CHECK, "deepseek-v4-pro", "high", None, None, 60_000, "glm-5.4", "high"),
-    "dispute_check": ("disputes", schemas.DISPUTES, "deepseek-v4-pro", "high", None, None, 40_000, "glm-5.4", "high"),
+    "brief_check": ("check", schemas.CHECK, "deepseek-v4.1-flash", "high", None, None, 60_000, "deepseek-v4-pro", "high"),
+    "dispute_check": ("disputes", schemas.DISPUTES, "deepseek-v4.1-flash", "high", None, None, 40_000, "deepseek-v4-pro", "high"),
     "voice_check": ("voices", schemas.VOICES, "glm-5.4", "high", None, None, 20_000, "deepseek-v4-pro", "high"),
-    "holder_check": ("holders", schemas.HOLDERS, "deepseek-v4.1-flash", "high", None, None, 40_000, "glm-5.4", "high"),
-    "missing_check": ("missing", schemas.MISSING, "glm-5.4", "high", None, None, 20_000, "deepseek-v4-pro", "high"),
+    "sweep": ("sweep", schemas.SWEEP, "deepseek-v4.1-flash", "high", None, None, 40_000, "deepseek-v4-pro", "high"),
+    "holder_check": ("holders", schemas.HOLDERS, "deepseek-v4-pro", "high", None, None, 40_000, "glm-5.4", "high"),
+    "missing_check": ("missing", schemas.MISSING, "deepseek-v4.1-flash", "high", None, None, 24_000, "deepseek-v4-pro", "high"),
     "missing_read": ("missing", schemas.MISSING, "deepseek-v4.1-flash", "high", None, None, 40_000, "glm-5.4", "high"),
-    "final_ask": ("final_ask", schemas.ASK, "glm-5.4", "high", None, None, 20_000, "deepseek-v4-pro", "high"),
-    "final_read": ("final_read", schemas.READ, "deepseek-v4.1-flash", "high", None, None, 60_000, "glm-5.4", "high"),
-    "final_compare": ("final_compare", schemas.COMPARE, "glm-5.4", "high", None, None, 60_000, "deepseek-v4-pro", "high"),
+    "final_ask": ("final_ask", schemas.ASK, "deepseek-v4.1-flash", "high", None, None, 24_000, "deepseek-v4-pro", "high"),
+    "final_read": ("final_read", schemas.READ, "deepseek-v4.1-flash", "high", None, None, 60_000, "deepseek-v4-pro", "medium"),
+    "final_compare": ("final_compare", schemas.COMPARE, "deepseek-v4-pro", "high", None, None, 60_000, "glm-5.4", "high"),
     "final_positions": ("final_compare", schemas.COMPARE, "deepseek-v4.1-flash", "high", None, None, 60_000, "glm-5.4", "high"),
     "final_again": ("final_compare", schemas.COMPARE, "deepseek-v4.1-flash", "high", None, None, 60_000, "glm-5.4", "high"),
     "final_verify": ("final_verify", schemas.VERIFY, "deepseek-v4-pro", "high", None, None, 40_000, "glm-5.4", "high"),
     "final_second": ("final_verify", schemas.VERIFY, "glm-5.4", "high", None, None, 40_000, "deepseek-v4-pro", "high"),
     "themes": ("themes", schemas.THEMES, "glm-5.4", "high", None, None, 20_000, "deepseek-v4-pro", "high"),
     "de_check": ("german_check", schemas.GERMAN_CHECK, "glm-5.4", "high", None, None, 24_000, "deepseek-v4-pro", "high"),
-    "de_again": ("german_check", schemas.GERMAN_CHECK, "deepseek-v4.1-flash", "high", None, None, 24_000, "glm-5.4", "high"),
-    "brief_de": ("german", schemas.GERMAN, "deepseek-v4-pro", "high", None, None, 24_000, "glm-5.4", "low"),
+    "de_again": ("german_check", schemas.GERMAN_CHECK, "deepseek-v4-pro", "high", None, None, 24_000, "deepseek-v4.1-flash", "high"),
+    "brief_de": ("german", schemas.GERMAN, "deepseek-v4.1-flash", "high", None, None, 24_000, "deepseek-v4-pro", "high"),
 }
+# Verletzt ein Entwurf nur Regeln (ein Name zu lang, eine Kennung falsch), bessert ihn das kleine Modell nach. Alles neu zu schreiben kostete das Doppelte.
+MEND = {"brief": "deepseek-v4.1-flash", "holder_check": "deepseek-v4.1-flash"}
 # (Name, Anbieter der Reihe nach). Mehrere, weil Z.AI bei manchen Themen nur leere Antworten gibt (Taiwan, 29.12.2026).
 # Nur Anbieter mit response_format, volle Genauigkeit (fp8) zuerst. Die DeepSeek-Namen tragen das Datum: Unter dem
 # kurzen Namen führen andere Anbieter eine ältere Fassung.
@@ -76,14 +80,16 @@ def _agent(role, where, fallback=False, turn=0):
     """`turn` schiebt die Reihe der Anbieter weiter: Nach einer leeren oder kaputten Antwort ist der nächste dran."""
     from src.agent import Agent
     folder, schema, model, think, temp, top_p, limit, alt, alt_think = ROLES[role]
-    if fallback:
+    if fallback == "mend":
+        model, think, temp, top_p = MEND[role], "high", None, None
+    elif fallback:
         model, think, temp, top_p = alt, alt_think, None, None
     if turn and "flash" in model and think == "high":
         think = "medium"  # Das kleine Modell denkt manchmal, bis für die Antwort kein Platz mehr ist (30.12.2026).
     slug, order = OPENROUTER[model]
     order = order[turn % len(order):] + order[:turn % len(order)]
     a = Agent(
-        name=role + ("_fallback" if fallback else ""), model=slug, system_prompt_path=str(PROMPTS / folder / "SYSTEM.md"),
+        name=role + ("_mend" if fallback == "mend" else "_fallback" if fallback else ""), model=slug, system_prompt_path=str(PROMPTS / folder / "SYSTEM.md"),
         instructions_path=str(PROMPTS / folder / "INSTRUCTIONS.md"), temperature=temp, max_tokens=limit, provider="openrouter",
         reasoning=think, extra_body_override={"top_p": top_p} if top_p else None, output_schema=schema,
         provider_routing={"order": order, "allow_fallbacks": False}, structured_output_mode="json_object",
@@ -131,7 +137,8 @@ class Caller:
                 if self.spent >= self.limit * (1 if role in LAST else 0.85):
                     raise Budget(f"Kostengrenze {self.limit:.2f} $ erreicht")
                 try:
-                    res = await self._get(role, fallback, turn).run(context=ctx, instructions_addendum=(extra + form).strip() or None)
+                    who = "mend" if role in MEND and best and best[1] else fallback
+                    res = await self._get(role, who, turn).run(context=ctx, instructions_addendum=(extra + form).strip() or None)
                 except Exception as e:  # noqa: BLE001 - Transportfehler: Ersatzmodell statt Abbruch
                     why.append(f"{type(e).__name__}: {str(e)[:200]}")
                     self._note(role=role, tag=tag, fallback=fallback, attempt=attempt, error=why[-1])
@@ -141,7 +148,7 @@ class Caller:
                 out = res.structured
                 errs = schema_errors(out, schema) if out is not None else ["the answer is not one valid JSON object"]
                 rules = [] if errs else check(out)
-                self._note(role=role, tag=tag, fallback=fallback, attempt=attempt, model=res.model, provider=res.provider, tokens=res.tokens_used,
+                self._note(role=role, tag=tag, fallback=fallback, attempt=attempt, mend=who == "mend", model=res.model, provider=res.provider, tokens=res.tokens_used,
                            usd=round(res.cost_usd, 6), seconds=res.duration_seconds, form_errors=errs[:12], rule_errors=rules[:20], **({"raw": (res.content or "")[:2_000]} if errs else {}))
                 if not errs:
                     if best is None or len(rules) <= len(best[1]):

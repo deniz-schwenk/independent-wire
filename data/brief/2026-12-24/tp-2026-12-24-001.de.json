@@ -1,0 +1,122 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-001",
+ "facts": [
+  {
+   "statement": "Die erste 48-stündige Weihnachts-Waffenruhe zwischen Russland und der Ukraine trat in der Nacht des 23. Dezember in Kraft.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-004",
+    "src-009",
+    "src-014",
+    "src-019",
+    "src-029"
+   ]
+  },
+  {
+   "statement": "Russland und die Ukraine kündigten an, ihre Streitkräfte würden die Waffenruhe einhalten, und beide warnten vor einer Reaktion auf Verstöße der jeweils anderen Seite.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-009",
+    "src-016",
+    "src-019",
+    "src-030"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Russische Angriffe töteten in den Stunden vor Beginn der 48-stündigen Weihnachtswaffenruhe am 23. Dezember mindestens 20 Menschen in der Ukraine.",
+   "source_ids": [
+    "src-006"
+   ]
+  },
+  {
+   "text": "Das russische Verteidigungsministerium erklärt, es habe militärische Ziele, Energieanlagen und Häfen getroffen, und Russland bestreitet Angriffe auf Zivilisten; ukrainische Vertreter werfen Russland gezielte Angriffe auf Energie-, Wärme- und Wasserversorgung vor.",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-018",
+    "src-002"
+   ]
+  },
+  {
+   "text": "Die Angriffe unterbrachen in Kiew Strom, Wasser und Heizung, ließen rund 330.000 Einwohner ohne Strom und beschädigten das Büro des IKRK sowie ein Gebäude, in dem Mitarbeiter der kanadischen Botschaft untergebracht sind.",
+   "source_ids": [
+    "src-007",
+    "src-010",
+    "src-018",
+    "src-020",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Beide Seiten erklären, die Waffenruhe einzuhalten, und drohen, auf Verstöße zu antworten.",
+   "source_ids": [
+    "src-004",
+    "src-009",
+    "src-016",
+    "src-019",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Russische Angriffe töten vor Weihnachtswaffenruhe mindestens 20 Menschen in der Ukraine",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Ukraine: Zivilisten gezielt getroffen",
+   "text": "Ukrainische Vertreter werfen Russland vor, kurz vor der Waffenruhe gezielt die Energie-, Wärme- und Wasserversorgung angegriffen und versucht zu haben, den Damm des Kiewer Wasserkraftwerks zu beschädigen. Die EU-Außenbeauftragte Kaja Kallas sagt, Russlands Verbrechen dürften nicht straflos bleiben. Das Internationale Komitee vom Roten Kreuz verurteilt den Angriff auf sein Kiewer Büro, das nach seinen Angaben klar gekennzeichnet war."
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russland: nur militärische Ziele getroffen"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moskau und Kiew: Waffenruhe wird eingehalten"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Trump: Waffenruhe als Schritt zum Kriegsende"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Skeptiker: Waffenruhe ohne Friedensgespräche"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Angriffe gegen Saporischschja und Donbas"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Beide: tiefe Angriffe, keine zivilen Ziele"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kiew: Patriot-Mangel ließ Raketen durch"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Überlebende außerhalb Kiews und in Russland"
+  },
+  {
+   "index": 1,
+   "short_name": "UN-Beobachter für Humanitäres und Menschenrechte"
+  },
+  {
+   "index": 2,
+   "short_name": "Internationale Ankläger für Kriegsverbrechen"
+  },
+  {
+   "index": 3,
+   "short_name": "Unabhängige Beobachter der Waffenruhe"
+  }
+ ],
+ "not_missing": []
+}

@@ -1,0 +1,322 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-003",
+ "facts": [
+  {
+   "statement": "Donald Trump sagte, er werde das Chip-Exportgesetz ohne seine Unterschrift in Kraft treten lassen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-010",
+    "src-011",
+    "src-013",
+    "src-016",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "Der US-Kongress verabschiedete das Chip-Exportgesetz in diesem Monat einstimmig.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "Taiwans Außenministerium wies Trumps Darstellung zurück, Taiwan sei Teil Chinas.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-007",
+    "src-008",
+    "src-010",
+    "src-014",
+    "src-015",
+    "src-019"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Ist Taiwan Teil Chinas?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, Taiwan ist Teil Chinas",
+     "label": "Ja, Taiwan ist Teil Chinas",
+     "value": null,
+     "unit": null,
+     "held_by": "Donald Trump",
+     "source_ids": [
+      "src-003",
+      "src-012",
+      "src-015"
+     ]
+    },
+    {
+     "answer": "Nein, Taiwan ist Taiwan und nicht China untergeordnet",
+     "label": "Nein, Taiwan ist Taiwan",
+     "value": null,
+     "unit": null,
+     "held_by": "Taiwans Außenministerium",
+     "source_ids": [
+      "src-005",
+      "src-007",
+      "src-008"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US-Präsident Donald Trump sagte, er werde das Chip-Exportgesetz ohne seine Unterschrift in Kraft treten lassen, und nannte Taiwan zugleich Teil Chinas.",
+   "source_ids": [
+    "src-005",
+    "src-007",
+    "src-008",
+    "src-010"
+   ]
+  },
+  {
+   "text": "Der Kongress verabschiedete das Gesetz in diesem Monat einstimmig; es beschränkt Exporte fortschrittlicher KI-Chips nach China.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Taiwans Außenministerium wies Trumps Äußerung über die Insel zurück und erklärte, Taiwan sei Taiwan und China habe es nie regiert.",
+   "source_ids": [
+    "src-005",
+    "src-007"
+   ]
+  },
+  {
+   "text": "Das chinesische Außenministerium warnte vor entschlossenen Gegenmaßnahmen, falls das Gesetz umgesetzt werde.",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-010",
+    "src-020"
+   ]
+  }
+ ],
+ "headline": "Trump lässt Chip-Exportgesetz in Kraft treten, nennt Taiwan Teil Chinas",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump: Gesetz verfehlt und gefährlich",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "China: Chip-Exportgesetz stoppen oder Vergeltung",
+   "not_holders": [
+    "actor-037"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Trump: Taiwan ist Teil Chinas, Kriegsgefahr",
+   "not_holders": [
+    "actor-004"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Taiwan: Taiwan ist Taiwan",
+   "not_holders": [
+    "actor-006",
+    "actor-039"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Verbündete: Eingriff in Souveränität",
+   "not_holders": [
+    "actor-011",
+    "actor-028"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kontrollen beschleunigen Chinas Chip-Industrie",
+   "not_holders": [
+    "actor-059",
+    "actor-060"
+   ]
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Asiatische Stimmen warnen vor Schaden durch Chip-Gesetz",
+   "not_holders": [
+    "actor-065",
+    "actor-066",
+    "actor-068"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "US-Vertreter: Streit um Verantwortung",
+   "not_holders": [
+    "actor-018",
+    "actor-069"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Taiwan-Opposition: Politikwechsel",
+   "not_holders": [
+    "actor-022",
+    "actor-054"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "US-Abgeordnete: Lobbyarbeit verzögerte Chip-Kontrollen",
+   "not_holders": [
+    "actor-047",
+    "actor-048",
+    "actor-050"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysten: ungleiche Chip-Folgen",
+   "not_holders": [
+    "actor-080"
+   ]
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Analysten: Trump hält Draht zu Xi",
+   "not_holders": [
+    "actor-076"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "DPP: Gesetz belegt Taiwans Eigenständigkeit",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "US-Farmer und Gemeinden in Agrarstaaten"
+  },
+  {
+   "index": 1,
+   "short_name": "Nvidia-Manager und US-Chiphandelsverbände"
+  },
+  {
+   "index": 2,
+   "short_name": "Verfassungs- und Handelsrechtsexperten"
+  },
+  {
+   "index": 3,
+   "short_name": "Taiwanesische Zivilgesellschaft und Basisstimmen"
+  },
+  {
+   "index": 4,
+   "short_name": "Pentagon und US-Verteidigungsapparat"
+  }
+ ],
+ "not_missing": [],
+ "holders": {
+  "actor-001": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-003": {
+   "name": "Guo Jiakun",
+   "role": "Sprecher des chinesischen Außenministeriums"
+  },
+  "actor-005": {
+   "name": "China",
+   "role": "Chinesische Regierung"
+  },
+  "actor-013": {
+   "name": "Chinas Außenministerium",
+   "role": "Außenministerium Chinas"
+  },
+  "actor-016": {
+   "name": "Mao Ning",
+   "role": "Sprecherin des chinesischen Außenministeriums"
+  },
+  "actor-007": {
+   "name": "Taiwans Außenministerium",
+   "role": "Außenministerium Taiwans"
+  },
+  "actor-019": {
+   "name": "Taipeh",
+   "role": "Taiwanische Regierung"
+  },
+  "actor-009": {
+   "name": "António Costa",
+   "role": "Präsident des Europäischen Rates"
+  },
+  "actor-012": {
+   "name": "Ryosei Akazawa",
+   "role": "Japans Handelsminister"
+  },
+  "actor-043": {
+   "name": "Europäische Union",
+   "role": "Europäische Union"
+  },
+  "actor-044": {
+   "name": "Japan",
+   "role": "Japanische Regierung"
+  },
+  "actor-045": {
+   "name": "Niederlande",
+   "role": "Niederländische Regierung"
+  },
+  "actor-049": {
+   "name": "Rakesh Kumar",
+   "role": "Professor für Elektrotechnik und Informatik, University of Illinois"
+  },
+  "actor-002": {
+   "name": "Howard Lutnick",
+   "role": "US-Handelsminister"
+  },
+  "actor-021": {
+   "name": "Hsu Yu-chen",
+   "role": "Generalsekretär der Kuomintang-Fraktion im Legislativ-Yuan"
+  },
+  "actor-046": {
+   "name": "Elizabeth Warren",
+   "role": "US-Senatorin"
+  },
+  "actor-077": {
+   "name": "Alphavalue",
+   "role": "Alphavalue"
+  },
+  "actor-078": {
+   "name": "Equita",
+   "role": "Equita"
+  },
+  "actor-079": {
+   "name": "Intermonte",
+   "role": "Intermonte"
+  },
+  "actor-008": {
+   "name": "Alex Capri",
+   "role": "Dozent für Betriebswirtschaft an der National University of Singapore"
+  },
+  "actor-024": {
+   "name": "Wang Ding Yu",
+   "role": "DPP-Abgeordneter"
+  }
+ }
+}

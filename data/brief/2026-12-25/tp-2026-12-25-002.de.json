@@ -1,0 +1,161 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-002",
+ "facts": [
+  {
+   "statement": "Donald Trump sagte in Äußerungen gegenüber NBC, er werde in den kommenden Wochen entscheiden, ob ein militärisches Vorgehen gegen Kuba notwendig sei.",
+   "stated_by": "US-Präsident Donald Trump",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "US-Streitkräfte führten Ende Dezember Militärübungen in der Karibik nahe dem Marinestützpunkt Guantanamo Bay durch.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-017",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Kubas Präsident Miguel Díaz-Canel warnte, jede Streitmacht, die Kuba angreife, werde der „Hölle auf Erden“ begegnen, und forderte höhere Gefechtsbereitschaft.",
+   "stated_by": "Kubas Präsident Miguel Díaz-Canel",
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-010",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Wäre ein militärisches Vorgehen der USA gegen Kuba gerechtfertigt?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Kuba darf keine Waffen und kein Militär haben, die die USA bedrohen könnten; falls doch, könnte eine US-Militäraktion folgen",
+     "label": "Falls Kuba Waffen hat, könnte Aktion folgen",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Präsident Donald Trump",
+     "source_ids": [
+      "src-006",
+      "src-011",
+      "src-013",
+      "src-019"
+     ]
+    },
+    {
+     "answer": "Es gibt keine militärische, sicherheitsbezogene oder sonstige Rechtfertigung; eine Aggression wäre ein Verbrechen gegen die Menschlichkeit.",
+     "label": "Keine Rechtfertigung für Aggression",
+     "value": null,
+     "unit": null,
+     "held_by": "Kubas Präsident Miguel Díaz-Canel",
+     "source_ids": [
+      "src-010"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US-Präsident Donald Trump sagte, er werde in den kommenden Wochen entscheiden, ob ein militärisches Vorgehen gegen Kuba notwendig sei, fügte aber hinzu, Kuba sei „etwas früh im Zeitplan“.",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-003",
+    "src-006"
+   ]
+  },
+  {
+   "text": "Er bezeichnet Kuba als gescheiterten Staat, der keine Waffen oder ein bedrohliches Militär haben dürfe; Kubas Präsident Miguel Díaz-Canel sagt, Aggression habe keine Rechtfertigung und warnt vor der „Hölle auf Erden“.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-010",
+    "src-013"
+   ]
+  },
+  {
+   "text": "US-Streitkräfte hielten Übungen nahe dem Marinestützpunkt Guantanamo Bay ab.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-017"
+   ]
+  },
+  {
+   "text": "UN-Generalsekretär António Guterres äußerte tiefe Besorgnis über die Rhetorik und drängte auf eine friedliche Lösung.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009"
+   ]
+  }
+ ],
+ "headline": "Trump will binnen Wochen entscheiden, ob Militäraktion gegen Kuba nötig ist",
+ "position_names": [
+  {
+   "position_id": "pc-005",
+   "short_name": "Analysten: US-Eingreifen möglich"
+  },
+  {
+   "position_id": "pc-001",
+   "short_name": "USA: Kuba darf keine Waffen haben"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuba: wird sich jeder Invasion widersetzen"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Mächte drängen auf friedliche Lösung"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Kubaner gespalten bei Wandel und Drohungen"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "US-Skeptiker drängen auf Zurückhaltung"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Havanna: US-Medien schüren Angriffsängste"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Kubanische Journalisten, Dissidenten und Klerus"
+  },
+  {
+   "index": 1,
+   "short_name": "Venezolanische und karibische Regierungen"
+  },
+  {
+   "index": 2,
+   "short_name": "Regionale Gremien und humanitäre Organisationen"
+  },
+  {
+   "index": 4,
+   "short_name": "Völkerrechtler und Historiker"
+  }
+ ],
+ "not_missing": []
+}

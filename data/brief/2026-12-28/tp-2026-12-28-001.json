@@ -1,0 +1,161 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-001",
+ "facts": [
+  {
+   "statement": "Russian strikes across Ukraine after the Christmas ceasefire killed at least 12 people; Al Jazeera reports at least 13.",
+   "stated_by": "Ukrainian regional officials",
+   "source_ids": [
+    "src-001",
+    "src-009",
+    "src-036"
+   ]
+  },
+  {
+   "statement": "A suspected Russian drone flew about 20 kilometres through Polish airspace and crashed near Hrubieszow.",
+   "stated_by": "Polish military and defence minister",
+   "source_ids": [
+    "src-004",
+    "src-029",
+    "src-031",
+    "src-044"
+   ]
+  },
+  {
+   "statement": "Ukraine struck the Elektrodetal missile-components plant in Russia's Bryansk region using only domestically built missiles for the first time.",
+   "stated_by": "President Zelenskyy",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-013",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Was the Russian missile that entered Finnish airspace a deliberate provocation?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Most likely a deliberate test of NATO air defenses with plausible deniability",
+     "label": "Most likely a deliberate test",
+     "value": null,
+     "unit": null,
+     "held_by": "Analyst Justin Crump",
+     "source_ids": [
+      "src-027"
+     ]
+    },
+    {
+     "answer": "No, no reason to believe it was deliberately directed at Finland",
+     "label": "No, likely a misdirected launch",
+     "value": null,
+     "unit": null,
+     "held_by": "Finnish President Stubb",
+     "source_ids": [
+      "src-029"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russian strikes after the Christmas ceasefire killed at least 12 people across Ukraine, Ukrainian officials said, cutting power and heating in Kyiv.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-009",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Ukrainian officials say the strikes hit heating, power and water infrastructure; Russia's Defence Ministry says it targeted troop sites and energy facilities supplying military production.",
+   "source_ids": [
+    "src-007",
+    "src-022",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Poland's military said a Russian drone flew about 20 kilometres through Polish airspace and crashed near Hrubieszow, apparently after Ukrainian electronic warfare disrupted its flight.",
+   "source_ids": [
+    "src-004",
+    "src-029",
+    "src-031"
+   ]
+  },
+  {
+   "text": "Zelenskyy said Ukraine hit a Russian missile-parts plant using only domestic missiles for the first time.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-013"
+   ]
+  }
+ ],
+ "headline": "Post-truce strikes kill at least 12 in Ukraine; Russian drone falls in Poland",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kyiv: Russia targets civilians"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moscow: only military targets"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Kyiv: domestic missile milestone"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Support Ukraine, push ceasefire"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Warsaw, Helsinki: likely gone astray"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russia probing NATO defenses"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "War spilling into third countries"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Strike claims lack confirmation"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Salvini: no new arms for Ukraine"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Independent humanitarian organizations"
+  },
+  {
+   "index": 1,
+   "short_name": "International war-crimes investigators"
+  },
+  {
+   "index": 2,
+   "short_name": "Civilians in frontline and border areas"
+  },
+  {
+   "index": 3,
+   "short_name": "Lawmakers on NATO shoot-down rules"
+  },
+  {
+   "index": 4,
+   "short_name": "Neutral monitors of truce violations"
+  }
+ ],
+ "not_missing": []
+}

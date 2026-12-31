@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-27-003",
+ "facts": [
+  {
+   "statement": "Russian missiles and drones struck Kyiv about an hour after the 48-hour Christmas ceasefire expired, killing at least one person.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-026"
+   ]
+  },
+  {
+   "statement": "Russia's Defence Ministry said its forces struck a Kyiv power plant serving military production and that the special military operation continues after the ceasefire.",
+   "stated_by": "Russian Defence Ministry",
+   "source_ids": [
+    "src-009",
+    "src-026",
+    "src-030",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Two more 48-hour ceasefires are scheduled for New Year and Orthodox Christmas.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-031"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did Russian forces observe the Christmas ceasefire?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, the truce was observed on the whole, with only minor infringements",
+     "label": "Putin: observed on the whole",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian President Vladimir Putin",
+     "source_ids": [
+      "src-022",
+      "src-034"
+     ]
+    },
+    {
+     "answer": "No, Russian forces violated the ceasefire 7,383 times over the 48 hours",
+     "label": "Ukraine: 7,383 violations",
+     "value": 7383,
+     "unit": "violations",
+     "held_by": "Ukraine's General Staff",
+     "source_ids": [
+      "src-005",
+      "src-008",
+      "src-023"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russia struck Kyiv with missiles and drones about an hour after the 48-hour Christmas ceasefire expired, killing at least one person.",
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-026"
+   ]
+  },
+  {
+   "text": "Ukraine's General Staff reported 7,383 Russian violations of the truce; Russia's Defence Ministry reported 5,924 Ukrainian violations and said the ceasefire was largely observed.",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-032"
+   ]
+  },
+  {
+   "text": "The Kremlin rejected extending the truce to January 8, saying Moscow had received no concrete proposal.",
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "text": "President Zelensky warned of possible massive strikes before New Year and accused Putin of discrediting US diplomatic efforts.",
+   "source_ids": [
+    "src-007",
+    "src-008",
+    "src-009",
+    "src-033"
+   ]
+  }
+ ],
+ "headline": "Kremlin rejects truce extension as Zelensky warns of New Year strikes",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kyiv: truce as cover for strikes"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moscow: we observed the truce"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Truce held and can be extended"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Pauses show no real de-escalation"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Incidents threaten NATO's east"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Civilians see a fragile respite"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Civilian harm can't await peace"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kyiv: air defense aid too slow"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Independent ceasefire monitors"
+  },
+  {
+   "index": 1,
+   "short_name": "Humanitarian relief organizations"
+  },
+  {
+   "index": 2,
+   "short_name": "Residents of Russia and occupied Ukraine"
+  },
+  {
+   "index": 3,
+   "short_name": "Independent military analysts"
+  },
+  {
+   "index": 4,
+   "short_name": "US lawmakers and Ukrainian opposition MPs"
+  }
+ ],
+ "not_missing": []
+}

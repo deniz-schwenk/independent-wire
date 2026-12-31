@@ -1,0 +1,122 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-001",
+ "facts": [
+  {
+   "statement": "The first 48-hour Christmas ceasefire between Russia and Ukraine took effect on the night of 23 December.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-004",
+    "src-009",
+    "src-014",
+    "src-019",
+    "src-029"
+   ]
+  },
+  {
+   "statement": "Russia and Ukraine announced their forces would observe the ceasefire, and each warned of a response to violations by the other.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-009",
+    "src-016",
+    "src-019",
+    "src-030"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Russian strikes killed at least 20 people in Ukraine in the hours before the 48-hour Christmas truce began on 23 December.",
+   "source_ids": [
+    "src-006"
+   ]
+  },
+  {
+   "text": "Russia's Defence Ministry says it struck military, energy and port infrastructure, and Russia denies targeting civilians; Ukrainian officials say Russia deliberately attacked energy, heating and water supply.",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-018",
+    "src-002"
+   ]
+  },
+  {
+   "text": "The strikes cut power, water and heating in Kyiv, left around 330,000 residents without electricity and damaged the ICRC office and a building housing Canadian embassy staff.",
+   "source_ids": [
+    "src-007",
+    "src-010",
+    "src-018",
+    "src-020",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Both sides say they will observe the truce and threaten to answer violations.",
+   "source_ids": [
+    "src-004",
+    "src-009",
+    "src-016",
+    "src-019",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Russian strikes kill at least 20 in Ukraine before Christmas truce",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Ukraine: civilians hit on purpose",
+   "text": "Ukrainian officials accuse Russia of deliberately attacking energy, heating and water supply shortly before the truce, and of trying to damage the dam of the Kyiv hydroelectric plant. EU foreign policy chief Kaja Kallas says there must be no impunity for Russia's crimes. The International Committee of the Red Cross condemns the strike on its Kyiv office, which it says was clearly marked."
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russia: only military targets struck"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moscow and Kyiv: truce to be observed"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Trump: truce a step toward ending the war"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Skeptics: truce leads to no peace talks"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Strikes part of Zaporizhzhia, Donbas push"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Both sides strike deep, deny civilian hits"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kyiv: Patriot shortage let missiles in"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Survivors beyond Kyiv and in Russia"
+  },
+  {
+   "index": 1,
+   "short_name": "UN humanitarian and human rights monitors"
+  },
+  {
+   "index": 2,
+   "short_name": "International war crimes prosecutors"
+  },
+  {
+   "index": 3,
+   "short_name": "Independent ceasefire monitors"
+  }
+ ],
+ "not_missing": []
+}

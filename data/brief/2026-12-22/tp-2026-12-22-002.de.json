@@ -1,0 +1,190 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-002",
+ "facts": [
+  {
+   "statement": "Ein russischer Drohnenangriff auf das Zentrum von Schmerynka am 21. Dezember tötete einen 16-jährigen Jungen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-016",
+    "src-017",
+    "src-024"
+   ]
+  },
+  {
+   "statement": "Russland startete in der Nacht zum 21. Dezember 126 Drohnen, von denen bis 07:30 Uhr 101 abgeschossen oder elektronisch unterdrückt wurden.",
+   "stated_by": "Ukrainische Luftwaffe",
+   "source_ids": [
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "142 Menschen, die bei russischen Angriffen auf Saporischschja verletzt wurden, darunter 13 Kinder, werden in regionalen Krankenhäusern behandelt.",
+   "stated_by": "Behörden der Region Saporischschja",
+   "source_ids": [
+    "src-007",
+    "src-023"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Zielen russische Angriffe in der Ukraine auf zivile Infrastruktur?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ukrainische Stellen und internationale Organisationen werten russische Angriffe auf Zivilinfrastruktur als vorsätzliche Kriegsverbrechen.",
+     "label": "Vorsätzliche Kriegsverbrechen",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainische Behörden und internationale Organisationen",
+     "source_ids": [
+      "src-012"
+     ]
+    },
+    {
+     "answer": "Russland bestreitet, gezielt zivile Infrastruktur zu treffen; Energieangriffe sollen die Stromversorgung der Rüstungsindustrie kappen.",
+     "label": "Zivile Ziele nicht gezielt angegriffen",
+     "value": null,
+     "unit": null,
+     "held_by": "Russische Führung und Verteidigungsministerium",
+     "source_ids": [
+      "src-012",
+      "src-014"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Sollte die Feiertagswaffenruhe eine ununterbrochene Waffenruhe oder drei kurze Abschnitte sein?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Eine ununterbrochene Waffenruhe vom 24. Dezember bis 8. Januar",
+     "label": "Eine Waffenruhe, 24. Dez. bis 8. Januar",
+     "value": null,
+     "unit": null,
+     "held_by": "Wolodymyr Selenskyj",
+     "source_ids": [
+      "src-032"
+     ]
+    },
+    {
+     "answer": "Drei Waffenruhen; der Kreml hat nach eigenen Angaben von einem Vorschlag zur Verlängerung nichts gehört",
+     "label": "Drei kürzere Waffenruhen",
+     "value": null,
+     "unit": null,
+     "held_by": "Kreml und russische Regierung",
+     "source_ids": [
+      "src-032",
+      "src-039"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russische Drohnen töteten am 21. Dezember einen 16-jährigen Jungen im Zentrum von Schmerynka. In Krankenhäusern der Region Saporischschja werden nach Behördenangaben 142 bei russischen Angriffen Verletzte behandelt, einer davon seit fast drei Monaten.",
+   "source_ids": [
+    "src-016",
+    "src-017",
+    "src-024",
+    "src-007",
+    "src-023"
+   ]
+  },
+  {
+   "text": "Das ukrainische Energieministerium teilte mit, große Teile von sieben Regionen seien ohne Strom.",
+   "source_ids": [
+    "src-015"
+   ]
+  },
+  {
+   "text": "Kiew und internationale Organisationen nennen Angriffe auf zivile Infrastruktur Kriegsverbrechen; Russland bestreitet, sie gezielt zu treffen, und erklärt, Angriffe auf Stromnetze gälten der Versorgung der ukrainischen Rüstungsindustrie.",
+   "source_ids": [
+    "src-012",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Selenskyj will eine durchgehende Waffenruhe vom 24. Dezember bis 8. Januar; der Kreml rechnet mit drei Waffenruhen und hat nach eigenen Angaben von dem Vorschlag nichts gehört.",
+   "source_ids": [
+    "src-032",
+    "src-039"
+   ]
+  }
+ ],
+ "headline": "Russische Drohnen töten Jugendlichen in Schmerynka; große Stromausfälle in sieben Regionen",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kiew: Angriffe sind Kriegsverbrechen"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moskau: keine Zivilisten angegriffen"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Ukraine: weitreichende Angriffe legitim"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Russlands Grenzstädte unter Beschuss"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "UN: vertriebene Zivilisten schützen"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysten: Drohnen bewaffnen Milizen"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Kiew und Rom: dauerhafte Waffenruhe"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kreml: drei kurze Waffenruhen",
+   "text": "Der Kreml rechnet nach eigenen Angaben mit drei getrennten Waffenruhen über die Feiertage. Von einer ukrainischen Bitte um Verlängerung ist Russland nach eigenen Angaben nichts bekannt."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "US-Geheimdienst: GRU-Sabotage"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Moskau: GRU-Vorwurf eine CIA-Lüge"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Irakische Stimmen: Angriff rechtswidrig"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Bewohner von Schmerynka und Saporischschja"
+  },
+  {
+   "index": 1,
+   "short_name": "Entscheidungsträger der USA und der Nato"
+  },
+  {
+   "index": 2,
+   "short_name": "IAEO und Atomaufsichtsbehörden"
+  },
+  {
+   "index": 3,
+   "short_name": "Schwarzmeer-Schifffahrt und Versicherungsstimmen"
+  },
+  {
+   "index": 4,
+   "short_name": "Open-Source-Analysten zur Angriffsverifikation"
+  }
+ ],
+ "not_missing": []
+}

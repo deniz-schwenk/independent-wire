@@ -1,0 +1,181 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-003",
+ "facts": [
+  {
+   "statement": "The US Senate passed the AI chip export-control package unanimously and the House passed it 331-0, sending it to President Trump.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-003",
+    "src-005",
+    "src-011"
+   ]
+  },
+  {
+   "statement": "The vote followed a scandal over Nvidia AI chips allegedly diverted to China through the firm Megaspeed.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-003",
+    "src-015",
+    "src-021"
+   ]
+  },
+  {
+   "statement": "China's Foreign Ministry said China will take resolute measures in response to the legislation.",
+   "stated_by": "China's Foreign Ministry",
+   "source_ids": [
+    "src-004",
+    "src-008",
+    "src-016",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Is the US legislation tightening export controls on AI chips justified?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Yes: the controls are needed to stop US technology reaching China and to protect national security.",
+     "label": "Yes, needed to protect US security",
+     "value": null,
+     "unit": null,
+     "held_by": "US lawmakers from both parties",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-008",
+      "src-012",
+      "src-021"
+     ]
+    },
+    {
+     "answer": "No: it overstretches national security, abuses export controls and will be met with resolute countermeasures.",
+     "label": "No, it overstretches national security",
+     "value": null,
+     "unit": null,
+     "held_by": "China's Foreign Ministry",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-005",
+      "src-016",
+      "src-017"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "The US Congress passed a package of AI chip export controls after a unanimous Senate vote and a 331-0 House vote, sending it to President Trump.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-005"
+   ]
+  },
+  {
+   "text": "China's Foreign Ministry says Beijing will respond with resolute measures, accusing Washington of overstretching national security.",
+   "source_ids": [
+    "src-004",
+    "src-016",
+    "src-017"
+   ]
+  },
+  {
+   "text": "The EU's von der Leyen objects to the extraterritorial measures in its MATCH Act; Dutch Prime Minister Jetten calls the act unnecessary.",
+   "source_ids": [
+    "src-004",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Trump has not said whether he will sign it.",
+   "source_ids": [
+    "src-005",
+    "src-011",
+    "src-012"
+   ]
+  }
+ ],
+ "headline": "US Congress passes AI chip export curbs; China vows countermeasures",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Congress: controls protect US security"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Lawmakers: profits over security"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Lutnick: blame lies with others"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Nvidia: no chips diverted by us"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "China: controls are containment"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "EU: extraterritorial curbs wrong"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Dutch and Korean: costs"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "India/Gulf media: trust network"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Singapore: investigate Megaspeed"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: curbs counterproductive"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Analysts: loopholes still remain"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Analysts: China may retaliate"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Accused firms and allied chipmakers"
+  },
+  {
+   "index": 1,
+   "short_name": "Chinese semiconductor-industry assessment"
+  },
+  {
+   "index": 2,
+   "short_name": "Taiwanese and Japanese stakeholders"
+  },
+  {
+   "index": 3,
+   "short_name": "Overseas AI operators and chip buyers"
+  },
+  {
+   "index": 4,
+   "short_name": "Consumer and rights groups on tracking"
+  }
+ ],
+ "not_missing": []
+}

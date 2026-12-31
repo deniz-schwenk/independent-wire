@@ -1,0 +1,280 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-002",
+ "facts": [
+  {
+   "statement": "Russian missiles struck Kyiv overnight ahead of a New Year truce; Mayor Vitali Klitschko said one hit a social services building and falling debris struck a garage complex.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-028",
+    "src-032"
+   ]
+  },
+  {
+   "statement": "Russia and Ukraine agreed a 700-for-700 prisoner exchange ahead of the New Year.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-016",
+    "src-033"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "What caused the Russian cruise missile to enter Finnish airspace on 23 December?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "A technical malfunction diverted the missile from its planned course; the incursion was unintentional.",
+     "label": "A technical malfunction, unintentional",
+     "value": null,
+     "unit": null,
+     "held_by": "President Vladimir Putin",
+     "source_ids": [
+      "src-004",
+      "src-005",
+      "src-023",
+      "src-025",
+      "src-039",
+      "src-043"
+     ]
+    },
+    {
+     "answer": "The low speed, high altitude and straight flight path suggest deliberate programming, not a malfunction.",
+     "label": "Flight path suggests deliberate aim",
+     "value": null,
+     "unit": null,
+     "held_by": "Missile expert Fabian Hoffmann",
+     "source_ids": [
+      "src-011",
+      "src-043"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Was the drone that fell in Poland over Christmas a Russian one?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Polish services confirmed it unequivocally and Tusk will send the evidence to the Kremlin.",
+     "label": "Yes",
+     "value": null,
+     "unit": null,
+     "held_by": "Polish Prime Minister Donald Tusk",
+     "source_ids": [
+      "src-011",
+      "src-012",
+      "src-043"
+     ]
+    },
+    {
+     "answer": "No, Putin rejects the claim that a Russian drone violated Polish airspace.",
+     "label": "No, Putin rejects the claim",
+     "value": null,
+     "unit": null,
+     "held_by": "President Vladimir Putin",
+     "source_ids": [
+      "src-004",
+      "src-011",
+      "src-012"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Did Russian forces observe the 48-hour Christmas truce?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Russian troops were observing the ceasefire.",
+     "label": "Yes, troops observed the ceasefire",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian Defense Ministry",
+     "source_ids": [
+      "src-027"
+     ]
+    },
+    {
+     "answer": "No, Ukrainian forces recorded 7,383 Russian violations during the 48-hour truce.",
+     "label": "No, 7,383 violations recorded",
+     "value": 7383,
+     "unit": "violations",
+     "held_by": "Ukrainian General Staff",
+     "source_ids": [
+      "src-027",
+      "src-041"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Finland's Stubb said Putin apologized for a Russian cruise missile entering Finnish airspace on 23 December, blaming a technical malfunction.",
+   "source_ids": [
+    "src-013",
+    "src-015",
+    "src-031",
+    "src-035",
+    "src-043"
+   ]
+  },
+  {
+   "text": "Stubb called the apology rare and demanded a full Russian account.",
+   "source_ids": [
+    "src-005",
+    "src-023",
+    "src-031",
+    "src-037"
+   ]
+  },
+  {
+   "text": "Zelenskyy warned Russia had about 70 missiles ready for a strike before the New Year ceasefire.",
+   "source_ids": [
+    "src-003",
+    "src-017",
+    "src-032"
+   ]
+  },
+  {
+   "text": "Hours before the truce, Russian missiles struck Kyiv, wounding three people; in neighbouring Boryspil one person was killed and one injured, officials said.",
+   "source_ids": [
+    "src-001",
+    "src-032",
+    "src-046"
+   ]
+  },
+  {
+   "text": "Poland's Tusk says the drone that fell over Christmas was Russian; Putin had denied the Polish claim a day earlier.",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Stubb says Putin apologized to Finland over missile as Russia strikes Kyiv",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Putin: breach was a technical fault",
+   "not_holders": [
+    "actor-016"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Finland: full Russian account, next steps with allies",
+   "not_holders": [
+    "actor-018",
+    "actor-023"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Ukraine: Russia strikes cities before holiday truces",
+   "not_holders": [
+    "actor-056",
+    "actor-057"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Experts and allies: incursions aim to split NATO",
+   "not_holders": [
+    "actor-020",
+    "actor-021",
+    "actor-031",
+    "actor-032",
+    "actor-035",
+    "actor-068",
+    "actor-022",
+    "actor-085",
+    "actor-095"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Putin, Cuba: US strike illegal",
+   "not_holders": [
+    "actor-004",
+    "actor-005",
+    "actor-006",
+    "actor-053",
+    "actor-076",
+    "actor-078"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russia: permanent truce a trap, NATO must roll back",
+   "not_holders": [
+    "actor-048",
+    "actor-058"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Fico and others: keep talking to Moscow",
+   "not_holders": [
+    "actor-002",
+    "actor-027"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Trump: US strikes destroyed Cuba's weapons program",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Kyiv: Patriot and NASAMS interceptors delayed",
+   "not_holders": [
+    "actor-014"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russian coverage: regret only, no formal apology",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Truce breach counts from both sides remain unverified",
+   "not_holders": [
+    "actor-010",
+    "actor-093",
+    "actor-094"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Residents near the shootdown wanted a public alert",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Humanitarian and aid organizations"
+  },
+  {
+   "index": 1,
+   "short_name": "US officials on the Finland missile breach"
+  },
+  {
+   "index": 2,
+   "short_name": "Missile makers and procurement officials"
+  },
+  {
+   "index": 3,
+   "short_name": "UN and OSCE monitors"
+  }
+ ],
+ "not_missing": [],
+ "holders": {}
+}

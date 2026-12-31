@@ -1,0 +1,346 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-002",
+ "facts": [
+  {
+   "statement": "US officials said Trump convened a meeting with senior officials at Mar-a-Lago to discuss renewed large-scale strikes on Iran, and no final decision was reported.",
+   "stated_by": "US officials",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-007",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "statement": "Vice President JD Vance met an Israeli national security delegation in Ohio ahead of the meeting on Iran.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-010"
+   ]
+  },
+  {
+   "statement": "Iran has not responded to a written US proposal for direct negotiations.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-010"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Should the Strait of Hormuz be reopened to shipping?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Yes, Iran must drop its claimed new rules and reopen the strait under UN Security Council Resolution 2817.",
+     "label": "Yes, Iran must reopen the strait",
+     "value": null,
+     "unit": null,
+     "held_by": "Five Gulf states and Jordan",
+     "source_ids": [
+      "src-020"
+     ]
+    },
+    {
+     "answer": "No, blocking continues to exert pressure on the US and Israel.",
+     "label": "No, blocking continues",
+     "value": null,
+     "unit": null,
+     "held_by": "Iran's Supreme Leader Mojtaba Khamenei",
+     "source_ids": [
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Donald Trump met senior officials at Mar-a-Lago to weigh renewed large-scale strikes on Iran; no final decision has been reported.",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-007",
+    "src-009"
+   ]
+  },
+  {
+   "text": "Oil prices rose nearly 4% after the New York Times report, with Brent at $87.43.",
+   "source_ids": [
+    "src-004"
+   ]
+  },
+  {
+   "text": "Iran has not answered a US proposal for direct talks, and its foreign ministry spokesman said any new US or Israeli aggression would draw a harsher response.",
+   "source_ids": [
+    "src-009",
+    "src-019"
+   ]
+  },
+  {
+   "text": "In May 2026, five Gulf states and Jordan demanded Iran reopen the Strait of Hormuz; Iran's Supreme Leader, in his first public statement reported on 15 March 2026, had said the blocking would continue.",
+   "source_ids": [
+    "src-020",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Trump weighs new Iran strikes with officials, no decision yet",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump weighs new strikes to force Iran to talks",
+   "not_holders": [
+    "actor-005"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Trump: one step left to a historic Iran deal",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump and Hegseth: Iran's arms destroyed, war won",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Trump and Israel: Iran supplied Cuba's drones",
+   "not_holders": [],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: Hormuz stays blocked, any attack answered",
+   "not_holders": [
+    "actor-038",
+    "actor-055"
+   ],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Gulf states and Jordan: Iran must reopen Hormuz",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "China: Iran war is the root cause, ceasefire the way",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Israel: stop Iran's nuclear drive, not topple regime",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Bessent: new strikes risk a US price shock",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysts: unresolved Hormuz disruption keeps oil high",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Vance: the war lost Republicans the election",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "US Democrats: strike unlawful, Congress will act",
+   "not_holders": [],
+   "hidden": true
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "IAEA nuclear inspectors"
+  },
+  {
+   "index": 1,
+   "short_name": "Iranian residents near targeted sites"
+  },
+  {
+   "index": 2,
+   "short_name": "Tanker crews and seafarers"
+  },
+  {
+   "index": 3,
+   "short_name": "European governments (E3)"
+  },
+  {
+   "index": 4,
+   "short_name": "IRGC commanders"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Trump and his administration are seriously weighing renewed large-scale military strikes on Iran to force it back to negotiations, with no final decision yet.",
+    "source_ids": [
+     "src-007",
+     "src-009",
+     "src-014",
+     "src-017",
+     "src-018"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-005"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "Trump says Iran is eager for a historic deal and only one step remains, blaming Democratic threats for delaying the process.",
+    "source_ids": [
+     "src-005"
+    ],
+    "stated": [
+     "actor-001"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "US strikes destroyed Iran's military and missile production, and the war amounted to a victory.",
+    "source_ids": [
+     "src-012"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-018"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Cuba's drones and missiles may have come from Iran, including systems that could have reached the United States.",
+    "source_ids": [
+     "src-008"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-012"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "Iran will keep blocking the Strait of Hormuz as leverage and answer any new US or Israeli attack with a more crushing response than before.",
+    "source_ids": [],
+    "stated": [
+     "actor-038",
+     "actor-055"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "Six Gulf states and Jordan reject Iran's claims of 'management' of the Strait of Hormuz and demand Iran reopen it and obey UN Resolution 2817.",
+    "source_ids": [
+     "src-020"
+    ],
+    "stated": [
+     "actor-039"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "The root cause of the Hormuz blockage is the Iran war, and the way out is an immediate ceasefire.",
+    "source_ids": [
+     "src-021"
+    ],
+    "stated": [
+     "actor-040"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Israel's priority is preventing Iran from acquiring nuclear weapons, through a joint US-Israel working group, rather than toppling the regime.",
+    "source_ids": [
+     "src-010",
+     "src-018"
+    ],
+    "stated": [
+     "actor-010"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "New US strikes could trigger retaliation that raises oil and gas prices, inflation and stock-market losses for US consumers.",
+    "source_ids": [
+     "src-001"
+    ],
+    "stated": [
+     "actor-003"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "The unresolved disruption to shipping through the Strait of Hormuz will keep a geopolitical premium on oil, with Brent above $80 for months.",
+    "source_ids": [
+     "src-004",
+     "src-023"
+    ],
+    "stated": [
+     "actor-006",
+     "actor-042"
+    ]
+   },
+   {
+    "id": "pc-011",
+    "position_label": "The war cost Republicans the election and Iran should begin talks within days.",
+    "source_ids": [
+     "src-001"
+    ],
+    "stated": [
+     "actor-002"
+    ]
+   },
+   {
+    "id": "pc-012",
+    "position_label": "The Havana shipyard strike was an unlawful escalation Congress did not authorize, and the House will vote to restrict further military action.",
+    "source_ids": [
+     "src-007",
+     "src-008"
+    ],
+    "stated": [
+     "actor-011",
+     "actor-014"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "international_org",
+    "description": "IAEA nuclear inspectors. They could independently verify whether Iran's nuclear sites and stockpiles survived the strikes, which US and Israeli claims about Pickaxe Mountain rest on."
+   },
+   {
+    "type": "affected_community",
+    "description": "Iranian residents near targeted sites. People living around Pickaxe Mountain, Kuh-e Kolang and other targets could describe what was hit, casualties and evacuations, which no official account covers."
+   },
+   {
+    "type": "affected_community",
+    "description": "Tanker crews and seafarers. They are aboard the vessels UKMTO reports as attacked and could say who is striking ships and whether passage through Hormuz is actually safe."
+   },
+   {
+    "type": "government",
+    "description": "European governments (E3). Britain, France and Germany are central to any nuclear diplomacy with Iran and could say whether they would support or oppose new US strikes."
+   },
+   {
+    "type": "military",
+    "description": "IRGC commanders. The force that would carry out Iran's promised response and run the Hormuz blockade has not spoken; only Iran's political leadership has."
+   }
+  ]
+ },
+ "holders": {},
+ "missing_checked": true
+}

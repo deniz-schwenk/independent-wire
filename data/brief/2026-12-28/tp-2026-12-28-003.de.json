@@ -1,0 +1,175 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-003",
+ "facts": [
+  {
+   "statement": "Der saudische Zivilschutz teilt mit, Trümmer eines abgefangenen Huthi-Marschflugkörpers hätten in Riad zwei Frauen getötet und 24 Menschen verletzt.",
+   "stated_by": "Saudischer Zivilschutz",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-007"
+   ]
+  },
+  {
+   "statement": "Jemenitische Regierungstruppen geben an, bei einem Huthi-Drohnenangriff auf eine als Schutzraum für Vertriebene dienende Schule in Taiz seien sieben Zivilisten getötet und 60 verletzt worden.",
+   "stated_by": "Jemenitische Regierungstruppen",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-014",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Der Huthi-Militärsprecher Yahya Saree kündigte vier Operationen gegen Ziele in Riad, Dschidda und Dschāzān an.",
+   "stated_by": "Yahya Saree",
+   "source_ids": [
+    "src-002",
+    "src-008"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Was hat die Todesfälle auf dem Mafraq-Markt in Taiz verursacht?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ein saudischer Luftangriff auf den Markt, bei dem 18 Menschen getötet wurden",
+     "label": "Ein saudischer Luftangriff",
+     "value": null,
+     "unit": null,
+     "held_by": "Huthis",
+     "source_ids": [
+      "src-005",
+      "src-018"
+     ]
+    },
+    {
+     "answer": "Eine von den Huthis auf Taiz abgefeuerte Rakete schlug auf dem Markt ein",
+     "label": "Eine eingeschlagene Huthi-Rakete",
+     "value": null,
+     "unit": null,
+     "held_by": "Bewaffnete Kräfte der jemenitischen Regierung",
+     "source_ids": [
+      "src-005",
+      "src-018"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Müssen die Huthi-Angriffe auf saudisches Territorium aufhören?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Nein, sie werden fortgesetzt, bis die saudischen Angriffe und die Belagerung enden",
+     "label": "Nein, bis Angriffe und Belagerung enden",
+     "value": null,
+     "unit": null,
+     "held_by": "Huthis",
+     "source_ids": [
+      "src-002",
+      "src-004"
+     ]
+    },
+    {
+     "answer": "Ja, sie verletzen die saudische Souveränität und das Völkerrecht und müssen sofort aufhören",
+     "label": "Ja, rechtswidrig und müssen aufhören",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistans Außenministerium",
+     "source_ids": [
+      "src-007",
+      "src-015"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Trümmer eines abgefangenen Huthi-Marschflugkörpers haben in Riad zwei Frauen getötet und 24 Menschen verletzt, teilt der saudische Zivilschutz mit.",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-007"
+   ]
+  },
+  {
+   "text": "Die jemenitischen Regierungstruppen geben an, bei einem Huthi-Drohnenangriff auf eine als Schutzraum für Vertriebene dienende Schule in Taiz seien sieben Zivilisten getötet und 60 weitere verletzt worden.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Die Huthis geben an, bei einem saudischen Luftangriff seien auf einem Markt in Taiz 18 Menschen getötet worden; die jemenitische Regierung erklärt, dort sei eine Huthi-Rakete eingeschlagen.",
+   "source_ids": [
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Der Huthi-Sprecher Yahya Saree kündigte vier Operationen gegen Ziele in Riad, Dschidda und Dschāzān an.",
+   "source_ids": [
+    "src-002",
+    "src-008"
+   ]
+  }
+ ],
+ "headline": "Raketentrümmer töten zwei Frauen in Riad; Angriff auf Schule in Taiz tötet sieben",
+ "position_names": [
+  {
+   "position_id": "pc-004",
+   "short_name": "Koalition: handelt defensiv",
+   "text": "Die von Saudi-Arabien geführte Koalition handelt defensiv, und die zivilen Todesfälle in Riad sind die unmittelbare Folge von Huthi-Raketenbeschuss. Der saudische Zivilschutz führt die zwei Todesfälle und 24 Verletzten in Riad auf Trümmer eines abgefangenen Huthi-Marschflugkörpers zurück. Koalitionssprecher verweisen auf erfolgreiche Abfänge von Raketen und Drohnen und rechtfertigen Maßnahmen gegen Schiffe, denen vorgeworfen wird, Nachschub für die Huthis zu schmuggeln. Verbündete Regierungen betonen, die regionalen Verteidigungsvereinbarungen hätten keine offensiven Absichten."
+  },
+  {
+   "position_id": "pc-001",
+   "short_name": "Huthis: Angriffe sind Vergeltung"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Regierung: Huthis töten Zivilisten in Taiz"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Huthis: saudische Angriffe töten in Taiz"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Staaten: Huthi-Angriffe verletzen das Recht"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "UN: eine Million in Taiz eingeschlossen"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Getötete, verletzte oder vertriebene Zivilisten"
+  },
+  {
+   "index": 1,
+   "short_name": "Iran und Regierungen ausländischer Opfer"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Waffen- und Forensikanalysten"
+  },
+  {
+   "index": 3,
+   "short_name": "Unabhängige Reporter aus Jemen und Saudi-Arabien"
+  },
+  {
+   "index": 4,
+   "short_name": "Schifffahrts-, Luftfahrt- und Rotmeer-Betreiber"
+  }
+ ],
+ "not_missing": []
+}

@@ -1,0 +1,196 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-26-001",
+ "facts": [
+  {
+   "statement": "Russian ballistic missiles struck Kyiv about an hour after the 48-hour Christmas truce expired at 21:01 GMT on Friday.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-016",
+    "src-030"
+   ]
+  },
+  {
+   "statement": "Kyiv's city military administration reports that at least 11 people were injured in the strikes.",
+   "stated_by": "Kyiv city military administration",
+   "source_ids": [
+    "src-005",
+    "src-016"
+   ]
+  },
+  {
+   "statement": "Russia's Defence Ministry says Ukraine violated the truce 3,556 times.",
+   "stated_by": "Russian Defence Ministry",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-021",
+    "src-028"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did Russia observe the Christmas truce?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, its forces strictly observed it; Ukraine violated it 3,556 times",
+     "label": "Yes, strictly observed",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian Defence Ministry",
+     "source_ids": [
+      "src-004",
+      "src-019",
+      "src-021",
+      "src-028"
+     ]
+    },
+    {
+     "answer": "No, Russia violated it 7,383 times in two days",
+     "label": "No, 7,383 violations",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukraine's military",
+     "source_ids": [
+      "src-005"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Should the truce be extended beyond the three agreed holiday pauses?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Yes, extend it into a continuous ceasefire through 8 January",
+     "label": "Yes, through 8 January",
+     "value": null,
+     "unit": null,
+     "held_by": "Volodymyr Zelenskyy and European leaders",
+     "source_ids": [
+      "src-002",
+      "src-011",
+      "src-021"
+     ]
+    },
+    {
+     "answer": "No plans beyond the three agreed truces; the Kremlin says it received no concrete proposals",
+     "label": "No, only the three agreed truces",
+     "value": null,
+     "unit": null,
+     "held_by": "Kremlin",
+     "source_ids": [
+      "src-006",
+      "src-019",
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russian ballistic missiles struck Kyiv about an hour after the Christmas truce expired on Friday; Kyiv officials said at least 11 people were injured.",
+   "source_ids": [
+    "src-005",
+    "src-016"
+   ]
+  },
+  {
+   "text": "Ukrainian officials reported deaths from Russian attacks during the truce in the Donetsk and Zaporizhzhia regions.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-030"
+   ]
+  },
+  {
+   "text": "Russia's Defence Ministry says Ukraine violated the truce 3,556 times; Ukraine's military reports 7,383 Russian violations over two days.",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-005"
+   ]
+  },
+  {
+   "text": "US European Command said no major long-range strikes were reported during the truce. Moscow rejected calls to extend it to 8 January; the Kremlin said it had received no concrete proposals.",
+   "source_ids": [
+    "src-007",
+    "src-006",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Russian missiles hit Kyiv as Christmas truce ends, sides trade blame",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Ukraine: Russia broke the truce"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moscow: Kyiv breached the truce"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Both sides: truce largely held"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kyiv and Europe: extend the truce"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kremlin: three truces, no more"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Millions face winter hardship"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Residents doubt the truce"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Finland: Russian provocations"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Belgium: keep arming Ukraine",
+   "text": "Belgian Defence Minister Theo Francken says Belgium wants Ukraine to have the means it needs to protect itself. Belgium has transferred ownership of 10 F-16 fighter jets, six of them in flying condition and four for spare parts."
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: Zelensky prolongs war"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "UN or OSCE ceasefire monitors"
+  },
+  {
+   "index": 1,
+   "short_name": "Russian or Ukrainian Orthodox leaders"
+  },
+  {
+   "index": 2,
+   "short_name": "Civilians in Russia and occupied Crimea"
+  },
+  {
+   "index": 3,
+   "short_name": "Chinese and other non-Western governments"
+  },
+  {
+   "index": 4,
+   "short_name": "IAEA on Zaporizhzhia nuclear plant"
+  }
+ ],
+ "not_missing": []
+}

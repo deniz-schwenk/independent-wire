@@ -16,7 +16,7 @@ def sign(kind):
     body = {
         "k": f'<rect width="20" height="20" fill="{INK}"/>',
         "r": f'<rect x="1" y="1" width="18" height="18" fill="url(#a)" stroke="{INK}" stroke-width="2"/>',
-        "o": f'<rect width="20" height="20" fill="{GAP}"/><rect x="1" y="1" width="18" height="18" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="4 3.2"/>',
+        "o": f'<rect width="20" height="20" fill="{GAP}"/>',
     }[kind]
     return f'<i class="sign">{svg(20, 20, body)}</i>'
 
@@ -45,7 +45,7 @@ def squares(n, per, filled, label=None):
         f'<rect x="{i % per * u + .75:g}" y="{i // per * u + .75:g}" width="15" height="15" fill="{INK if i < filled else "none"}" stroke="{INK}" stroke-width="1.3"/>'
         for i in range(n)
     )
-    return svg(per * u - 4, math.ceil(n / per) * u - 3, body, label)
+    return svg(per * u - 3, math.ceil(n / per) * u - 3, body, label)
 
 
 def ticks(n):

@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import model, pages
+from . import land, model, pages
 from .texts import GROUPS, MONTHS, STATE_GROUPS, T, country_name
 from .themes import Register, order
 
@@ -75,7 +75,7 @@ def row(d):
         "id": d["id"], "date": d["date"], "headline": d["headline"], "text": d["sub"] or " ".join(s["text"] for s in d["summary"]),
         "n": c["sources"], "voices": c["voices"], "state": c["state"], "groups": c["groups"], "theme": d["theme"],
         "countries": sorted({s["country"] for s in d["sources"] if s["country"]}), "outlets": sorted({s["outlet"] for s in d["sources"]}),
-        "africa": sum(s["region"] == "sub_saharan_africa" for s in d["sources"]),
+        "africa": sum(s["region"] == "sub_saharan_africa" for s in d["sources"]), "regions": land.counts(d),
     }
 
 
@@ -154,6 +154,9 @@ def build(packages, themes, out, base="/neu", since=None, preview=True, briefs=N
             shutil.copyfile(f, tmp / "assets" / name)
             assets[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
 
+    fresh = lambda d: not since or d["date"] >= since
+    report["landscapes"] = land.warm([(land.counts(d), z, lang) for lang, ds in dossiers.items() for d in ds.values()
+                                      for z in (("narrow", "wide", "mark") if fresh(d) else ("mark",))])
     for lang, ds in dossiers.items():
         if not ds:
             continue

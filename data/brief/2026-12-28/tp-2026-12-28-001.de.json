@@ -1,0 +1,161 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-001",
+ "facts": [
+  {
+   "statement": "Russische Angriffe in der gesamten Ukraine nach der Weihnachts-Waffenruhe töteten mindestens 12 Menschen; Al Jazeera berichtet von mindestens 13.",
+   "stated_by": "Ukrainische Regionalbehörden",
+   "source_ids": [
+    "src-001",
+    "src-009",
+    "src-036"
+   ]
+  },
+  {
+   "statement": "Eine mutmaßlich russische Drohne flog rund 20 Kilometer durch den polnischen Luftraum und stürzte bei Hrubieszów ab.",
+   "stated_by": "Polnisches Militär und Verteidigungsminister",
+   "source_ids": [
+    "src-004",
+    "src-029",
+    "src-031",
+    "src-044"
+   ]
+  },
+  {
+   "statement": "Die Ukraine griff das Werk Elektrodetal für Raketenbauteile in der russischen Region Brjansk an und setzte dabei erstmals ausschließlich im Inland gebaute Raketen ein.",
+   "stated_by": "Präsident Selenskyj",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-006",
+    "src-013",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "War die russische Rakete im finnischen Luftraum eine gezielte Provokation?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Höchstwahrscheinlich ein gezielter Test der NATO-Luftabwehr, den Moskau glaubhaft abstreiten kann",
+     "label": "Höchstwahrscheinlich ein gezielter Test",
+     "value": null,
+     "unit": null,
+     "held_by": "Analyst Justin Crump",
+     "source_ids": [
+      "src-027"
+     ]
+    },
+    {
+     "answer": "Nein, es gibt keinen Grund zu der Annahme, dass sie absichtlich auf Finnland gerichtet war",
+     "label": "Nein, vermutlich ein fehlgeleiteter Start",
+     "value": null,
+     "unit": null,
+     "held_by": "Finnlands Präsident Stubb",
+     "source_ids": [
+      "src-029"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russische Angriffe nach der Weihnachts-Waffenruhe töteten nach ukrainischen Behördenangaben landesweit mindestens 12 Menschen; in Kiew fielen Strom und Heizung aus.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-009",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Ukrainische Behörden sagen, die Angriffe hätten Heizungs-, Strom- und Wasserversorgung getroffen; das russische Verteidigungsministerium nennt als Ziele Truppenstandorte und Energieanlagen, die die Rüstungsproduktion versorgen.",
+   "source_ids": [
+    "src-007",
+    "src-022",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Nach Angaben des polnischen Militärs flog eine russische Drohne rund 20 Kilometer durch den polnischen Luftraum und stürzte bei Hrubieszów ab, offenbar nachdem ukrainische elektronische Kampfführung ihren Flug gestört hatte.",
+   "source_ids": [
+    "src-004",
+    "src-029",
+    "src-031"
+   ]
+  },
+  {
+   "text": "Selenskyj sagte, die Ukraine habe erstmals ein russisches Werk für Raketenteile ausschließlich mit eigenen Raketen getroffen.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-013"
+   ]
+  }
+ ],
+ "headline": "Mindestens 12 Tote in der Ukraine nach Waffenruhe, russische Drohne stürzt in Polen ab",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kiew: Russland nimmt Zivilisten ins Visier"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moskau: nur militärische Ziele"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Kiew: Meilenstein mit eigenen Raketen"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Ukraine unterstützen, auf Waffenruhe dringen"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Warschau, Helsinki: vermutlich fehlgeleitet"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russland testet die Abwehr der NATO"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Krieg greift auf Drittstaaten über"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Angaben zum Angriff nicht bestätigt"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Salvini: keine neuen Waffen für die Ukraine"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Unabhängige humanitäre Organisationen"
+  },
+  {
+   "index": 1,
+   "short_name": "Internationale Ermittler zu Kriegsverbrechen"
+  },
+  {
+   "index": 2,
+   "short_name": "Zivilisten in Front- und Grenzgebieten"
+  },
+  {
+   "index": 3,
+   "short_name": "Abgeordnete zu Abschussregeln der NATO"
+  },
+  {
+   "index": 4,
+   "short_name": "Neutrale Beobachter der Waffenruhe"
+  }
+ ],
+ "not_missing": []
+}

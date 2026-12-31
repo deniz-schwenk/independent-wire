@@ -4,7 +4,7 @@ You receive one dossier:
 
 - `title`, `selection_reason` — the topic.
 - `sources[]` — the articles that were collected: `id`, `outlet`, `country`, `language`, `date`, `read`, `title`, `summary`. `read: false` means only a search snippet was seen, not the article.
-- `statements[]` — what people and institutions say in those articles: `id`, `source_id`, `actor`, `role`, `type`, `speaks`, `position`, `quote`. `speaks: false` means the article only mentions the actor.
+- `statements[]` — what people and institutions say in those articles: `id`, `source_id`, `actor`, `role`, `speaks`, `position` and, where there is one, the literal `quote`. `speaks: false` means the article only mentions the actor.
 - `counts[]` — sentences from all articles that give a number of dead, injured, violations, arrests or missing: `what`, `source_id`, `outlet`, `date` of the article, `figure`, `text`. Found by a search, so some lines are about other events.
 - `positions[]` — the positions the statements were grouped into: `id`, `label`, `summary`, `actors`, `source_ids`.
 - `missing[]` — voices an earlier step found missing: `index`, `description`.
@@ -102,6 +102,8 @@ Each sentence must survive a word-by-word comparison with its sources:
 At most 75 characters. The event in the present tense: who does what. It must be borne out by the short text. If the central point is disputed, the headline says who claims it or uses a neutral verb. What only unnamed officials, one outlet or one party reports is marked as such or left out of the headline. No verdict, no label ("Analysis:"), no question.
 
 ## 5. Position names
+
+If `positions[]` is empty, `position_names` is an empty list. The same goes for `missing[]` and `missing_names`.
 
 Give every entry of `positions[]` a `short_name` of at most 52 characters. The page shows nothing else about the position, so the line must be clear to someone who knows only the headline: who, what, against whom. "US officials blame clash" is a riddle, "US officials and chip firms blame each other" is not. It says what the position claims, in words its holders would accept and with nothing that `label` and `summary` do not say: no "lawful", no other place, no other speaker. If the position is one party's claim, lead with the party ("Kremlin: only three truces"). What follows the colon must be something that party would say of itself: "Congress: profit over security" makes the accuser the accused, "Congress: White House puts profit first" does not. Name every speaker or none. Keep straight who demands what of whom: "Iran: talks hinge on US terms" and "Iran: talks only on its terms" are opposites. Do not judge the position and do not merge two positions under one name. A party's fighting words ("neo-Nazi regime") are left out or replaced by a plain word.
 

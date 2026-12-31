@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-27-003",
+ "facts": [
+  {
+   "statement": "Russische Raketen und Drohnen trafen Kiew etwa eine Stunde nach Ablauf der 48-stündigen Weihnachts-Waffenruhe; dabei wurde mindestens ein Mensch getötet.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-026"
+   ]
+  },
+  {
+   "statement": "Das russische Verteidigungsministerium erklärte, seine Streitkräfte hätten ein Kiewer Kraftwerk der Rüstungsproduktion angegriffen, und die militärische Sonderoperation werde nach der Waffenruhe fortgesetzt.",
+   "stated_by": "Russisches Verteidigungsministerium",
+   "source_ids": [
+    "src-009",
+    "src-026",
+    "src-030",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Zwei weitere 48-stündige Waffenruhen sind für Neujahr und das orthodoxe Weihnachtsfest geplant.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-031"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Hielten die russischen Streitkräfte die Weihnachts-Waffenruhe ein?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, die Waffenruhe wurde insgesamt eingehalten, mit nur geringfügigen Verstößen",
+     "label": "Putin: insgesamt eingehalten",
+     "value": null,
+     "unit": null,
+     "held_by": "Russischer Präsident Wladimir Putin",
+     "source_ids": [
+      "src-022",
+      "src-034"
+     ]
+    },
+    {
+     "answer": "Nein, die russischen Streitkräfte haben die Waffenruhe in den 48 Stunden 7.383 Mal verletzt",
+     "label": "Ukraine: 7.383 Verstöße",
+     "value": 7383,
+     "unit": "Verstöße",
+     "held_by": "Generalstab der Ukraine",
+     "source_ids": [
+      "src-005",
+      "src-008",
+      "src-023"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russland griff Kiew etwa eine Stunde nach Ablauf der 48-stündigen Weihnachts-Waffenruhe mit Raketen und Drohnen an; dabei wurde mindestens ein Mensch getötet.",
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-026"
+   ]
+  },
+  {
+   "text": "Der Generalstab der Ukraine meldete 7.383 russische Verstöße gegen die Waffenruhe; das russische Verteidigungsministerium meldete 5.924 ukrainische Verstöße und erklärte, die Waffenruhe sei weitgehend eingehalten worden.",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-032"
+   ]
+  },
+  {
+   "text": "Der Kreml lehnte eine Verlängerung der Waffenruhe bis zum 8. Januar ab und erklärte, Moskau habe keinen konkreten Vorschlag erhalten.",
+   "source_ids": [
+    "src-003",
+    "src-008",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Präsident Selenskyj warnte vor möglichen massiven Angriffen vor Neujahr und warf Putin vor, die diplomatischen Bemühungen der USA zu diskreditieren.",
+   "source_ids": [
+    "src-007",
+    "src-008",
+    "src-009",
+    "src-033"
+   ]
+  }
+ ],
+ "headline": "Kreml lehnt Verlängerung der Waffenruhe ab, Selenskyj warnt vor Angriffen zu Neujahr",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kiew: Waffenruhe als Deckmantel für Angriffe"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moskau: Wir hielten die Waffenruhe ein"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Waffenruhe hielt und kann verlängert werden"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Pausen zeigen keine echte Deeskalation"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Vorfälle bedrohen die NATO-Ostflanke"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Zivilisten sehen eine fragile Atempause"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Ziviles Leid kann nicht auf Frieden warten"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kiew: Luftabwehr-Unterstützung zu langsam"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Unabhängige Beobachter der Waffenruhe"
+  },
+  {
+   "index": 1,
+   "short_name": "Humanitäre Hilfsorganisationen"
+  },
+  {
+   "index": 2,
+   "short_name": "Bewohner Russlands und der besetzten Ukraine"
+  },
+  {
+   "index": 3,
+   "short_name": "Unabhängige Militäranalysten"
+  },
+  {
+   "index": 4,
+   "short_name": "US-Abgeordnete und Opposition der Ukraine"
+  }
+ ],
+ "not_missing": []
+}

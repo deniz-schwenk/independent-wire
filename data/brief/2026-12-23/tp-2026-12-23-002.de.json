@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-002",
+ "facts": [
+  {
+   "statement": "Nach Angaben ukrainischer Beamter hat ein russischer ballistischer Raketenangriff auf Kiew am 22. Dezember mindestens einen Menschen getötet und in Teilen der Stadt Strom, Heizung und Wasser unterbrochen.",
+   "stated_by": "Ukrainische Beamte",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-009",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Der Staatliche Notdienst der Ukraine teilte mit, dass bei fast dreistündigen russischen Angriffen auf Saporischschja sechs Menschen getötet und neun verletzt wurden, darunter ein Kind.",
+   "stated_by": "Staatlicher Notdienst der Ukraine",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-021"
+   ]
+  },
+  {
+   "statement": "Russland kündigte drei Feiertagswaffenruhen an: 24. bis 26. Dezember, 31. Dezember bis 2. Januar und 6. bis 8. Januar.",
+   "stated_by": "Russland",
+   "source_ids": [
+    "src-003",
+    "src-013",
+    "src-027"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Greift Russland in der Ukraine gezielt Zivilisten an?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, Russland greift gezielt zivile Fahrzeuge und Infrastruktur an.",
+     "label": "Gezielte Angriffe auf Zivilisten",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainische Beamte",
+     "source_ids": [
+      "src-016",
+      "src-019",
+      "src-029"
+     ]
+    },
+    {
+     "answer": "Nein, Russland greift nicht gezielt zivile Infrastruktur an.",
+     "label": "Keine gezielten Angriffe auf zivile Ziele",
+     "value": null,
+     "unit": null,
+     "held_by": "Russische Führung",
+     "source_ids": [
+      "src-016",
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russische Angriffe auf Kiew und Saporischschja haben am 22. Dezember mindestens sieben Menschen getötet, Stunden vor Beginn der ersten von mehreren durch die USA vermittelten Feiertagswaffenruhen.",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Präsident Selenskyj sagte, Russland wolle Saporischschja in zwei Teile spalten, indem es die Brücken zerstöre; die russische Führung bestreitet, gezielt zivile Infrastruktur anzugreifen.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-016"
+   ]
+  },
+  {
+   "text": "Selenskyj meldete außerdem den ersten erfolgreichen Einsatz der ukrainischen ballistischen Rakete FP-7 gegen ein russisches Militärziel; zu diesem Angriff äußerte sich Russland zunächst nicht.",
+   "source_ids": [
+    "src-014",
+    "src-025"
+   ]
+  }
+ ],
+ "headline": "Ukraine: Russische Angriffe töten vor Weihnachtswaffenruhe mindestens sieben Menschen",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kiew: Russland greift Zivilisten an"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kiew: FP-7-Angriff ein Erfolg"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kreml: Drei Waffenruhen bestehen"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kiew, Menschenrechtler: Kriegsverbrechen"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "USA: Garantien brauchen Europa-Abkommen"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russland: Zivilisten nicht angegriffen"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Westen: Ukraine braucht mehr Unterstützung"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Waffenruhen fragil, nicht überprüfbar"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Analysten: Keine Offensive in Sicht"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moskau: Der Krieg ist gerechtfertigt"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Paris: eine durchgehende Waffenruhe"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Bewohner von Kiew, der Krim und Cherson"
+  },
+  {
+   "index": 1,
+   "short_name": "Russische Staatsmedien"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Menschenrechtsbeobachter"
+  },
+  {
+   "index": 3,
+   "short_name": "China, Türkei, Indien, Golfstaaten"
+  },
+  {
+   "index": 4,
+   "short_name": "Energie- und Versorgungsexperten"
+  }
+ ],
+ "not_missing": []
+}

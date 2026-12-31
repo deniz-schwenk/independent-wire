@@ -1,0 +1,172 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-28-002",
+ "facts": [
+  {
+   "statement": "An Israeli strike on Mount Lebanon south of Beirut killed Hezbollah chief of staff Bilal Abu Issa, also named Mohammad Ali Sharaf, and both sides confirmed his death.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-010",
+    "src-022",
+    "src-028"
+   ]
+  },
+  {
+   "statement": "Israel struck the Bekaa Valley, including Nabi Chit and the Shaara area, on Sunday after issuing evacuation warnings.",
+   "stated_by": null,
+   "source_ids": [
+    "src-002",
+    "src-009",
+    "src-025",
+    "src-036"
+   ]
+  },
+  {
+   "statement": "Three people, including a woman, were killed in the strike near Beirut.",
+   "stated_by": "Lebanese Health Ministry",
+   "source_ids": [
+    "src-008",
+    "src-035",
+    "src-043"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "What did the Israeli strikes in the Bekaa Valley hit?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Two Hezbollah military sites: a weapons warehouse and a previously used missile-production site",
+     "label": "Weapons depot, ex-missile site",
+     "value": null,
+     "unit": null,
+     "held_by": "Israeli army",
+     "source_ids": [
+      "src-002",
+      "src-014",
+      "src-017",
+      "src-025"
+     ]
+    },
+    {
+     "answer": "Eight civilian homes, with no military sites in the buildings",
+     "label": "Eight civilian homes destroyed",
+     "value": null,
+     "unit": null,
+     "held_by": "Lebanese army",
+     "source_ids": [
+      "src-002",
+      "src-025",
+      "src-046",
+      "src-048"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "An Israeli strike on Mount Lebanon near Beirut killed Hezbollah chief of staff Bilal Abu Issa, the first such killing under Prime Minister Gadi Eisenkot; Lebanon's Health Ministry says three people died.",
+   "source_ids": [
+    "src-008",
+    "src-010",
+    "src-035"
+   ]
+  },
+  {
+   "text": "A day later Israel struck the Bekaa Valley, saying it hit a weapons warehouse and a previously used missile-production site; the Lebanese army says civilian homes were destroyed.",
+   "source_ids": [
+    "src-002",
+    "src-009",
+    "src-025"
+   ]
+  },
+  {
+   "text": "President Joseph Aoun called the strikes a dangerous escalation and a violation of sovereignty, while Hezbollah suspended its airport-road sit-in for the funeral before blockades resumed.",
+   "source_ids": [
+    "src-008",
+    "src-025",
+    "src-035"
+   ]
+  }
+ ],
+ "headline": "Israeli strikes hit Bekaa day after Hezbollah chief killed near Beirut",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Israel: strikes remove imminent threats"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Hezbollah: new phase, no disarmament"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Lebanon: strikes violate sovereignty"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Lebanese state: disarm, end blockades"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Lebanese army: strikes hit civilian homes",
+   "text": "The strikes are hitting civilian homes and killing civilians, not the military targets Israel claims The Lebanese army directly rebuts Israel's characterization of the Bekaa targets as weapons and missile-production sites, saying the destroyed buildings were civilian homes, while health ministries, civil defense agencies and residents document deaths, injuries and rescue workers wounded, and Lebanon's Health Ministry tallies continuing casualties, a counter-narrative to Israel's precision-strike framing."
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Syria: incursions breach 1974 accord"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: terrorist act, UN must act"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "US, France, Israel: disarm zone by zone"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysts: killing complicates disarmament",
+   "text": "The killing upends Lebanon's fragile status quo, complicates disarmament and raises the risk of regional escalation Analysts judge that Israel is now an active player in Lebanon's internal crisis whose timing pressures Lebanese politics and indirectly helps the government while handing Hezbollah an argument against disarming while it is being struck; they assess that the group can hardly leave another senior killing unanswered, that a response could justify retaining its weapons, and that Iran's previously vowed retaliation is the pivotal but uncertain variable."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Israeli government: no violent protests"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Researcher: no response for now"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Tokyo professor: Eisenkot no dove"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Serving US officials"
+  },
+  {
+   "index": 1,
+   "short_name": "Iranian decision-makers on retaliation"
+  },
+  {
+   "index": 2,
+   "short_name": "UN officials on monitoring after UNIFIL"
+  },
+  {
+   "index": 3,
+   "short_name": "Victims' families and stranded travelers"
+  },
+  {
+   "index": 4,
+   "short_name": "Non-Hezbollah Lebanese parties and blocs"
+  }
+ ],
+ "not_missing": []
+}

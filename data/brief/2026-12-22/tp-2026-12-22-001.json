@@ -1,0 +1,150 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-001",
+ "facts": [
+  {
+   "statement": "Iran's Revolutionary Guard announced that it fired surface-to-surface missiles at a US Patriot missile-defence system at Kuwait's Ali al-Salem air base.",
+   "stated_by": "Islamic Revolutionary Guard Corps (IRGC)",
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Kuwait's armed forces said their air defences were responding to hostile missiles and drones and that explosions heard came from interceptions.",
+   "stated_by": "Kuwait's armed forces",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "The IRGC says it will break the US naval blockade of Iranian ports whenever it decides, and Iran's Foreign Ministry rules out passage of foreign military ships through Hormuz.",
+   "stated_by": "IRGC and Iran's Foreign Ministry",
+   "source_ids": [
+    "src-007",
+    "src-011",
+    "src-017",
+    "src-028",
+    "src-029"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Iran's Revolutionary Guard said it fired surface-to-surface missiles at a US Patriot system at Kuwait's Ali al-Salem base, answering a US airspace violation and a failed US attack near Jask.",
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Kuwait's military said its air defences were responding to hostile missiles and drones.",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-005",
+    "src-018"
+   ]
+  },
+  {
+   "text": "A drone strike in Iraq's Dhi Qar province killed four people, three of them Iranians; an unnamed US official attributed it to US forces and Centcom declined to comment.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-006",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Two tankers burned off Hormuz; Iran's Guards said mines, Oman's Al Roya reported projectiles.",
+   "source_ids": [
+    "src-024",
+    "src-025",
+    "src-027"
+   ]
+  }
+ ],
+ "headline": "Iran's Guards say they struck US base in Kuwait; four die in Iraq strike",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Iran: reply to US aggression"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuwait: defences repel attacks"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Iraq: Dhi Qar strike a violation"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "US officials: US struck Dhi Qar"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: ready to break blockade"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Iran: tankers hit naval mines"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Ship attacks drive prices higher"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Iran: US must meet its conditions"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Iran: US wages economic war"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Iran's energy economy collapsing"
+  },
+  {
+   "position_id": "pc-014",
+   "short_name": "Izadi: Israel will attack Iran again",
+   "text": "Foad Izadi, a Tehran University professor close to the Iranian politician Saeed Jalili, predicts that Israeli Prime Minister Gadi Eisenkot will attack Iran again with Trump's backing. Eisenkot is travelling to the United States with Iran as the main topic and, according to Die Zeit, hopes for support for a new offensive."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "US: Iran puts missiles before welfare"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Rubio: Hormuz largely reopened"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Hawks: quick, risk-free Iran war"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Civilians in Kuwait, Dhi Qar and Iran"
+  },
+  {
+   "index": 1,
+   "short_name": "UN or independent legal authorities"
+  },
+  {
+   "index": 2,
+   "short_name": "Tanker operators, insurers and oil traders"
+  }
+ ],
+ "not_missing": []
+}

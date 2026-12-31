@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-27-001",
+ "facts": [
+  {
+   "statement": "The Israeli military struck an apartment building in Dohat al-Hoss in Mount Lebanon, south of Beirut, the closest strike to the capital since the June ceasefire.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-013",
+    "src-017",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Hezbollah confirmed that its chief of staff Bilal Abu Issa was killed in the strike.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-022"
+   ]
+  },
+  {
+   "statement": "Hezbollah supporters blocked the roads to Beirut airport with barricades and burning tires after a Christmas pause.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-028",
+    "src-030"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did the strike that killed Abu Issa stay within the June ceasefire framework?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Israel says it struck to remove an immediate threat and remains committed to agreements",
+     "label": "Struck threat; committed to agreements",
+     "value": null,
+     "unit": null,
+     "held_by": "Israeli military",
+     "source_ids": [
+      "src-015",
+      "src-040"
+     ]
+    },
+    {
+     "answer": "Treacherous Israeli attack; an Israeli violation",
+     "label": "Treacherous attack; Israeli violation",
+     "value": null,
+     "unit": null,
+     "held_by": "Hezbollah",
+     "source_ids": [
+      "src-006",
+      "src-049"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Israel struck an apartment building south of Beirut, the closest strike to the capital since June, and Hezbollah confirmed its chief of staff Bilal Abu Issa was killed.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Israel says the strike was to remove an immediate threat; Hezbollah calls it a treacherous attack and declares the ceasefire framework null and void.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-015",
+    "src-022"
+   ]
+  },
+  {
+   "text": "Hezbollah supporters blocking roads to Beirut airport forced the cancellation of more than 30 flights in protests against the ban on its military activities.",
+   "source_ids": [
+    "src-009",
+    "src-012",
+    "src-028"
+   ]
+  },
+  {
+   "text": "President Joseph Aoun urged dialogue without preconditions and said the decisions would not be reversed.",
+   "source_ids": [
+    "src-009",
+    "src-027",
+    "src-028"
+   ]
+  }
+ ],
+ "headline": "Israel kills Hezbollah chief of staff near Beirut; airport roads blocked",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Israel: strike removed a threat"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Hezbollah: treacherous attack"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Lebanese state: no reversal"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Hezbollah: ban is existential"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Risk of wider regional escalation"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Civilian toll in Lebanon and Gaza"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Enforcement of ceasefire terms"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Netanyahu: topple the coalition"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "US and Iranian government voices"
+  },
+  {
+   "index": 1,
+   "short_name": "Lebanese Armed Forces command"
+  },
+  {
+   "index": 2,
+   "short_name": "UN and UNIFIL officials"
+  },
+  {
+   "index": 3,
+   "short_name": "Lebanese domestic outlets"
+  },
+  {
+   "index": 4,
+   "short_name": "Independent Lebanese civil society voices"
+  }
+ ],
+ "not_missing": []
+}

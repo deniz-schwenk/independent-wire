@@ -1,0 +1,160 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-002",
+ "facts": [
+  {
+   "statement": "Ukrainian officials say a Russian ballistic missile attack on Kyiv on 22 December killed at least one person and cut electricity, heating and water in parts of the city.",
+   "stated_by": "Ukrainian officials",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-009",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Ukraine's State Emergency Service said six people were killed and nine wounded, including a child, in nearly three hours of Russian strikes on Zaporizhzhia.",
+   "stated_by": "Ukraine's State Emergency Service",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-021"
+   ]
+  },
+  {
+   "statement": "Russia announced three holiday ceasefires: 24-26 December, 31 December-2 January and 6-8 January.",
+   "stated_by": "Russia",
+   "source_ids": [
+    "src-003",
+    "src-013",
+    "src-027"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Does Russia deliberately target civilians in Ukraine?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Russia deliberately targets civilian vehicles and infrastructure",
+     "label": "Deliberate civilian targeting",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainian officials",
+     "source_ids": [
+      "src-016",
+      "src-019",
+      "src-029"
+     ]
+    },
+    {
+     "answer": "No, Russia does not deliberately strike civilian infrastructure",
+     "label": "No deliberate strikes on civilian sites",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian leadership",
+     "source_ids": [
+      "src-016",
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russian strikes on Kyiv and Zaporizhzhia killed at least seven people on 22 December, hours before the first of a series of US-brokered holiday ceasefires was due to begin.",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-015"
+   ]
+  },
+  {
+   "text": "President Zelensky said Russia aims to split Zaporizhzhia in two by destroying its bridges; Russian authorities deny deliberately striking civilian infrastructure.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-016"
+   ]
+  },
+  {
+   "text": "Zelensky also announced the first successful use of Ukraine's own FP-7 ballistic missile against a Russian military target, a strike Russia did not immediately comment on.",
+   "source_ids": [
+    "src-014",
+    "src-025"
+   ]
+  }
+ ],
+ "headline": "Russian strikes kill at least seven in Ukraine hours before Christmas truce",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kyiv: Russia targets civilians"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kyiv: FP-7 strike a success"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kremlin: three truces stand"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kyiv, rights groups: war crimes"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "US: guarantees need Europe deal"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russia: civilians not targeted"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "West: Ukraine needs more support"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Truces fragile, unverifiable"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Analysts: no offensive imminent"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moscow: the war is justified"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Paris: one continuous truce"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Residents of Kyiv, Crimea and Kherson"
+  },
+  {
+   "index": 1,
+   "short_name": "Russian state media"
+  },
+  {
+   "index": 2,
+   "short_name": "Independent human-rights monitors"
+  },
+  {
+   "index": 3,
+   "short_name": "China, Turkey, India, Gulf states"
+  },
+  {
+   "index": 4,
+   "short_name": "Energy-sector and utility experts"
+  }
+ ],
+ "not_missing": []
+}

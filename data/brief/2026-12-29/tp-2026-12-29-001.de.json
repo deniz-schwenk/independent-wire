@@ -1,0 +1,428 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-001",
+ "facts": [
+  {
+   "statement": "US-Kampfflugzeuge griffen am frühen Morgen des 28. Dezember Havanna an. Trump nannte als Ziele eine Militäranlage und eine Marinewerft; laut Kuba gehört die Anlage zum Unternehmenssystem der Streitkräfte.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-010",
+    "src-015"
+   ]
+  },
+  {
+   "statement": "Kuba kündigte den Abbruch der diplomatischen Beziehungen zu den Vereinigten Staaten an.",
+   "stated_by": "Kubanische Regierung",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-034"
+   ]
+  },
+  {
+   "statement": "Der kubanische Präsident Díaz-Canel sagt, bei dem Angriff sei eine Person verletzt worden.",
+   "stated_by": "Miguel Díaz-Canel",
+   "source_ids": [
+    "src-003",
+    "src-015",
+    "src-018"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Baute Kuba offensive Drohnen oder Raketen, die die Vereinigten Staaten bedrohten?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja: Kuba baute, montierte und testete heimlich Angriffsdrohnen",
+     "label": "Kuba baute Angriffsdrohnen",
+     "value": null,
+     "unit": null,
+     "held_by": "Trump-Regierung",
+     "source_ids": [
+      "src-003",
+      "src-008",
+      "src-020"
+     ]
+    },
+    {
+     "answer": "Nein: Kuba hat keine offensiven Waffen erworben oder entwickelt",
+     "label": "Kuba hat keine offensiven Waffen",
+     "value": null,
+     "unit": null,
+     "held_by": "Miguel Díaz-Canel",
+     "source_ids": [
+      "src-003",
+      "src-018",
+      "src-029"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Haben Washington und Havanna seit dem Angriff direkte Gespräche geführt?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja: Kuba will Gespräche und Rubio hatte direkte Kontakte zu kubanischen Führern",
+     "label": "Rubio in direktem Kontakt mit Kuba",
+     "value": null,
+     "unit": null,
+     "held_by": "Donald Trump",
+     "source_ids": [
+      "src-004",
+      "src-014"
+     ]
+    },
+    {
+     "answer": "Nein: Kuba bestreitet kategorisch jegliche Gespräche mit Washington",
+     "label": "Kuba bestreitet jegliche Gespräche",
+     "value": null,
+     "unit": null,
+     "held_by": "Kubanische Regierung",
+     "source_ids": [
+      "src-009",
+      "src-014"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US-Kampfflugzeuge griffen am frühen Morgen des 28. Dezember Havanna an; Trump sagte, der Angriff habe eine Militäranlage und eine Marinewerft im Hafen sowie Kubas offensives Drohnen- und Raketenprogramm zerstört, und warnte vor härteren Schlägen, falls Kuba Vergeltung übe.",
+   "source_ids": [
+    "src-003",
+    "src-007"
+   ]
+  },
+  {
+   "text": "Kuba bestreitet, über offensive Waffen zu verfügen, nennt den Angriff ungerechtfertigte Aggression, gibt an, dass eine Person verletzt wurde, und hat die diplomatischen Beziehungen zu Washington abgebrochen.",
+   "source_ids": [
+    "src-003",
+    "src-015",
+    "src-034",
+    "src-014"
+   ]
+  },
+  {
+   "text": "UN-Generalsekretär António Guterres nannte den Angriff einen Verstoß gegen das Völkerrecht; Trump sagte, Havanna wolle Gespräche, was kubanische Vertreter bestreiten.",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-014"
+   ]
+  }
+ ],
+ "headline": "US-Kampfflugzeuge treffen Havanna; Kuba bestreitet Angriffswaffen, bricht Beziehungen ab",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "USA: Angriff zerstörte Drohnenbedrohung",
+   "not_holders": [
+    "actor-105",
+    "actor-106",
+    "actor-131"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuba: keine offensiven Waffen",
+   "not_holders": [
+    "actor-011",
+    "actor-087",
+    "actor-116"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Angriff verstößt gegen Völkerrecht",
+   "not_holders": [
+    "actor-020",
+    "actor-023",
+    "actor-045",
+    "actor-056",
+    "actor-057",
+    "actor-058",
+    "actor-066",
+    "actor-100",
+    "actor-149",
+    "actor-151",
+    "actor-163",
+    "actor-167"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Westliche Verbündete mahnen zur Zurückhaltung",
+   "not_holders": [
+    "actor-041",
+    "actor-053",
+    "actor-064",
+    "actor-077",
+    "actor-092",
+    "actor-094",
+    "actor-099",
+    "actor-102",
+    "actor-120",
+    "actor-127"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Unterstützer feiern Angriff als Weg zur Freiheit",
+   "not_holders": [
+    "actor-099",
+    "actor-152",
+    "actor-153",
+    "actor-159"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kritiker in den USA: illegal, nicht genehmigt",
+   "not_holders": [
+    "actor-113",
+    "actor-007"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Analysten bezweifeln kubanische Bedrohung",
+   "not_holders": [
+    "actor-034",
+    "actor-133"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Karibik uneins über Reaktion auf den Angriff",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Märkte reagieren gelassen auf Bedrohung durch Kuba",
+   "not_holders": [
+    "actor-134",
+    "actor-136"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Ukraine: Kuba unterstützte Russland",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Justizorgane, die Rechtmäßigkeit bewerten"
+  },
+  {
+   "index": 1,
+   "short_name": "Normale Kubaner über den Alltag"
+  },
+  {
+   "index": 2,
+   "short_name": "Humanitäre und Menschenrechtsbeobachter"
+  },
+  {
+   "index": 3,
+   "short_name": "Kubanische Offiziere zur Einsatzbereitschaft"
+  },
+  {
+   "index": 4,
+   "short_name": "Unternehmen mit Sitz in der Karibik"
+  }
+ ],
+ "not_missing": [],
+ "holders": {
+  "actor-001": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-003": {
+   "name": "Pete Hegseth",
+   "role": "US-Verteidigungsminister"
+  },
+  "actor-008": {
+   "name": "Marco Rubio",
+   "role": "US-Außenminister"
+  },
+  "actor-024": {
+   "name": "Trump-Regierung",
+   "role": "Regierung der Vereinigten Staaten"
+  },
+  "actor-004": {
+   "name": "Miguel Díaz-Canel",
+   "role": "Präsident Kubas"
+  },
+  "actor-010": {
+   "name": "Kubanische Regierung",
+   "role": "Regierung Kubas"
+  },
+  "actor-030": {
+   "name": "Bruno Rodríguez",
+   "role": "Außenminister Kubas"
+  },
+  "actor-085": {
+   "name": "Marcelino Medina",
+   "role": "Kubanischer Botschafter in Spanien"
+  },
+  "actor-086": {
+   "name": "Kubanisches Außenministerium",
+   "role": "Außenministerium Kubas"
+  },
+  "actor-088": {
+   "name": "Kubanische Botschaft im Vereinigten Königreich",
+   "role": "Diplomatische Vertretung Kubas im Vereinigten Königreich"
+  },
+  "actor-013": {
+   "name": "António Guterres",
+   "role": "UN-Generalsekretär"
+  },
+  "actor-014": {
+   "name": "Abbas Araghchi",
+   "role": "Außenminister Irans"
+  },
+  "actor-015": {
+   "name": "Russisches Außenministerium",
+   "role": "Russische Regierung"
+  },
+  "actor-017": {
+   "name": "Chinesisches Außenministerium",
+   "role": "Chinesische Regierung"
+  },
+  "actor-019": {
+   "name": "Emmanuel Macron",
+   "role": "Präsident Frankreichs"
+  },
+  "actor-039": {
+   "name": "Russland",
+   "role": "Russische Regierung"
+  },
+  "actor-016": {
+   "name": "Sprecher der Downing Street",
+   "role": "Sprecher der britischen Regierung"
+  },
+  "actor-018": {
+   "name": "Antonio Tajani",
+   "role": "Außenminister Italiens"
+  },
+  "actor-040": {
+   "name": "Bundesregierung",
+   "role": "Regierung Deutschlands"
+  },
+  "actor-060": {
+   "name": "Stefan Kornelius",
+   "role": "Sprecher der Bundesregierung"
+  },
+  "actor-062": {
+   "name": "Mark Carney",
+   "role": "Premierminister Kanadas"
+  },
+  "actor-063": {
+   "name": "Alberto Núñez Feijóo",
+   "role": "voraussichtlich nächster Ministerpräsident Spaniens"
+  },
+  "actor-037": {
+   "name": "Willy Gonzalez",
+   "role": "kubanoamerikanischer Einwohner von Miami"
+  },
+  "actor-047": {
+   "name": "Kolumbien",
+   "role": "Kolumbianische Regierung"
+  },
+  "actor-059": {
+   "name": "Argentinisches Außenministerium",
+   "role": "Außenministerium Argentiniens"
+  },
+  "actor-081": {
+   "name": "Santiago Abascal",
+   "role": "Vorsitzender der spanischen Partei Vox"
+  },
+  "actor-082": {
+   "name": "Javier Milei",
+   "role": "Präsident Argentiniens"
+  },
+  "actor-083": {
+   "name": "Abelardo de la Espriella",
+   "role": "Präsident Kolumbiens"
+  },
+  "actor-035": {
+   "name": "Chuck Schumer",
+   "role": "Demokratischer Fraktionsvorsitzender im Senat"
+  },
+  "actor-036": {
+   "name": "Hakeem Jeffries",
+   "role": "künftiger Sprecher des US-Repräsentantenhauses"
+  },
+  "actor-090": {
+   "name": "Raphael Warnock",
+   "role": "Demokratischer US-Senator für Georgia"
+  },
+  "actor-114": {
+   "name": "Pramila Jayapal",
+   "role": "Demokratische Kongressabgeordnete"
+  },
+  "actor-115": {
+   "name": "Bernie Sanders",
+   "role": "Unabhängiger Senator"
+  },
+  "actor-125": {
+   "name": "Mike Lee",
+   "role": "Republikanischer US-Senator"
+  },
+  "actor-091": {
+   "name": "Internationales Institut für Strategische Studien",
+   "role": "Denkfabrik"
+  },
+  "actor-118": {
+   "name": "David Gendelman",
+   "role": "Israelischer Militärexperte"
+  },
+  "actor-122": {
+   "name": "Fulton Armstrong",
+   "role": "Ehemaliger US-Geheimdienstmitarbeiter und Kuba-Experte"
+  },
+  "actor-031": {
+   "name": "CARICOM",
+   "role": "Karibische Gemeinschaft"
+  },
+  "actor-032": {
+   "name": "Guyana",
+   "role": "Regierung Guyanas"
+  },
+  "actor-033": {
+   "name": "Trinidad und Tobago",
+   "role": "Regierung von Trinidad und Tobago"
+  },
+  "actor-135": {
+   "name": "Ein Händler für Flüssigerdgas",
+   "role": "Teilnehmer am Flüssigerdgasmarkt"
+  },
+  "actor-137": {
+   "name": "Ole S. Hansen",
+   "role": "Leiter der Rohstoffstrategie bei der Saxo Bank"
+  },
+  "actor-144": {
+   "name": "Andy Lipow",
+   "role": "Analyst bei Lipow Oil Associates"
+  },
+  "actor-145": {
+   "name": "Rory Johnston",
+   "role": "Analyst bei Commodity Context"
+  },
+  "actor-146": {
+   "name": "John Kilduff",
+   "role": "Analyst bei Again Capital"
+  },
+  "actor-109": {
+   "name": "Ukrainisches Außenministerium",
+   "role": "Außenministerium der Ukraine"
+  }
+ }
+}

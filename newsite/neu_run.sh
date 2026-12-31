@@ -55,7 +55,7 @@ PY="${IW_NEU_PYTHON:-$PROD/.venv/bin/python}"
 
 RC=0
 "$PY" -m newsite.brief.run --packages "$PROD/output" --date "$DAY" --out data/brief --state state/brief \
-  --themes data/themes.json --final --budget "${IW_NEU_BUDGET_USD:-2.6}" || RC=$?
+  --themes data/themes.json --final --budget "${IW_NEU_BUDGET_USD:-1.5}" || RC=$?
 (( RC )) && warn "WARN: /neu/ $DAY: eine Kurzfassung oder ein Prüfschritt ist ausgefallen, siehe iw-logs/neu-$DAY.log."
 
 # Auch ohne Kurzfassung bauen: Das Dossier erscheint dann mit der bisherigen Zusammenfassung.

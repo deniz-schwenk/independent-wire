@@ -1,0 +1,181 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-001",
+ "facts": [
+  {
+   "statement": "Nach seinem ersten Treffen mit Israels Ministerpräsident Gadi Eisenkot in Mar-a-Lago sagte Trump, es gebe keinen unmittelbaren Plan für Militäraktionen gegen den Iran.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012",
+    "src-021",
+    "src-025"
+   ]
+  },
+  {
+   "statement": "Trump sagte, er werde israelische Militäraktionen gegen die Hamas unterstützen, falls diese sich weigere abzurüsten; die Entscheidung überlasse er Eisenkot.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "Trump sagte, er glaube, Israel werde das syrische Gebiet zurückgeben, das es derzeit hält.",
+   "stated_by": null,
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-008",
+    "src-012",
+    "src-021",
+    "src-025",
+    "src-003"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Wurde unter Netanjahu ein großer Angriff auf den Iran vorbereitet und dann von Israels neuer Regierung abgesagt?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, er habe Vorbereitungen für einen großen Angriff auf den Iran angeordnet, die die neue Regierung abgesagt habe.",
+     "label": "Ja, ein Angriff wurde abgesagt",
+     "value": null,
+     "unit": null,
+     "held_by": "Benjamin Netanjahu",
+     "source_ids": [
+      "src-004",
+      "src-007",
+      "src-012",
+      "src-014",
+      "src-028",
+      "src-032"
+     ]
+    },
+    {
+     "answer": "Nein, es sei kein geplanter Angriff abgesagt worden, und der Befehl habe keine militärische Bedeutung gehabt.",
+     "label": "Nein, kein Angriff wurde abgesagt",
+     "value": null,
+     "unit": null,
+     "held_by": "Gadi Eisenkot",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-020"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Nach seinem ersten Treffen mit Israels Ministerpräsident Gadi Eisenkot in Mar-a-Lago sagte Trump, es gebe keinen unmittelbaren Plan für Militäraktionen gegen den Iran.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "text": "Er sagte, er würde israelisches Vorgehen gegen die Hamas unterstützen, falls sie nicht abrüste, und sagte, er glaube, Israel werde das syrische Gebiet zurückgeben.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "text": "Netanjahu sagt, er habe Angriffsvorbereitungen gegen den Iran angeordnet, die die neue Regierung abgesagt habe; Eisenkot bestreitet, dass ein Angriff abgesagt wurde, und fordert eine parlamentarische Untersuchung.",
+   "source_ids": [
+    "src-004",
+    "src-007",
+    "src-008",
+    "src-012"
+   ]
+  }
+ ],
+ "headline": "Trump sagt Israels Eisenkot, es gebe keinen unmittelbaren Angriffsplan gegen Iran",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump: Kein unmittelbarer Plan zum Iran"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Netanjahu: Zeitfenster für Angriff verloren"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Hamas muss abrüsten oder Konsequenzen tragen"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Lager Eisenkot: Angriffsbehauptung falsch"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Verifizierte Iran-Gespräche statt Alleingang"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Trump: Israel sollte Syrien verlassen"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Unterstützung der USA für Israel bröckelt"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Iran: keine Atomwaffen, Rache angekündigt"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Gazas humanitäre Krise dauert an"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Gaza-Abkommen muss umgesetzt werden"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Lynk: Israel gewinnt westlichen Spielraum"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Analysten: verdeckt statt offener Krieg",
+   "text": "Eine US-Analyse, die zur Zurückhaltung rät, argumentiert, der Führungswechsel ermögliche eine verdeckte Konfrontation, in der Eisenkot Stärke zeigen und zugleich einen kostspieligen Krieg vermeiden könne. Die Eskalation gehe weiter, solange die Blockade bestehe."
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Syrien wird nicht gegen Hisbollah kämpfen"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Bewohner Gazas und vertriebene Familien"
+  },
+  {
+   "index": 1,
+   "short_name": "Israelische Demonstranten und Zivilgesellschaft"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Rechtsexperten"
+  },
+  {
+   "index": 3,
+   "short_name": "Unabhängige Rüstungskontrollexperten"
+  }
+ ],
+ "not_missing": []
+}

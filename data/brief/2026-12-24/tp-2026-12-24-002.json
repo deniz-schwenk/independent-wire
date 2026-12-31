@@ -1,0 +1,137 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-002",
+ "facts": [
+  {
+   "statement": "US Southern Command announced maritime and amphibious training exercises in the Caribbean, including near the Guantánamo Bay naval base.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-014",
+    "src-015",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Cuba published a video showing military training and announced updated defense plans and heightened military readiness.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-014",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "CBS and ABC News reported that hundreds of US troops are deploying to the Guantánamo base.",
+   "stated_by": null,
+   "source_ids": [
+    "src-007",
+    "src-014"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "US Southern Command confirmed maritime and amphibious exercises near Guantánamo Bay, and CBS and ABC News reported hundreds of US troops deploying to the base.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-014",
+    "src-015",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Cuba published a video of military training, announced updated defense plans, and President Díaz-Canel warned that invaders would face \"hell on earth\".",
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-014",
+    "src-018",
+    "src-001",
+    "src-015"
+   ]
+  },
+  {
+   "text": "President Trump said no urgent situation requires military action against Cuba, but predicted something very dramatic would happen there within two years.",
+   "source_ids": [
+    "src-009",
+    "src-019",
+    "src-007",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Mexico, Brazil and China rejected any US use of force against Cuba, and Russia warned Washington against hasty measures.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-020",
+    "src-032",
+    "src-004"
+   ]
+  }
+ ],
+ "headline": "US confirms Caribbean exercises near Guantánamo as Cuba readies its defenses",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "US: pressure for change in Cuba",
+   "text": "Washington combines sanctions and fuel restrictions with maritime and amphibious exercises, troop movements to Guantánamo and planning for possible military action. Secretary of State Marco Rubio calls political change in Cuba inevitable and describes it as a process, not a single event. Trump predicts something very dramatic there within two years."
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Cuba: no threat, ready to defend"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Democrats: war on Cuba illegal"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Buildup points to actual attack"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Governments reject force on Cuba"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Disinformation skews the crisis"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Buildup is pressure, not attack"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Sanctions punish Cuba's people"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Cuba's defiance hides isolation"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Cuban-American diaspora organizations"
+  },
+  {
+   "index": 1,
+   "short_name": "Independent constitutional-law experts"
+  },
+  {
+   "index": 2,
+   "short_name": "Cuba-related businesses and entrepreneurs"
+  },
+  {
+   "index": 3,
+   "short_name": "UN and OAS bodies, and Venezuela"
+  }
+ ],
+ "not_missing": []
+}

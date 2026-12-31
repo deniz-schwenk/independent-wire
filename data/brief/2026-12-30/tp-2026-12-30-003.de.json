@@ -1,0 +1,220 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-003",
+ "facts": [
+  {
+   "statement": "Das Gesundheitsministerium in Gaza gibt an, dass die Zahl der Kriegstoten 75.000 erreicht habe, nach der Tötung des Gesundheitshelfers Anwar Abu Riyala.",
+   "stated_by": "Gesundheitsministerium in Gaza",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-005"
+   ]
+  },
+  {
+   "statement": "Das Ministerium gibt an, dass die Zählung nur Todesfälle umfasse, die direkt mit israelischen Militäroperationen zusammenhängen, nicht solche durch Kälte, Unterernährung, Krankheiten oder Gebäudeeinstürze.",
+   "stated_by": "Gesundheitsministerium in Gaza",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "Mindestens 1.851 Palästinenser sind seit der Waffenruhe im Oktober 2025 getötet worden; bis zum 28. Dezember zählte AFP mindestens 86 Todesfälle seit Eisenkots Amtsantritt am 10. Dezember.",
+   "stated_by": "Gesundheitsministerium in Gaza, gezählt von AFP",
+   "source_ids": [
+    "src-010",
+    "src-002",
+    "src-003",
+    "src-012",
+    "src-011",
+    "src-015"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Das Gesundheitsministerium in Gaza gibt an, dass die Zahl der Todesopfer 75.000 erreicht habe, nach der Tötung des Gesundheitshelfers Anwar Abu Riyala.",
+   "source_ids": [
+    "src-002",
+    "src-003"
+   ]
+  },
+  {
+   "text": "Das Ministerium gibt an, dass die Zählung nur Todesfälle umfasse, die direkt mit israelischen Militäroperationen in Verbindung stehen, nicht Todesfälle durch Kälte, Unterernährung, Krankheiten oder Gebäudeeinstürze.",
+   "source_ids": [
+    "src-002",
+    "src-003"
+   ]
+  },
+  {
+   "text": "Das israelische Militär gibt an, dass Truppen auf einen Verdächtigen geschossen hätten, der die Gelbe Linie überquert habe, und dass der Vorfall überprüft werde.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-004"
+   ]
+  },
+  {
+   "text": "Im November, als Stürme die Vertriebenenlager überschwemmten, erklärte das humanitäre Länderteam der UN, dass vermeidbare Todesfälle nicht allein durch den Sturm, sondern durch israelische Politik verursacht worden seien. Israels Hilfseinheit gibt an, die humanitäre Hilfe erleichtert zu haben.",
+   "source_ids": [
+    "src-020",
+    "src-004",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Gesundheitsministerium in Gaza meldet 75.000 Kriegstote",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Gaza-Ministerium: 75.000 Tote; UN halten seine Zahlen für verlässlich",
+   "not_holders": [
+    "actor-003",
+    "actor-028",
+    "actor-047",
+    "actor-062"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Gaza-Vertreter: Tötungen gehen trotz Waffenruhe weiter",
+   "not_holders": [
+    "actor-010"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Israelisches Militär: Verdächtiger überquerte die Gelbe Linie",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Hilfsorganisationen: Israelische Blockade verursacht Wintertote",
+   "not_holders": [
+    "actor-041",
+    "actor-042",
+    "actor-046",
+    "actor-049",
+    "actor-052",
+    "actor-053"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Palästinensische Stimmen: Welt an den Tod der Palästinenser gewöhnt",
+   "not_holders": [
+    "actor-011",
+    "actor-012",
+    "actor-035",
+    "actor-016",
+    "actor-054",
+    "actor-055",
+    "actor-056",
+    "actor-057"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Israel: Hamas muss sich vor dem Abzug entwaffnen",
+   "not_holders": [
+    "actor-015",
+    "actor-016",
+    "actor-058",
+    "actor-059"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "China und Indien: Waffenruhe und zwei Staaten",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Hebräischsprachige Medien"
+  },
+  {
+   "index": 1,
+   "short_name": "Palästinensische Vertreter in Ramallah"
+  },
+  {
+   "index": 2,
+   "short_name": "Kriegsverbrechen-Ermittler und Gerichte"
+  },
+  {
+   "index": 3,
+   "short_name": "Weitere Fachleute für Opferzahlen"
+  }
+ ],
+ "not_missing": [],
+ "holders": {
+  "actor-001": {
+   "name": "Gesundheitsministerium in Gaza",
+   "role": "Gesundheitsministerium unter Hamas-Kontrolle im Gazastreifen"
+  },
+  "actor-002": {
+   "name": "Zaher al-Wahidi",
+   "role": "Sprecher des Gesundheitsministeriums in Gaza"
+  },
+  "actor-029": {
+   "name": "Palästinensische Gesundheitsbeamte in Gaza",
+   "role": "Palästinensische Gesundheitsbeamte in Gaza"
+  },
+  "actor-008": {
+   "name": "Vereinte Nationen",
+   "role": "Vereinte Nationen"
+  },
+  "actor-009": {
+   "name": "Gesundheitsbehörden in Gaza",
+   "role": "Gesundheitsbehörden in Gaza"
+  },
+  "actor-004": {
+   "name": "Mahmoud Bassal",
+   "role": "Sprecher der Zivilschutzbehörde in Gaza"
+  },
+  "actor-005": {
+   "name": "Israelisches Militär",
+   "role": "Israelische Verteidigungsstreitkräfte"
+  },
+  "actor-014": {
+   "name": "Ramiz Alakbarov",
+   "role": "Leitender humanitärer Gesandter der Vereinten Nationen für Palästina"
+  },
+  "actor-034": {
+   "name": "Hassan al-Najjar",
+   "role": "Sprecher des Winter-Notfallausschusses in Gaza"
+  },
+  "actor-048": {
+   "name": "Humanitäres Länderteam für das besetzte palästinensische Gebiet",
+   "role": "Humanitäres Koordinierungsforum geleitet vom Humanitären Koordinator"
+  },
+  "actor-050": {
+   "name": "Ärzte ohne Grenzen",
+   "role": "Internationale medizinische Hilfsorganisation"
+  },
+  "actor-051": {
+   "name": "Oxfam",
+   "role": "Internationale humanitäre Organisation"
+  },
+  "actor-044": {
+   "name": "Munir al-Bursh",
+   "role": "Generaldirektor des Gesundheitsministeriums in Gaza"
+  },
+  "actor-017": {
+   "name": "Israelische Regierung",
+   "role": "Regierung Israels"
+  },
+  "actor-060": {
+   "name": "Fu Cong",
+   "role": "Ständiger Vertreter Chinas bei den Vereinten Nationen"
+  },
+  "actor-063": {
+   "name": "P. Harish",
+   "role": "Ständiger Vertreter Indiens bei den Vereinten Nationen"
+  }
+ }
+}

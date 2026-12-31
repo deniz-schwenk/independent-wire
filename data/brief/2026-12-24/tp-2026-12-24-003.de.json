@@ -1,0 +1,201 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-003",
+ "facts": [
+  {
+   "statement": "Pakistanische Luftangriffe trafen den Bezirk Barmal in der afghanischen Provinz Paktika.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-010"
+   ]
+  },
+  {
+   "statement": "Die afghanische Regierung sagt, die Angriffe hätten 12 Zivilisten getötet, überwiegend Frauen und Kinder, und etwa 20 verletzt.",
+   "stated_by": "Afghanische Taliban-Regierung",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-007",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "Die UN-Mission in Afghanistan erklärt, mindestens acht Zivilisten seien getötet und 19 verletzt worden, darunter Kinder.",
+   "stated_by": "UN-Mission in Afghanistan",
+   "source_ids": [
+    "src-006",
+    "src-010",
+    "src-013"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Wer wurde bei den pakistanischen Luftangriffen in Paktika getötet?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Zivilisten, überwiegend Frauen und Kinder, in drei zivilen Häusern getötet",
+     "label": "Zivilisten",
+     "value": null,
+     "unit": null,
+     "held_by": "Afghanische Taliban-Regierung",
+     "source_ids": [
+      "src-002",
+      "src-006",
+      "src-007",
+      "src-008",
+      "src-013",
+      "src-017",
+      "src-020"
+     ]
+    },
+    {
+     "answer": "Nur Kämpfer: 19 in TTP-Verstecken getötet, keine Zivilisten anwesend",
+     "label": "Nur 19 Kämpfer, keine Zivilisten",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistanische Regierung",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-006",
+      "src-007",
+      "src-010",
+      "src-013"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Beherbergt Afghanistan bewaffnete Gruppen, die Pakistan angreifen?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, afghanischer Boden beherbergt die TTP und andere bewaffnete Gruppen, die hinter Angriffen in Pakistan stecken.",
+     "label": "Ja, es beherbergt bewaffnete Gruppen",
+     "value": null,
+     "unit": null,
+     "held_by": "Pakistanische Regierung",
+     "source_ids": [
+      "src-003",
+      "src-009",
+      "src-010",
+      "src-013"
+     ]
+    },
+    {
+     "answer": "Nein, Afghanistan beherbergt keine Kämpfer; Terrorismus ist ein internes Problem Pakistans.",
+     "label": "Nein, Afghanistan beherbergt keine",
+     "value": null,
+     "unit": null,
+     "held_by": "Afghanische Regierung",
+     "source_ids": [
+      "src-003",
+      "src-006",
+      "src-009",
+      "src-010"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Pakistanische Luftangriffe trafen in der Nacht die afghanische Provinz Paktika und töteten mindestens acht Zivilisten, teilte die UN-Mission in Afghanistan mit.",
+   "source_ids": [
+    "src-006",
+    "src-010",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Die afghanischen Behörden sagen, die Angriffe hätten drei zivile Wohnhäuser getroffen und dabei mindestens 12 Menschen, überwiegend Frauen und Kinder, getötet und etwa 20 verletzt.",
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-009",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Pakistan sagt, es habe 19 Kämpfer in TTP-Verstecken getötet, und bestreitet zivile Todesopfer.",
+   "source_ids": [
+    "src-002",
+    "src-004",
+    "src-006",
+    "src-010"
+   ]
+  },
+  {
+   "text": "Afghanistans Verteidigungsministerium erklärte, es habe als Vergeltung eine Einrichtung des pakistanischen Geheimdienstes in Nord-Waziristan angegriffen.",
+   "source_ids": [
+    "src-006",
+    "src-013",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Pakistan wirft Kabul vor, Kämpfer zu beherbergen, die hinter Anschlägen stecken; Kabul weist den Vorwurf zurück.",
+   "source_ids": [
+    "src-003",
+    "src-009",
+    "src-010"
+   ]
+  }
+ ],
+ "headline": "UN: Pakistanische Luftangriffe töten mindestens acht Zivilisten in Afghanistan",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Pakistan: nur Kämpfer getötet"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Taliban: Kriegsverbrechen gegen Wohnhäuser"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "UN-Mission: Zivilisten wurden getötet"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kabul: Afghanistan beherbergt keine Kämpfer"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kabul: Vergeltungsschlag gerechtfertigt"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "UN und Russland: Aufrufe zu Dialog",
+   "text": "Die UN-Mission in Afghanistan ruft zu Deeskalation, einem dauerhaften Waffenstillstand und offenem Dialog auf. Die russische Botschaft in Kabul spricht ihr Beileid aus und drängt auf eine politische und diplomatische Lösung. Saudi-Arabien und die Türkei bemühen sich um Vermittlung."
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Indien: weist Pakistans Vorwürfe zurück"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Familien der Opfer und verletzte Überlebende"
+  },
+  {
+   "index": 1,
+   "short_name": "Unabhängige Militär- und Sicherheitsexperten"
+  },
+  {
+   "index": 2,
+   "short_name": "China, die USA und zentralasiatische Staaten"
+  },
+  {
+   "index": 3,
+   "short_name": "Reko-Diq-Betreiber und Grenzhändler"
+  }
+ ],
+ "not_missing": []
+}

@@ -12,6 +12,10 @@ HOLDERS = 6  # Namen unter einer Position, der Rest als Zahl
 class ContractError(ValueError):
     """Ein Feld verletzt den Datenvertrag; das Dossier erscheint dann ohne Kurzfassung."""
 
+# Schalter für Positionen und fehlende Stimmen. Beide bleiben auf der Seite (Entscheidung vom 30.12.2026).
+# False nimmt sie von der Seite, aus der Kurzfassung und aus allen Prüfschritten.
+LISTS = True
+
 
 def _list(x):
     return x if isinstance(x, list) else []
@@ -20,16 +24,15 @@ def _list(x):
 def _speaking(tp):
     """IDs der Akteure, die selbst sprechen oder deren Aussage berichtet wird.
 
-    `evidence_type` steht an den Zitaten. Fehlt es, zählen die Stufen der Positionen.
+    `evidence_type` steht an den Zitaten. Bei Funden der Recherche fehlt es: Eine Aussage ohne Stufe gilt wie in der
+    Produktion als berichtet, sonst hieße eine Gruppe stumm, die im Dossier spricht. Fehlt die Stufe überall, zählen die Stufen der Positionen.
     """
     spoken, seen_tier = set(), False
     for a in _list(tp.get("actors")):
-        tiers = {q.get("evidence_type") for q in _list(a.get("quotes")) if isinstance(q, dict)}
-        tiers.discard(None)
-        if tiers:
-            seen_tier = True
-            if tiers & set(TIERS):
-                spoken.add(a["id"])
+        quotes = [q for q in _list(a.get("quotes")) if isinstance(q, dict)]
+        seen_tier = seen_tier or any(q.get("evidence_type") for q in quotes)
+        if any(q["evidence_type"] in TIERS if q.get("evidence_type") else q.get("position") or q.get("verbatim") for q in quotes):
+            spoken.add(a["id"])
     if seen_tier:
         return spoken
     only_mentioned, active = set(), set()
@@ -121,6 +124,8 @@ def build(tp, tp_lang, lang, brief=None, brief_lang=None, theme=None):
     act = _list(tp.get("actors"))
     act_l = {a["id"]: a for a in _list(tp_lang.get("actors"))}
     persp, persp_l = tp.get("perspectives") or {}, tp_lang.get("perspectives") or {}
+    if brief and "perspectives" in brief:  # Die Kurzfassung hat die Aussagen selbst sortiert. Dann gelten die Listen des Dossiers nicht.
+        persp, persp_l = brief["perspectives"], {}
     clusters = _list(persp.get("position_clusters"))
     clusters_l = {c.get("id"): c for c in _list(persp_l.get("position_clusters"))}
     degraded = []
@@ -152,6 +157,10 @@ def build(tp, tp_lang, lang, brief=None, brief_lang=None, theme=None):
         "id": a["id"], "name": (act_l.get(a["id"]) or a).get("name") or a["name"], "type": a.get("type") or "",
         "role": (act_l.get(a["id"]) or a).get("role") or "", "speaks": a["id"] in speaking,
     } for a in act]
+    if lang != "en":  # Eine Rolle, die niemand übersetzt hat, steht nicht englisch auf der deutschen Seite.
+        plain = {a["id"]: a.get("role") for a in act}
+        for a in actors:
+            a["role"] = "" if a["role"] == plain[a["id"]] else a["role"]
     voices = [a for a in actors if a["speaks"]]
     groups = {g: sum(a["type"] == g for a in voices) for g in GROUPS["en"]}
 
@@ -223,9 +232,10 @@ def build(tp, tp_lang, lang, brief=None, brief_lang=None, theme=None):
         "theme": theme.get("theme"), "also": theme.get("also"),
         "headline": (words or {}).get("headline") or (article.get("headline") or "").rstrip("."),
         "sub": "" if words else article.get("subheadline") or "",
-        "summary": summary, "facts": facts, "disputes": disputes, "positions": positions,
+        "summary": summary, "facts": facts, "disputes": disputes, "positions": positions if LISTS else [],
+        "positions_checked": bool((brief or {}).get("positions_checked")),
         # Ungeprüft behauptet die Seite nicht, dass jemand fehlt.
-        "missing": missing if (brief or {}).get("missing_checked") else None,
+        "missing": missing if LISTS and (brief or {}).get("missing_checked") else None,
         "sources": sources, "actors": actors,
         "counts": {
             "sources": len(sources), "outlets": len({s["outlet"] for s in sources}),

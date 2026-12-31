@@ -26,12 +26,11 @@ section{border-top:3px solid;padding-block:16px 34px}
 section.top{border:0;padding-top:18px}
 .q{color:var(--mute);font-weight:500;margin-bottom:10px}
 .sign{display:inline-block;width:.8em;height:.8em;vertical-align:-.06em;margin-right:.28em}
-.hole{position:relative;background:var(--gap);color:#000;outline:2px dashed #000;outline-offset:-2px}
-:root[data-theme=dark] .hole{outline-color:#000}
+.hole{position:relative;background:var(--gap);color:#000;}
 .zero{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-top:12px;font-size:16px;font-weight:500;line-height:1.25;letter-spacing:0}
 .zero b{font-size:36px;line-height:1}
 nav.jump{border-block:1px solid}
-nav.jump .w{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+nav.jump .w{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:0}
 nav.jump a{display:flex;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:15px;font-weight:700}
 nav.jump a+a{border-left:1px solid}
 .cal{display:grid;grid-template-columns:repeat(16,1fr);margin:16px 0 4px;font-size:14px;font-weight:700;text-align:center;line-height:1.15}
@@ -63,11 +62,11 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .tab .k{font-weight:700}
 .band{background:var(--band);color:#fff;border:0;padding-block:28px 34px}
 .miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 20px;margin-top:20px}
-.miss div{display:grid;grid-template-columns:24px 1fr 24px;gap:6px;align-items:center;font-weight:700;font-size:50px;line-height:42px;height:42px}
-.miss i{height:42px}.miss p{hyphens:auto;overflow-wrap:break-word;font-weight:500;margin-top:6px;line-height:1.25}
+.miss div{display:flex;gap:7px;align-items:center;font-weight:700;font-size:50px;line-height:42px;height:42px}
+.miss i{width:11px;height:11px;border-radius:50%;background:var(--gap)}.miss p{hyphens:auto;overflow-wrap:break-word;font-weight:500;margin-top:6px;line-height:1.25}
 .miss s{text-decoration:none;height:42px}
 .reg li{display:grid;grid-template-columns:minmax(0,150px) 1fr 26px;gap:12px;align-items:center;padding:4px 0;font-size:15px;line-height:1.25}
-.reg b{text-align:right}.reg .hole{height:20px}.reg .z{font-weight:700}
+.reg b{text-align:right}.reg .hole{width:20px;height:20px}.reg .z{font-weight:700}
 .chain li{display:grid;grid-template-columns:62px 1fr;padding:9px 0;border-top:1px solid var(--line)}.chain li:first-child{border:0}
 .deep a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:50px;border-top:1px solid;font-weight:700;text-decoration:none}
 .deep a b{text-decoration:underline;text-underline-offset:4px}.deep span{color:var(--mute);font-weight:400;font-size:15px}
@@ -143,3 +142,18 @@ header nav a[lang]{color:var(--mute)}header nav a[aria-current]{text-decoration:
 @media(max-width:360px){header nav{gap:12px}}
 @media(min-width:820px){.narrow{display:none}.wide{display:block}.deep ul{columns:2;column-gap:40px}.g-ladder li{grid-template-columns:minmax(0,1fr) 110px 260px;align-items:center;gap:0 14px;padding-bottom:7px}.g-ladder b{margin:0}.clash{max-width:900px}}
 @media print{header nav,.jump,footer,.beta{display:none}}
+.land{margin-top:18px}
+.land-w{display:none}
+.land-n{max-width:480px;margin-inline:auto}
+@media(min-width:980px){.land-n{display:none}.land-w{display:block}}
+.band+.w>section:first-child{border-top:0}
+.land-m{width:112px;flex:none;margin:0}
+.go .id{display:flex;align-items:flex-end;gap:14px;padding-top:10px}
+.folge .land-m{grid-column:2;width:132px;max-width:none;margin:10px 0 2px}
+@media(min-width:820px){.land-m{width:132px}.folge li{grid-template-columns:80px 160px 1fr 250px;align-items:center}.folge .land-m{grid-column:2;grid-row:1;width:160px;margin:0}.folge li>a,.folge li>strong{grid-column:3}.folge li div{grid-column:4;grid-row:1}}
+/* Aus dem Festland wachsen die Berge Schicht für Schicht, sobald die Landschaft zu sehen ist */
+.land.rise-wait .s path{opacity:0}
+.land.rise .s path{animation:lay .45s calc(var(--i)*32ms) both}
+@keyframes lay{from{opacity:0;transform:translateY(-10px)}}
+@media print{.land .s path{opacity:1!important;animation:none!important}}
+.go:has(.land){align-items:flex-end;padding-bottom:0}.go a{white-space:nowrap;flex:none}.go:has(.land) a{min-height:44px;align-items:flex-end}

@@ -1,0 +1,486 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-001",
+ "facts": [
+  {
+   "statement": "US forces struck a naval shipyard and military facilities in Havana on 28 December.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-016",
+    "src-021",
+    "src-023"
+   ]
+  },
+  {
+   "statement": "Cuban Foreign Minister Bruno Rodríguez announced that Cuba had severed diplomatic relations with the United States.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-020",
+    "src-034"
+   ]
+  },
+  {
+   "statement": "At an emergency UN Security Council meeting, Russia and China condemned the strike and no resolution was adopted.",
+   "stated_by": null,
+   "source_ids": [
+    "src-016",
+    "src-018",
+    "src-023",
+    "src-024"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did the facilities struck in Havana produce attack drones and missiles?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, the sites built and tested attack drones and missiles threatening the United States",
+     "label": "Yes, drone and missile sites",
+     "value": null,
+     "unit": null,
+     "held_by": "US President Donald Trump",
+     "source_ids": [
+      "src-009",
+      "src-023",
+      "src-032"
+     ]
+    },
+    {
+     "answer": "No, part of the damaged facility made stoves and pots, and Cuba has no weapons aimed at the US",
+     "label": "Stoves and pots, not attack drones",
+     "value": null,
+     "unit": null,
+     "held_by": "Cuban President Miguel Díaz-Canel",
+     "source_ids": [
+      "src-009",
+      "src-027"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US forces struck a Havana shipyard and military facilities on 28 December; Washington says they housed a drone and missile programme.",
+   "source_ids": [
+    "src-005",
+    "src-009",
+    "src-021",
+    "src-023",
+    "src-006"
+   ]
+  },
+  {
+   "text": "Cuba denies having weapons aimed at the US, says part of the damaged facility made household goods, and has severed relations with Washington.",
+   "source_ids": [
+    "src-006",
+    "src-009",
+    "src-020",
+    "src-027"
+   ]
+  },
+  {
+   "text": "Russia and China condemned the strike at the UN; Argentina and Colombia backed it, and Brazil, Mexico and Canada voiced deep concern.",
+   "source_ids": [
+    "src-003",
+    "src-004",
+    "src-006",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Trump says Rubio holds daily talks with Cuba and that another strike remains possible; Cuba's deputy foreign minister says no negotiations exist.",
+   "source_ids": [
+    "src-001",
+    "src-027",
+    "src-020"
+   ]
+  }
+ ],
+ "headline": "Trump warns of more raids as governments condemn US strike on Cuba",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "US: offensive Cuban weapons justified strike",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Goal is a ‘free Cuba’ and end to Communist rule",
+   "not_holders": [
+    "actor-023"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump: more strikes possible if Cuba defies",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Cuba: no offensive arms, US pretext false",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "US strike violates international law, UN Charter",
+   "not_holders": [],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "UK and Germany: no legal evidence, no support",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Sceptics: no proof Cuba threatened US",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "US Democrats: Congress must block Cuba strikes",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Colombia and Argentina back US strike on Cuba",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "International voices urge halt and diplomacy",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "US aircrews who carried out the strike"
+  },
+  {
+   "index": 1,
+   "short_name": "Cuban officers at the struck facilities"
+  },
+  {
+   "index": 2,
+   "short_name": "Independent on-site arms investigators"
+  },
+  {
+   "index": 3,
+   "short_name": "Shipping operators in Florida Straits"
+  },
+  {
+   "index": 4,
+   "short_name": "US State and Pentagon legal advisers"
+  },
+  {
+   "index": 5,
+   "short_name": "Families of Cuban political prisoners"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Cuba was developing an offensive drone and missile programme that threatened the United States, so the strike was necessary to protect US security.",
+    "source_ids": [
+     "src-003",
+     "src-004",
+     "src-005",
+     "src-006",
+     "src-007",
+     "src-009",
+     "src-011",
+     "src-012",
+     "src-016",
+     "src-018",
+     "src-019",
+     "src-020",
+     "src-021",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-029",
+     "src-030",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-034",
+     "src-036",
+     "src-037",
+     "src-042",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-004",
+     "actor-001",
+     "actor-032",
+     "actor-064",
+     "actor-087",
+     "actor-124"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "Ending Communist rule in Cuba and bringing about a “free Cuba” is the goal of US pressure and military action.",
+    "source_ids": [
+     "src-007",
+     "src-009",
+     "src-012",
+     "src-014",
+     "src-020",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-026"
+    ],
+    "stated": [
+     "actor-023",
+     "actor-004",
+     "actor-001",
+     "actor-002",
+     "actor-077"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "Further US strikes or military action remain possible, especially if Cuba retaliates or refuses to comply.",
+    "source_ids": [
+     "src-001",
+     "src-011",
+     "src-012",
+     "src-014",
+     "src-021",
+     "src-022",
+     "src-026",
+     "src-034",
+     "src-037",
+     "src-049"
+    ],
+    "stated": [
+     "actor-001"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Cuba has not acquired or developed offensive weapons aimed at the United States, and the US pretext for the strike is false.",
+    "source_ids": [
+     "src-006",
+     "src-007",
+     "src-009",
+     "src-011",
+     "src-016",
+     "src-019",
+     "src-020",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-026",
+     "src-027",
+     "src-032",
+     "src-036",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-026",
+     "actor-028",
+     "actor-061",
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "The US strike violates international law and the UN Charter and constitutes unlawful aggression.",
+    "source_ids": [
+     "src-003",
+     "src-009",
+     "src-010",
+     "src-011",
+     "src-012",
+     "src-016",
+     "src-019",
+     "src-020",
+     "src-021",
+     "src-023",
+     "src-024",
+     "src-028",
+     "src-029",
+     "src-030",
+     "src-032",
+     "src-047"
+    ],
+    "stated": [
+     "actor-003",
+     "actor-007",
+     "actor-037",
+     "actor-040",
+     "actor-043",
+     "actor-047",
+     "actor-056",
+     "actor-061",
+     "actor-065",
+     "actor-026",
+     "actor-071",
+     "actor-062",
+     "actor-112",
+     "actor-115",
+     "actor-106",
+     "actor-017",
+     "actor-171"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "The UK and Germany have seen no evidence that the strike is consistent with international law and cannot support it.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-023",
+     "src-024"
+    ],
+    "stated": [
+     "actor-038",
+     "actor-042",
+     "actor-104"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "There is no credible evidence that Cuba posed an imminent or capable threat to the United States.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-020",
+     "src-044",
+     "src-045"
+    ],
+    "stated": [
+     "actor-034",
+     "actor-067",
+     "actor-075",
+     "actor-158",
+     "actor-159",
+     "actor-160",
+     "actor-162",
+     "actor-163",
+     "actor-164"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Congress did not authorize the strike and must act to block further military action against Cuba.",
+    "source_ids": [
+     "src-009",
+     "src-016",
+     "src-020",
+     "src-022",
+     "src-024",
+     "src-046"
+    ],
+    "stated": [
+     "actor-035",
+     "actor-067",
+     "actor-166"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "The US strike against Cuba is justified and deserves support.",
+    "source_ids": [
+     "src-003",
+     "src-004",
+     "src-021",
+     "src-031",
+     "src-035"
+    ],
+    "stated": [
+     "actor-013",
+     "actor-014",
+     "actor-020",
+     "actor-021"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "All parties must halt further military action, show restraint and resolve the crisis through diplomacy.",
+    "source_ids": [
+     "src-003",
+     "src-006",
+     "src-008",
+     "src-010",
+     "src-011",
+     "src-015",
+     "src-016",
+     "src-022",
+     "src-024",
+     "src-032",
+     "src-036",
+     "src-043",
+     "src-047",
+     "src-048"
+    ],
+    "stated": [
+     "actor-007",
+     "actor-019",
+     "actor-030",
+     "actor-043",
+     "actor-044",
+     "actor-047",
+     "actor-049",
+     "actor-027",
+     "actor-090",
+     "actor-017",
+     "actor-137",
+     "actor-140",
+     "actor-143",
+     "actor-157",
+     "actor-167",
+     "actor-168",
+     "actor-169",
+     "actor-170",
+     "actor-173",
+     "actor-175",
+     "actor-029"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "military",
+    "description": "US aircrews who carried out the strike. They can describe the targeting, munitions and civilian-harm precautions used, which official accounts summarise only in general terms."
+   },
+   {
+    "type": "military",
+    "description": "Cuban officers at the struck facilities. They can say what the installations housed, handled or produced, beyond ministers’ denials and US targeting claims."
+   },
+   {
+    "type": "academia",
+    "description": "Independent on-site arms investigators. They could inspect debris and site damage to determine what was destroyed, beyond official claims and remote imagery."
+   },
+   {
+    "type": "industry",
+    "description": "Shipping operators in Florida Straits. Their vessels are invoked as the interest protected and they can assess whether Cuban drones actually endangered their routes."
+   },
+   {
+    "type": "government",
+    "description": "US State and Pentagon legal advisers. They could explain the legal test and evidence the administration relied on to justify pre-emptive force, which political officials have not set out."
+   },
+   {
+    "type": "civil_society",
+    "description": "Cuban dissidents and prisoners' families. They can say whether US pressure helps or worsens repression inside Cuba and whether they want further confrontation, unlike exile groups."
+   }
+  ]
+ },
+ "holders": {},
+ "missing_checked": true
+}

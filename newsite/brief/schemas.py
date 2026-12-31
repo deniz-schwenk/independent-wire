@@ -63,7 +63,13 @@ THEMES = obj(assignments=arr(obj(
 
 GERMAN = obj(items=arr(obj(key=text(1, 24), de=text(1, 900)), 1, 200))
 
-HOLDERS = obj(positions=arr(obj(id=text(2, 3), limited_to=text(2, 200, True), holders=arr(obj(id=text(3, 20), why=text(3, 300), latin=text(2, 80, True), in_group={"type": "boolean"}, holds={"type": "boolean"}), 1, 60)), 1, 40))
+GROUP = ["government", "legislature", "judiciary", "military", "industry", "civil_society", "academia", "media", "international_org", "affected_community"]
+NOTES = obj(positions=arr(obj(claim=text(10, 300), short_name=text(3, 90), statement_ids=arr(STM, 1, 90)), 0, 20),
+            missing=arr(obj(short_name=text(3, 90), group={"type": "string", "enum": GROUP}, why=text(5, 300)), 0, 12))
+
+SWEEP = obj(positions=arr(obj(id=text(3, 8), statement_ids=arr(STM, 0, 90)), 1, 20))
+
+HOLDERS = obj(positions=arr(obj(id=text(2, 3), limited_to=text(2, 200, True), holders=arr(obj(id=text(3, 20), lines=arr(text(2, 6), 0, 90), why=text(3, 300), latin=text(2, 80, True), in_group={"type": "boolean"}, holds={"type": "boolean"}), 1, 60)), 1, 40))
 
 MISSING = obj(missing=arr(obj(id=text(2, 3), heard=arr(obj(who=text(1, 200), source_id=text(3, 20, True), passage=text(1, 600, True)), 0, 6),
                               verdict={"type": "string", "enum": ["missing", "heard"]}, narrower=text(3, 90, True)), 0, 40))

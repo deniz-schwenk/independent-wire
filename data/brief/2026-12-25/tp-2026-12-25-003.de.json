@@ -1,0 +1,198 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-003",
+ "facts": [
+  {
+   "statement": "Mindestens drei iranische Staatsangehörige wurden bei einem Angriff auf ein Fahrzeug in der irakischen Provinz Dhi Qar getötet.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-006"
+   ]
+  },
+  {
+   "statement": "Ein namentlich nicht genannter hochrangiger iranischer Geheimdienstvertreter sagte, die 11-Punkte-Bedingungen Irans für Verhandlungen würden mit einer Eskalation der Vereinigten Staaten zunehmen.",
+   "stated_by": "Anonymer hochrangiger iranischer Geheimdienstvertreter",
+   "source_ids": [
+    "src-007",
+    "src-011"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Liefen Öltanker in oder nahe der Straße von Hormus auf Seeminen?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, Tanker liefen auf Seeminen und gerieten in Brand.",
+     "label": "Ja, Tanker trafen Seeminen",
+     "value": null,
+     "unit": null,
+     "held_by": "Iran",
+     "source_ids": [
+      "src-009",
+      "src-016"
+     ]
+    },
+    {
+     "answer": "Nein, die Minenberichte sind falsch.",
+     "label": "Nein, die Berichte sind falsch",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Finanzminister Scott Bessent",
+     "source_ids": [
+      "src-009",
+      "src-018"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Hat Israels neue Regierung einen von Netanjahu vorbereiteten breiten Angriff auf den Iran abgesagt?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, er habe die Armee angewiesen, einen breiten Angriff vorzubereiten, und die neue Regierung sei davon abgerückt",
+     "label": "Ja, der Angriff wurde abgesagt",
+     "value": null,
+     "unit": null,
+     "held_by": "Der frühere israelische Ministerpräsident Benjamin Netanjahu",
+     "source_ids": [
+      "src-002"
+     ]
+    },
+    {
+     "answer": "Nein, er weist die Behauptung zurück, ein solcher Angriff sei vorbereitet und dann abgesagt worden",
+     "label": "Nein, er weist die Behauptung zurück",
+     "value": null,
+     "unit": null,
+     "held_by": "Der israelische Ministerpräsident Gadi Eisenkot",
+     "source_ids": [
+      "src-002"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Der Irak kündigte an, eine Kommission nach Teheran zu entsenden, um die Ursachen der Tankerangriffe vor seiner Küste zu klären, und deutete damit laut RFI indirekt auf den Iran.",
+   "source_ids": [
+    "src-004"
+   ]
+  },
+  {
+   "text": "Irans Armee meldet, zwei weitere Tanker seien östlich der Straße von Hormus auf Seeminen gelaufen; US-Finanzminister Scott Bessent bezeichnete die Berichte als falsch.",
+   "source_ids": [
+    "src-009"
+   ]
+  },
+  {
+   "text": "Iran kündigte schmerzhafte Rache an, nachdem ein den Vereinigten Staaten zugeschriebener Angriff in der irakischen Provinz Dhi Qar mindestens drei Iraner getötet hatte.",
+   "source_ids": [
+    "src-004",
+    "src-006"
+   ]
+  },
+  {
+   "text": "Ein namentlich nicht genannter hochrangiger iranischer Geheimdienstvertreter sagte, die Verhandlungsbedingungen Irans würden mit einer Eskalation der Vereinigten Staaten steigen.",
+   "source_ids": [
+    "src-007",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Irak entsendet Kommission nach Teheran wegen Tankerangriffen",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Irak: Iran in Tankerangriffe verwickelt"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Iran: Tanker trafen auf Seeminen"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Revolutionsgarde: US-Drohnenschiffe zerstört"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "USA: Revolutionsgarde verbreitet Minenlügen"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Israel: Iran hinter Angriff nahe Oman"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Angriffe gemeldet, keine Partei genannt"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Iran: ein beständiger Freund des Irak"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Iraner warnen Irak vor Nähe zu den USA",
+   "text": "Iranische Geistliche und Vertreter der Justiz warnen Iraker, die sich Washington annähern, vor Folgen. Analysten deuten die Angriffe auf Tanker als Zeichen iranischen Unmuts über die irakische Entwaffnungspolitik und sagen, Teheran könnte Schmuggelrouten, eine Ausgangsbasis und sein Veto in Bagdad verlieren."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Iraks Premier: kein Platz für Milizen"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Al-Amiri: USA wollen irakischen Bürgerkrieg"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Iran kündigt Rache für Angriff im Irak an"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Trump: bereit zum Angriff, keine Eile"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Iran: misstraut USA, erhöht Bedingungen"
+  },
+  {
+   "position_id": "pc-014",
+   "short_name": "Eisenkot weist Netanjahus Behauptung zurück"
+  },
+  {
+   "position_id": "pc-015",
+   "short_name": "Hormus-Krise verändert Energietransport"
+  },
+  {
+   "position_id": "pc-016",
+   "short_name": "IMO: Seeverkehrsregeln in Hormus durchsetzen"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Gewöhnliche Iraker und Tankerbesatzungen"
+  },
+  {
+   "index": 1,
+   "short_name": "Saudi-Arabien, VAE, Kuwait und Oman"
+  },
+  {
+   "index": 2,
+   "short_name": "Tankerbetreiber, Versicherer und Seeleute"
+  },
+  {
+   "index": 3,
+   "short_name": "UN-Sicherheitsrat und Rechtsgremien"
+  },
+  {
+   "index": 4,
+   "short_name": "Sunniten, Kurden und Zivilgesellschaft Iraks"
+  }
+ ],
+ "not_missing": []
+}

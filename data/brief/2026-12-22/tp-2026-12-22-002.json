@@ -1,0 +1,190 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-22-002",
+ "facts": [
+  {
+   "statement": "A Russian drone strike on central Zhmerynka on 21 December killed a 16-year-old boy.",
+   "stated_by": null,
+   "source_ids": [
+    "src-016",
+    "src-017",
+    "src-024"
+   ]
+  },
+  {
+   "statement": "Russia launched 126 drones overnight on 21 December, of which 101 were downed or suppressed by 07:30.",
+   "stated_by": "Ukraine's Air Force",
+   "source_ids": [
+    "src-007",
+    "src-012"
+   ]
+  },
+  {
+   "statement": "142 people injured in Russian attacks on Zaporizhzhia, including 13 children, are being treated in regional hospitals.",
+   "stated_by": "Zaporizhzhia regional officials",
+   "source_ids": [
+    "src-007",
+    "src-023"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Are Russian strikes in Ukraine aimed at civilian infrastructure?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ukrainian authorities and int'l organisations call Russian strikes on civilian infrastructure deliberate war crimes",
+     "label": "Deliberate war crimes",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainian authorities and int'l organisations",
+     "source_ids": [
+      "src-012"
+     ]
+    },
+    {
+     "answer": "Russia denies deliberately hitting civilian infrastructure; says energy strikes aim to cut arms-industry power",
+     "label": "Civilian sites not deliberately hit",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian leadership and Defence Ministry",
+     "source_ids": [
+      "src-012",
+      "src-014"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Should the holiday ceasefire be one uninterrupted truce or three short sessions?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "An uninterrupted ceasefire from 24 December to 8 January",
+     "label": "One truce, 24 Dec to 8 Jan",
+     "value": null,
+     "unit": null,
+     "held_by": "Volodymyr Zelensky",
+     "source_ids": [
+      "src-032"
+     ]
+    },
+    {
+     "answer": "Three ceasefire sessions; the Kremlin says it has not heard of a proposal to extend them",
+     "label": "Three shorter truces",
+     "value": null,
+     "unit": null,
+     "held_by": "Kremlin and Russian government",
+     "source_ids": [
+      "src-032",
+      "src-039"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russian drones killed a 16-year-old boy in central Zhmerynka on 21 December. Zaporizhzhia's hospitals are treating 142 people injured in Russian attacks, one for nearly three months, officials say.",
+   "source_ids": [
+    "src-016",
+    "src-017",
+    "src-024",
+    "src-007",
+    "src-023"
+   ]
+  },
+  {
+   "text": "Ukraine's Energy Ministry said large parts of seven regions had no power.",
+   "source_ids": [
+    "src-015"
+   ]
+  },
+  {
+   "text": "Kyiv and international organisations call strikes on civilian infrastructure war crimes; Russia denies deliberately hitting it and says power-grid strikes target supply to Ukraine's arms industry.",
+   "source_ids": [
+    "src-012",
+    "src-014"
+   ]
+  },
+  {
+   "text": "Zelensky wants one ceasefire from 24 December to 8 January; the Kremlin expects three and says it had not heard of his proposal.",
+   "source_ids": [
+    "src-032",
+    "src-039"
+   ]
+  }
+ ],
+ "headline": "Russian drones kill teenager in Zhmerynka; large power cuts in seven regions",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kyiv: strikes are war crimes"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moscow: no civilians targeted"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Ukraine: deep strikes legitimate"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Russia's border towns under fire"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "UN: protect displaced civilians"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysts: drones arm militias"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Kyiv and Rome: durable ceasefire"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kremlin: three short truces",
+   "text": "The Kremlin says it expects three separate ceasefire sessions over the holidays. Russia says it is unaware of a Ukrainian request to extend them."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "US intelligence: GRU sabotage"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Moscow: GRU claim a CIA lie"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Iraqi voices: strike unlawful"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Residents of Zhmerynka and Zaporizhzhia"
+  },
+  {
+   "index": 1,
+   "short_name": "US and NATO decision-makers"
+  },
+  {
+   "index": 2,
+   "short_name": "IAEA and nuclear-safety watchdogs"
+  },
+  {
+   "index": 3,
+   "short_name": "Black Sea shipping and insurance voices"
+  },
+  {
+   "index": 4,
+   "short_name": "Open-source strike verification analysts"
+  }
+ ],
+ "not_missing": []
+}

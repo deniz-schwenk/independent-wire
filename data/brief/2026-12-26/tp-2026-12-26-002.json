@@ -1,0 +1,154 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-26-002",
+ "facts": [
+  {
+   "statement": "Kataeb Hezbollah said its fighters attacked a US base in Kuwait on Thursday in retaliation for a US strike on Iraq it says was launched from that base.",
+   "stated_by": "Kataeb Hezbollah",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-011"
+   ]
+  },
+  {
+   "statement": "Kuwait's Foreign Ministry said the drones were launched from Iraqi territory and reserved Kuwait's right to self-defense under Article 51 of the UN Charter.",
+   "stated_by": "Kuwait's Foreign Ministry",
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "Iraqi Prime Minister Ali al-Zaidi says there is no place for armed groups in Iraq and is pushing to bring the factions' weapons under state control.",
+   "stated_by": "Iraqi Prime Minister Ali al-Zaidi",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-015",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did Eisenkot and Lieberman stop preparations for a strike on Iran that Netanyahu had ordered?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Eisenkot and Lieberman halted attack preparations he had ordered days before the handover",
+     "label": "Yes, strike preparations were halted",
+     "value": null,
+     "unit": null,
+     "held_by": "Benjamin Netanyahu",
+     "source_ids": [
+      "src-004"
+     ]
+    },
+    {
+     "answer": "No, he rejects that account and calls for a parliamentary intelligence-committee inquiry",
+     "label": "No, he rejects that account",
+     "value": null,
+     "unit": null,
+     "held_by": "Gadi Eisenkot",
+     "source_ids": [
+      "src-004"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Kataeb Hezbollah said its fighters struck a US base in Kuwait on Thursday, in retaliation for a US attack on Iraq.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-011"
+   ]
+  },
+  {
+   "text": "Kuwait's Foreign Ministry said the drones came from Iraqi territory and reserved Kuwait's right to self-defense under Article 51 of the UN Charter.",
+   "source_ids": [
+    "src-007",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "text": "An IRGC general warned Tehran would strike American AI infrastructure in the Middle East if US forces resume combat.",
+   "source_ids": [
+    "src-038",
+    "src-039"
+   ]
+  },
+  {
+   "text": "Opposition leader Benjamin Netanyahu says the government halted his Iran strike preparations; Prime Minister Gadi Eisenkot rejects this and wants an inquiry.",
+   "source_ids": [
+    "src-004"
+   ]
+  }
+ ],
+ "headline": "Kataeb Hezbollah says it attacked a US base in Kuwait",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kataeb Hezbollah: avenging US attack"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuwait: attack violated sovereignty"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Iran and allies: strikes on US assets"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Iraqi PM: no place for armed groups"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Street violence: racist incitement"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Israel keeps striking Hamas and Hezbollah"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Iraq: no strike on Jurf al-Sakhar"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Netanyahu: strike preparations halted"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Eisenkot: no rushed strike on Iran"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Pentagon and State Department voices"
+  },
+  {
+   "index": 2,
+   "short_name": "Residents near base, victims' families"
+  },
+  {
+   "index": 3,
+   "short_name": "UN, Arab League and GCC institutions"
+  },
+  {
+   "index": 4,
+   "short_name": "Oil-market and energy-sector analysts"
+  }
+ ],
+ "not_missing": []
+}

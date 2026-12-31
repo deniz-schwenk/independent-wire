@@ -1,0 +1,193 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-003",
+ "facts": [
+  {
+   "statement": "Ein Drohnenangriff traf am Montag ein Fahrzeug in der Provinz Dhi Qar im Südirak und tötete vier Menschen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-012",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Das iranische Außenministerium macht die Vereinigten Staaten für den Angriff verantwortlich und sagt, Iran werde alle Fähigkeiten einsetzen, um seine Staatsangehörigen, Rechte und Interessen zu verteidigen.",
+   "stated_by": "Iranisches Außenministerium",
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-018",
+    "src-030"
+   ]
+  },
+  {
+   "statement": "Die Revolutionsgarde gibt an, sie habe als Reaktion auf eine angebliche US-Luftraumverletzung bei Jask Boden-Boden-Raketen auf ein US-Patriot-System am Luftwaffenstützpunkt Ali Al-Salem in Kuwait abgefeuert.",
+   "stated_by": "Islamische Revolutionsgarde",
+   "source_ids": [
+    "src-007",
+    "src-010",
+    "src-013",
+    "src-016",
+    "src-017",
+    "src-026",
+    "src-028"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Wer wurde bei dem Angriff auf das Fahrzeug in Dhi Qar getötet?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Vier iranische Pilger, die von der Pilgerfahrt nach Kerbela zurückkehrten",
+     "label": "Vier iranische Pilger",
+     "value": null,
+     "unit": null,
+     "held_by": "Islamische Revolutionsgarde",
+     "source_ids": [
+      "src-015"
+     ]
+    },
+    {
+     "answer": "Vier Mitglieder der Kataib Hisbollah, darunter ein hochrangiger Kommandeur",
+     "label": "Mitglieder der Kataib Hisbollah",
+     "value": null,
+     "unit": null,
+     "held_by": "Kataib Hisbollah",
+     "source_ids": [
+      "src-005",
+      "src-011"
+     ]
+    },
+    {
+     "answer": "Drei iranische Mitglieder der Revolutionsgarde und ein hochrangiger Kommandeur der Kataib Hisbollah",
+     "label": "Drei Revolutionsgardisten, ein Milizchef",
+     "value": null,
+     "unit": null,
+     "held_by": "Irakische Sicherheitskreise und Kreise der Kataib Hisbollah",
+     "source_ids": [
+      "src-005"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Ein Drohnenangriff auf ein Fahrzeug in der Provinz Dhi Qar im Irak tötete am Montag vier Menschen.",
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-012",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Das iranische Außenministerium macht die Vereinigten Staaten verantwortlich und kündigt an, die eigenen Staatsangehörigen zu verteidigen; nicht namentlich genannte US-Vertreter sagten Axios und Al-Monitor, das US-Militär habe den Angriff ausgeführt.",
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Irans Konsul in Basra sagt, drei der Toten seien Iraner gewesen. Die Revolutionsgarde nennt sie Pilger; irakische Sicherheitskreise sagen, sie hätten der Revolutionsgarde angehört. Kataib Hisbollah meldet den Tod eigener Kämpfer.",
+   "source_ids": [
+    "src-005",
+    "src-004",
+    "src-011",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Präsident Trump sagte nach einem Treffen mit dem israelischen Ministerpräsidenten Gadi Eisenkot, es gebe keinen unmittelbaren Plan, den Iran anzugreifen.",
+   "source_ids": [
+    "src-022",
+    "src-024",
+    "src-025"
+   ]
+  }
+ ],
+ "headline": "Iran macht die USA für tödlichen Angriff im Irak verantwortlich und kündigt Vergeltung an",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Iran: US-Terror rechtfertigt Vergeltung"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Bagdad: Souveränität verletzt"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "USA: Angriff galt Revolutionsgardisten"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Revolutionsgarde: Kuwait-Angriff Vergeltung"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kuwait: Irans Angriffe verletzen Völkerrecht"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: derzeit kein Angriffsplan"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Revolutionsgarde: US-Blockade wird gebrochen"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Diplomaten: Fortschritte bei Hormus"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Märkte: Prämien steigen, Ströme stabil"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Pompeo: Iran plant Angriffe auf USA"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Israel: Streit über Angriffe auf Iran"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysten: Iran griff Tanker an"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Beamte aus Saudi-Arabien, VAE, Oman und Katar"
+  },
+  {
+   "index": 1,
+   "short_name": "Namentlich genannte US-Militärsprecher"
+  },
+  {
+   "index": 2,
+   "short_name": "UN-Sicherheitsrat und Großmächte"
+  },
+  {
+   "index": 3,
+   "short_name": "Unabhängige Rüstungskontroll- und Rechtsexperten"
+  },
+  {
+   "index": 4,
+   "short_name": "Besatzungen, Hinterbliebene und einfache Iraner"
+  }
+ ],
+ "not_missing": []
+}

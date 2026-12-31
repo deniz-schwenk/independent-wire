@@ -1,0 +1,239 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-002",
+ "facts": [
+  {
+   "statement": "On 28 December Vladimir Putin told Finnish President Alexander Stubb by phone that a Russian cruise missile had entered Finnish airspace because of a technical malfunction.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-022",
+    "src-028",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "Finnish investigators identified the missile shot down over Finland on 23 December as a Russian Kh-101 cruise missile.",
+   "stated_by": "Finnish investigators",
+   "source_ids": [
+    "src-006",
+    "src-011",
+    "src-032",
+    "src-040"
+   ]
+  },
+  {
+   "statement": "President Volodymyr Zelenskyy said Ukraine struck the Elektrodetal plant in Bryansk region using only domestically produced missiles for the first time.",
+   "stated_by": "President Volodymyr Zelenskyy",
+   "source_ids": [
+    "src-008",
+    "src-020",
+    "src-034"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did a Russian drone enter Polish airspace on 26 December?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "No, the drone struck a target in Ukraine's Rivne region and could not have reached Poland",
+     "label": "No, drone aimed at Ukraine",
+     "value": null,
+     "unit": null,
+     "held_by": "Vladimir Putin",
+     "source_ids": [
+      "src-001",
+      "src-049"
+     ]
+    },
+    {
+     "answer": "Yes, a likely Russian drone was tracked in Polish airspace; the violation will not go unanswered",
+     "label": "Yes, a drone crossed into Poland",
+     "value": null,
+     "unit": null,
+     "held_by": "Polish Defence and Foreign Ministers",
+     "source_ids": [
+      "src-036",
+      "src-049"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Putin told Finnish President Alexander Stubb that a Russian cruise missile entered Finnish airspace because of a technical malfunction, and Finland identified the downed object as a Russian Kh-101.",
+   "source_ids": [
+    "src-009",
+    "src-022",
+    "src-032",
+    "src-040",
+    "src-013"
+   ]
+  },
+  {
+   "text": "Stubb demanded a full Russian account and cooperation; NATO and the EU condemned Moscow, and NATO's chief pledged solidarity with Finland.",
+   "source_ids": [
+    "src-009",
+    "src-013",
+    "src-012"
+   ]
+  },
+  {
+   "text": "A Finnish security expert said he doubts the incident was a mistake.",
+   "source_ids": [
+    "src-045"
+   ]
+  },
+  {
+   "text": "Ukraine said it struck a plant in Bryansk region using only domestic missiles, and a Ukrainian negotiator said a 700-for-700 prisoner exchange is set for 30 December.",
+   "source_ids": [
+    "src-008",
+    "src-034",
+    "src-010",
+    "src-017"
+   ]
+  }
+ ],
+ "headline": "Putin says Russian missile entered Finland on technical fault",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kremlin: it was a technical fault",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Finland: grave, no grounds so far to see intent",
+   "not_holders": [
+    "actor-003",
+    "actor-004",
+    "actor-014",
+    "actor-016",
+    "actor-017",
+    "actor-018",
+    "actor-023",
+    "actor-034",
+    "actor-055",
+    "actor-080",
+    "actor-019",
+    "actor-040",
+    "actor-095"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "NATO: dangerous incident; EU: reckless provocations",
+   "not_holders": [
+    "actor-031",
+    "actor-057",
+    "actor-091",
+    "actor-092",
+    "actor-029",
+    "actor-096",
+    "actor-103",
+    "actor-104",
+    "actor-105",
+    "actor-106"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Stubb: a rare apology by Putin",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Experts: doubt it was a mistake",
+   "not_holders": [
+    "actor-004",
+    "actor-032"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kremlin: no drone entered Poland",
+   "not_holders": [
+    "actor-062"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kyiv: first all-domestic strike",
+   "not_holders": [
+    "actor-012",
+    "actor-021",
+    "actor-027"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Civilians bear the war's harm",
+   "not_holders": [
+    "actor-077",
+    "actor-090",
+    "actor-078",
+    "actor-098",
+    "actor-099",
+    "actor-101"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Russia: no permanent ceasefire",
+   "not_holders": [
+    "actor-010",
+    "actor-049",
+    "actor-056",
+    "actor-051"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Kyiv: Russia prepares massive new strike",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Engagement still delivers results",
+   "not_holders": [
+    "actor-011",
+    "actor-030"
+   ]
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Russia, Iran: US Cuba strikes illegal",
+   "not_holders": [
+    "actor-007",
+    "actor-069"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Deserters weaken Russia's army",
+   "not_holders": [
+    "actor-042"
+   ]
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 2,
+   "short_name": "Families of POWs and strike-hit civilians"
+  },
+  {
+   "index": 3,
+   "short_name": "UN, OSCE or alliance legal experts"
+  },
+  {
+   "index": 4,
+   "short_name": "Independent defense-technical experts"
+  }
+ ],
+ "not_missing": [
+  1
+ ]
+}

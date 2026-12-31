@@ -1,0 +1,395 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-002",
+ "facts": [
+  {
+   "statement": "US-Vertreter sagten, Trump habe in Mar-a-Lago ein Treffen mit hochrangigen Vertretern zu erneuten groß angelegten Angriffen auf den Iran einberufen; eine endgültige Entscheidung wurde nicht gemeldet.",
+   "stated_by": "US-Vertreter",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-007",
+    "src-009",
+    "src-014"
+   ]
+  },
+  {
+   "statement": "Vizepräsident JD Vance traf in Ohio eine israelische Delegation für nationale Sicherheit im Vorfeld des Treffens zum Iran.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-010"
+   ]
+  },
+  {
+   "statement": "Der Iran hat nicht auf einen schriftlichen US-Vorschlag für direkte Verhandlungen reagiert.",
+   "stated_by": null,
+   "source_ids": [
+    "src-009",
+    "src-010"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Soll die Straße von Hormus für die Schifffahrt wieder geöffnet werden?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Ja, der Iran muss seine behaupteten neuen Regeln aufgeben und die Meerenge nach Resolution 2817 des UN-Sicherheitsrats wieder öffnen.",
+     "label": "Ja, der Iran muss die Meerenge wieder öffnen",
+     "value": null,
+     "unit": null,
+     "held_by": "Fünf Golfstaaten und Jordanien",
+     "source_ids": [
+      "src-020"
+     ]
+    },
+    {
+     "answer": "Nein, die Blockade setzt die USA und Israel weiter unter Druck.",
+     "label": "Nein, die Blockade geht weiter",
+     "value": null,
+     "unit": null,
+     "held_by": "Der Oberste Führer des Iran, Mojtaba Khamenei",
+     "source_ids": [
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Donald Trump hat sich in Mar-a-Lago mit hochrangigen Vertretern getroffen, um erneute groß angelegte Angriffe auf den Iran zu erörtern; eine endgültige Entscheidung wurde nicht gemeldet.",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-007",
+    "src-009"
+   ]
+  },
+  {
+   "text": "Die Ölpreise stiegen nach dem Bericht der New York Times um fast 4 Prozent, Brent notierte bei 87,43 Dollar.",
+   "source_ids": [
+    "src-004"
+   ]
+  },
+  {
+   "text": "Der Iran hat einen US-Vorschlag für direkte Gespräche nicht beantwortet; ein Sprecher des Außenministeriums in Teheran sagte, jede neue Aggression der USA oder Israels werde eine härtere Antwort nach sich ziehen.",
+   "source_ids": [
+    "src-009",
+    "src-019"
+   ]
+  },
+  {
+   "text": "Im Mai 2026 forderten fünf Golfstaaten und Jordanien den Iran auf, die Straße von Hormus wieder zu öffnen; der Oberste Führer des Iran hatte in seiner ersten öffentlichen Erklärung, über die am 15. März 2026 berichtet wurde, gesagt, die Blockade werde fortgesetzt.",
+   "source_ids": [
+    "src-020",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Trump berät mit Vertretern über neue Angriffe auf den Iran, noch keine Entscheidung",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump erwägt neue Angriffe, um den Iran zu Gesprächen zu zwingen",
+   "not_holders": [
+    "actor-005"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Trump: Nur noch ein Schritt zu einem historischen Iran-Abkommen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump und Hegseth: Irans Waffen zerstört, Krieg gewonnen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Trump und Israel: Der Iran lieferte Kubas Drohnen",
+   "not_holders": [],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Iran: Hormus bleibt blockiert, jede Attacke wird beantwortet",
+   "not_holders": [
+    "actor-038",
+    "actor-055"
+   ],
+   "hidden": true
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Golfstaaten und Jordanien: Der Iran muss Hormus wieder öffnen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "China: Iran-Krieg ist eigentliche Ursache, Waffenstillstand der Ausweg",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Israel: Irans Atomwaffenprogramm stoppen, nicht das Regime stürzen",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Bessent: Neue Angriffe riskieren Preisschock in den USA",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysten: Ungelöste Störung in Hormus hält den Ölpreis hoch",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Vance: Der Krieg hat den Republikanern die Wahl gekostet",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "US-Demokraten: Angriff rechtswidrig, Kongress wird handeln",
+   "not_holders": [],
+   "hidden": true
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Atominspektoren der IAEA"
+  },
+  {
+   "index": 1,
+   "short_name": "Iranische Anwohner nahe angegriffener Ziele"
+  },
+  {
+   "index": 2,
+   "short_name": "Tankerbesatzungen und Seeleute"
+  },
+  {
+   "index": 3,
+   "short_name": "Europäische Regierungen (E3)"
+  },
+  {
+   "index": 4,
+   "short_name": "Kommandeure der Revolutionsgarde"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Trump and his administration are seriously weighing renewed large-scale military strikes on Iran to force it back to negotiations, with no final decision yet.",
+    "source_ids": [
+     "src-007",
+     "src-009",
+     "src-014",
+     "src-017",
+     "src-018"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-005"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "Trump says Iran is eager for a historic deal and only one step remains, blaming Democratic threats for delaying the process.",
+    "source_ids": [
+     "src-005"
+    ],
+    "stated": [
+     "actor-001"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "US strikes destroyed Iran's military and missile production, and the war amounted to a victory.",
+    "source_ids": [
+     "src-012"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-018"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Cuba's drones and missiles may have come from Iran, including systems that could have reached the United States.",
+    "source_ids": [
+     "src-008"
+    ],
+    "stated": [
+     "actor-001",
+     "actor-012"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "Iran will keep blocking the Strait of Hormuz as leverage and answer any new US or Israeli attack with a more crushing response than before.",
+    "source_ids": [],
+    "stated": [
+     "actor-038",
+     "actor-055"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "Six Gulf states and Jordan reject Iran's claims of 'management' of the Strait of Hormuz and demand Iran reopen it and obey UN Resolution 2817.",
+    "source_ids": [
+     "src-020"
+    ],
+    "stated": [
+     "actor-039"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "The root cause of the Hormuz blockage is the Iran war, and the way out is an immediate ceasefire.",
+    "source_ids": [
+     "src-021"
+    ],
+    "stated": [
+     "actor-040"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Israel's priority is preventing Iran from acquiring nuclear weapons, through a joint US-Israel working group, rather than toppling the regime.",
+    "source_ids": [
+     "src-010",
+     "src-018"
+    ],
+    "stated": [
+     "actor-010"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "New US strikes could trigger retaliation that raises oil and gas prices, inflation and stock-market losses for US consumers.",
+    "source_ids": [
+     "src-001"
+    ],
+    "stated": [
+     "actor-003"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "The unresolved disruption to shipping through the Strait of Hormuz will keep a geopolitical premium on oil, with Brent above $80 for months.",
+    "source_ids": [
+     "src-004",
+     "src-023"
+    ],
+    "stated": [
+     "actor-006",
+     "actor-042"
+    ]
+   },
+   {
+    "id": "pc-011",
+    "position_label": "The war cost Republicans the election and Iran should begin talks within days.",
+    "source_ids": [
+     "src-001"
+    ],
+    "stated": [
+     "actor-002"
+    ]
+   },
+   {
+    "id": "pc-012",
+    "position_label": "The Havana shipyard strike was an unlawful escalation Congress did not authorize, and the House will vote to restrict further military action.",
+    "source_ids": [
+     "src-007",
+     "src-008"
+    ],
+    "stated": [
+     "actor-011",
+     "actor-014"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "international_org",
+    "description": "IAEA nuclear inspectors. They could independently verify whether Iran's nuclear sites and stockpiles survived the strikes, which US and Israeli claims about Pickaxe Mountain rest on."
+   },
+   {
+    "type": "affected_community",
+    "description": "Iranian residents near targeted sites. People living around Pickaxe Mountain, Kuh-e Kolang and other targets could describe what was hit, casualties and evacuations, which no official account covers."
+   },
+   {
+    "type": "affected_community",
+    "description": "Tanker crews and seafarers. They are aboard the vessels UKMTO reports as attacked and could say who is striking ships and whether passage through Hormuz is actually safe."
+   },
+   {
+    "type": "government",
+    "description": "European governments (E3). Britain, France and Germany are central to any nuclear diplomacy with Iran and could say whether they would support or oppose new US strikes."
+   },
+   {
+    "type": "military",
+    "description": "IRGC commanders. The force that would carry out Iran's promised response and run the Hormuz blockade has not spoken; only Iran's political leadership has."
+   }
+  ]
+ },
+ "holders": {
+  "actor-001": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-018": {
+   "name": "Pete Hegseth",
+   "role": "US-Kriegsminister"
+  },
+  "actor-012": {
+   "name": "Israel",
+   "role": "Israelische Regierung"
+  },
+  "actor-039": {
+   "name": "Bahrain, die Vereinigten Arabischen Emirate, Saudi-Arabien, Kuwait, Katar und Jordanien",
+   "role": "Sechs Golfstaaten und Jordanien (gemeinsamer UN-Brief)"
+  },
+  "actor-040": {
+   "name": "Guo Jiakun",
+   "role": "Sprecher des chinesischen Außenministeriums"
+  },
+  "actor-010": {
+   "name": "Gadi Eisenkot",
+   "role": "Ministerpräsident Israels"
+  },
+  "actor-003": {
+   "name": "Scott Bessent",
+   "role": "US-Finanzminister"
+  },
+  "actor-006": {
+   "name": "Priyanka Sachdeva",
+   "role": "Analystin bei Phillip Nova"
+  },
+  "actor-042": {
+   "name": "Dmitri Kasatkin",
+   "role": "Geschäftsführender Partner, Kasatkin Consulting"
+  },
+  "actor-002": {
+   "name": "JD Vance",
+   "role": "Vizepräsident der Vereinigten Staaten"
+  },
+  "actor-011": {
+   "name": "Hakeem Jeffries",
+   "role": "US-Abgeordneter und Fraktionschef der Demokraten"
+  },
+  "actor-014": {
+   "name": "18 demokratische Senatoren, darunter Chuck Schumer, Tim Kaine und Adam Schiff",
+   "role": "US-Senatoren"
+  }
+ },
+ "missing_checked": true
+}

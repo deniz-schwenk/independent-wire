@@ -1,0 +1,196 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-26-001",
+ "facts": [
+  {
+   "statement": "Russische ballistische Raketen trafen Kiew etwa eine Stunde nach Ablauf der 48-stündigen Weihnachtswaffenruhe, die am Freitag um 21:01 Uhr GMT endete.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-016",
+    "src-030"
+   ]
+  },
+  {
+   "statement": "Kiews Militärverwaltung meldet, dass bei den Angriffen mindestens 11 Menschen verletzt wurden.",
+   "stated_by": "Militärverwaltung der Stadt Kiew",
+   "source_ids": [
+    "src-005",
+    "src-016"
+   ]
+  },
+  {
+   "statement": "Das russische Verteidigungsministerium erklärt, die Ukraine habe die Waffenruhe 3.556 Mal verletzt.",
+   "stated_by": "Russisches Verteidigungsministerium",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-021",
+    "src-028"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Hat Russland die Weihnachtswaffenruhe eingehalten?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, die eigenen Truppen hätten sie strikt eingehalten; die Ukraine habe sie 3.556 Mal verletzt",
+     "label": "Ja, strikt eingehalten",
+     "value": null,
+     "unit": null,
+     "held_by": "Russisches Verteidigungsministerium",
+     "source_ids": [
+      "src-004",
+      "src-019",
+      "src-021",
+      "src-028"
+     ]
+    },
+    {
+     "answer": "Nein, Russland habe sie in zwei Tagen 7.383 Mal verletzt",
+     "label": "Nein, 7.383 Verstöße",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainisches Militär",
+     "source_ids": [
+      "src-005"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Sollte die Waffenruhe über die drei vereinbarten Feiertagspausen hinaus verlängert werden?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Ja, in eine ununterbrochene Waffenruhe bis zum 8. Januar verlängern.",
+     "label": "Ja, bis zum 8. Januar",
+     "value": null,
+     "unit": null,
+     "held_by": "Selenskyj und europäische Staats- und Regierungschefs",
+     "source_ids": [
+      "src-002",
+      "src-011",
+      "src-021"
+     ]
+    },
+    {
+     "answer": "Keine Pläne über die drei vereinbarten Waffenruhen hinaus; der Kreml erhielt nach eigenen Angaben keine konkreten Vorschläge",
+     "label": "Nein, nur die drei vereinbarten Pausen",
+     "value": null,
+     "unit": null,
+     "held_by": "Kreml",
+     "source_ids": [
+      "src-006",
+      "src-019",
+      "src-030"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Russische ballistische Raketen trafen Kiew etwa eine Stunde nach Ablauf der Weihnachtswaffenruhe am Freitag; nach Angaben Kiewer Behörden wurden mindestens 11 Menschen verletzt.",
+   "source_ids": [
+    "src-005",
+    "src-016"
+   ]
+  },
+  {
+   "text": "Ukrainische Behörden meldeten Tote durch russische Angriffe während der Waffenruhe in den Regionen Donezk und Saporischschja.",
+   "source_ids": [
+    "src-005",
+    "src-006",
+    "src-030"
+   ]
+  },
+  {
+   "text": "Das russische Verteidigungsministerium erklärt, die Ukraine habe die Waffenruhe 3.556 Mal verletzt; das ukrainische Militär meldet 7.383 russische Verstöße in zwei Tagen.",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-005"
+   ]
+  },
+  {
+   "text": "Das US-Europakommando teilte mit, während der Waffenruhe seien keine größeren Langstreckenangriffe gemeldet worden. Moskau lehnte eine Verlängerung bis zum 8. Januar ab; der Kreml erklärte, er habe keine konkreten Vorschläge erhalten.",
+   "source_ids": [
+    "src-007",
+    "src-006",
+    "src-030"
+   ]
+  }
+ ],
+ "headline": "Russische Raketen treffen Kiew nach Weihnachtswaffenruhe, beide Seiten erheben Vorwürfe",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Ukraine: Russland brach die Waffenruhe"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Moskau: Kiew brach die Waffenruhe"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Beide Seiten: Waffenruhe hielt weitgehend"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Kiew und Europa: Waffenruhe verlängern"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kreml: drei Waffenruhen, keine weiteren"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Millionen droht ein harter Winter"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Bewohner zweifeln an der Waffenruhe"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Finnland: russische Provokationen"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Belgien: Ukraine weiter bewaffnen",
+   "text": "Der belgische Verteidigungsminister Theo Francken sagt, Belgien wolle, dass die Ukraine die Mittel hat, die sie zu ihrem Schutz braucht. Belgien hat der Ukraine 10 F-16-Kampfjets übereignet, sechs davon flugfähig und vier als Ersatzteillager."
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: Selenskyj verlängert den Krieg"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "UN- oder OSZE-Waffenstillstandsbeobachter"
+  },
+  {
+   "index": 1,
+   "short_name": "Orthodoxe Führer aus Russland oder der Ukraine"
+  },
+  {
+   "index": 2,
+   "short_name": "Zivilisten in Russland und der besetzten Krim"
+  },
+  {
+   "index": 3,
+   "short_name": "Chinesische und andere nichtwestliche Staaten"
+  },
+  {
+   "index": 4,
+   "short_name": "IAEO zum AKW Saporischschja"
+  }
+ ],
+ "not_missing": []
+}

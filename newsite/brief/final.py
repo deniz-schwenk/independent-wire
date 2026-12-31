@@ -43,6 +43,7 @@ NARROW = re.compile(r"\b(only|outside|except|excluding|other than|rather than|in
 OPEN = re.compile(r"\b(investigat\w+|still (?:being|under|open|unclear)|not (?:yet|ruled out)|has not ruled|no (?:evidence|indication|reason) (?:so far|yet|at present)|currently|at present|for now|so far|unclear|under review|undecided|pending)\b", re.I)
 CLOCK = re.compile(r"\b(before|after|since|until|during|yesterday|today|tomorrow|earlier|later|" + "|".join(d + "s?" for d in DAYS) + r")\b", re.I)
 NAME = re.compile(r"(?<!^)\b[A-Z][\w'’-]{2,}")
+ASKED = 12  # Fragen je Aufruf
 SEARCH = 25  # Behauptungen je Vergleich, nach denen noch einmal gesucht wird
 CHUNK = 10  # Stücke aus Positionen je Vergleich, damit keines untergeht
 FINE = ("match", "not_covered")
@@ -243,6 +244,9 @@ async def read(call, b, m, ps):
 
 async def reading(call, b, m, qs):
     """Antworten auf [{id, question}] aus allen Artikeln, in der Reihenfolge der Fragen. Es bleiben nur Belege, die wörtlich dastehen."""
+    if len(qs) > ASKED:  # Viele Fragen auf einmal: Das kleine Modell denkt dann bis an die Ausgabegrenze und antwortet gar nicht.
+        half = (len(qs) + 1) // 2
+        return [a for part in await asyncio.gather(reading(call, b, m, qs[:half]), reading(call, b, m, qs[half:])) for a in part]
     got, _ = await call.ask("final_read", {"questions": qs, "articles": articles(b, m), "counts": m.counts()},
                             read_rules([q["id"] for q in qs], m), tag=m.id)
     dates = {s["id"]: s.get("estimated_date") for s in m.sources}
@@ -485,7 +489,7 @@ def fitting(b, text, m):
 
 def brief_of(folder, tp_id):
     f = folder / tp_id[3:13] / f"{tp_id}.json"
-    return json.loads(f.read_text("utf-8")) if f.exists() else None
+    return material.trim(json.loads(f.read_text("utf-8"))) if f.exists() else None
 
 
 async def day_run(call, packages, briefs, day, out, state, only=None, answers=None):
@@ -498,6 +502,8 @@ async def day_run(call, packages, briefs, day, out, state, only=None, answers=No
             old = answers and answers / day / f"{i}.final.json"
             known = json.loads(old.read_text("utf-8"))["answers"] if old and old.exists() else None
             b0, m = brief_of(briefs, i), material.load(packages / day, i)
+            if "perspectives" in b0:
+                m.adopt(b0["perspectives"])
             b, log = await edit(call, b0, m, known, log)
         except Exception as e:  # noqa: BLE001 - ein Dossier darf die anderen nicht aufhalten
             if log:

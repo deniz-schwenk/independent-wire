@@ -1,0 +1,247 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-001",
+ "facts": [
+  {
+   "statement": "US forces struck a military facility and a shipyard in Havana on 28 December.",
+   "stated_by": "President Donald Trump",
+   "source_ids": [
+    "src-007",
+    "src-013",
+    "src-029",
+    "src-035"
+   ]
+  },
+  {
+   "statement": "Cuba severed diplomatic relations with the United States after the strike.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-013",
+    "src-029",
+    "src-045"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did Cuba possess offensive weapons to attack the United States?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Cuba covertly built attack drones and a missile programme threatening the US",
+     "label": "Yes, covert attack drones and missiles",
+     "value": null,
+     "unit": null,
+     "held_by": "US President Donald Trump",
+     "source_ids": [
+      "src-025",
+      "src-028"
+     ]
+    },
+    {
+     "answer": "No, Cuba has neither acquired nor developed offensive weapons against the US",
+     "label": "No offensive weapons, Cuba says",
+     "value": null,
+     "unit": null,
+     "held_by": "Cuban President Miguel Díaz-Canel",
+     "source_ids": [
+      "src-013",
+      "src-035"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US forces struck a Havana military facility and shipyard on 28 December, an attack Cuban President Díaz-Canel said left one person injured.",
+   "source_ids": [
+    "src-007",
+    "src-019"
+   ]
+  },
+  {
+   "text": "At an emergency UN Security Council session, US Ambassador Mike Waltz defended the strike against an offensive threat near Florida; Russia and China criticized the strike.",
+   "source_ids": [
+    "src-003",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Cuba denies possessing offensive weapons against the United States and has severed diplomatic relations with Washington.",
+   "source_ids": [
+    "src-013",
+    "src-029"
+   ]
+  },
+  {
+   "text": "US and European authorities restricted flights over Cuba and airlines suspended services; US authorities have since reopened most of the airspace to US carriers.",
+   "source_ids": [
+    "src-005",
+    "src-021",
+    "src-001"
+   ]
+  }
+ ],
+ "headline": "US defends Cuba strikes at UN as airlines cut flights over island",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "US officials: strikes removed Cuban drone threat",
+   "not_holders": [
+    "actor-040",
+    "actor-109"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Brazil, China, Russia and others: strike breaks law",
+   "not_holders": [
+    "actor-007",
+    "actor-049",
+    "actor-050",
+    "actor-062",
+    "actor-092",
+    "actor-105",
+    "actor-112",
+    "actor-064",
+    "actor-084",
+    "actor-087",
+    "actor-088",
+    "actor-089",
+    "actor-151",
+    "actor-165",
+    "actor-167"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Cuba: no offensive weapons, will defend sovereignty",
+   "not_holders": [
+    "actor-042",
+    "actor-094"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "UK and EU states: no evidence seen, urge restraint",
+   "not_holders": [
+    "actor-067",
+    "actor-068",
+    "actor-069",
+    "actor-107",
+    "actor-133",
+    "actor-166"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Cuban exiles and allies: strike a step to regime change",
+   "not_holders": [
+    "actor-020",
+    "actor-058",
+    "actor-059",
+    "actor-135",
+    "actor-137",
+    "actor-156"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "US lawmakers: strike lacked Congress's authorization",
+   "not_holders": [
+    "actor-014",
+    "actor-015",
+    "actor-110",
+    "actor-126",
+    "actor-127",
+    "actor-128",
+    "actor-136",
+    "actor-118"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Airspace closures disrupt flights and Caribbean travel",
+   "not_holders": [
+    "actor-144"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "UN and aid officials: embargo harms, strike risks more harm",
+   "not_holders": [
+    "actor-027",
+    "actor-045",
+    "actor-046",
+    "actor-029",
+    "actor-037",
+    "actor-157"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysts: forced regime change in Cuba faces hurdles",
+   "not_holders": [
+    "actor-019",
+    "actor-018"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Analysts: Cuban drone threat was a fabricated pretext",
+   "not_holders": [
+    "actor-036",
+    "actor-065",
+    "actor-116",
+    "actor-117"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Analysts: Cuba strike raises pressure on Venezuela",
+   "not_holders": [
+    "actor-146",
+    "actor-152"
+   ]
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Attal: Europe's condemnations carry no real weight",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Aaj Tak: strike raises specter of a wider war",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 1,
+   "short_name": "Cuba's Revolutionary Armed Forces"
+  },
+  {
+   "index": 2,
+   "short_name": "On-island independent Cuban dissidents"
+  },
+  {
+   "index": 3,
+   "short_name": "Humanitarian agencies like ICRC and WFP"
+  },
+  {
+   "index": 4,
+   "short_name": "Financial, insurance and shipping sectors"
+  }
+ ],
+ "not_missing": [
+  0
+ ],
+ "holders": {
+  "actor-048": {
+   "name": "Fatemeh Mohajerani",
+   "role": "Spokesperson of the Iranian Government"
+  }
+ }
+}

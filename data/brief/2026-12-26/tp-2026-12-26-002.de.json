@@ -1,0 +1,154 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-26-002",
+ "facts": [
+  {
+   "statement": "Kataib Hisbollah erklärte, ihre Kämpfer hätten am Donnerstag einen US-Stützpunkt in Kuwait angegriffen, als Vergeltung für einen US-Angriff auf den Irak, der nach ihren Angaben von dort ausging.",
+   "stated_by": "Kataib Hisbollah",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-011"
+   ]
+  },
+  {
+   "statement": "Das kuwaitische Außenministerium erklärte, die Drohnen seien von irakischem Hoheitsgebiet aus gestartet worden, und behalte sich das Recht auf Selbstverteidigung nach Artikel 51 der UN-Charta vor.",
+   "stated_by": "Kuwaitisches Außenministerium",
+   "source_ids": [
+    "src-003",
+    "src-007",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "Der irakische Ministerpräsident Ali al-Zaidi sagt, bewaffnete Fraktionen hätten im Irak keinen Platz, und drängt darauf, ihre Waffen unter staatliche Kontrolle zu bringen.",
+   "stated_by": "Irakischer Ministerpräsident Ali al-Zaidi",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-015",
+    "src-017"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Haben Eisenkot und Lieberman die von Netanjahu angeordneten Vorbereitungen für einen Angriff auf den Iran gestoppt?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, Eisenkot und Lieberman stoppten Angriffsvorbereitungen, die er Tage vor der Amtsübergabe angeordnet hatte",
+     "label": "Ja, Angriffsvorbereitungen wurden gestoppt",
+     "value": null,
+     "unit": null,
+     "held_by": "Benjamin Netanjahu",
+     "source_ids": [
+      "src-004"
+     ]
+    },
+    {
+     "answer": "Nein, er weist diese Darstellung zurück und fordert eine Untersuchung durch den Geheimdienstausschuss des Parlaments",
+     "label": "Nein, er weist die Darstellung zurück",
+     "value": null,
+     "unit": null,
+     "held_by": "Gadi Eisenkot",
+     "source_ids": [
+      "src-004"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Kataib Hisbollah erklärte, ihre Kämpfer hätten am Donnerstag einen US-Stützpunkt in Kuwait angegriffen, als Vergeltung für einen US-Angriff auf den Irak.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-011"
+   ]
+  },
+  {
+   "text": "Das kuwaitische Außenministerium teilte mit, die Drohnen stammten aus irakischem Hoheitsgebiet und Kuwait behalte sich das Recht auf Selbstverteidigung nach Artikel 51 der UN-Charta vor.",
+   "source_ids": [
+    "src-007",
+    "src-013",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Ein General der Revolutionsgarde warnte, Teheran werde amerikanische KI-Infrastruktur im Nahen Osten angreifen, falls die US-Streitkräfte den Kampf wieder aufnähmen.",
+   "source_ids": [
+    "src-038",
+    "src-039"
+   ]
+  },
+  {
+   "text": "Oppositionsführer Benjamin Netanjahu sagt, die Regierung habe seine Vorbereitungen für einen Angriff auf den Iran gestoppt; Ministerpräsident Gadi Eisenkot weist dies zurück und fordert eine Untersuchung.",
+   "source_ids": [
+    "src-004"
+   ]
+  }
+ ],
+ "headline": "Kataib Hisbollah meldet Angriff auf US-Stützpunkt in Kuwait",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kataib Hisbollah: Vergeltung für US-Angriff"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuwait: Angriff verletzte Souveränität"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Iran und Verbündete: Angriffe auf US-Anlagen"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Irakischer Premier: kein Platz für Milizen"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Straßengewalt: rassistische Aufhetzung"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Israel greift Hamas und Hisbollah weiter an"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Irak: kein Angriff auf Jurf al-Sakhar"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Netanjahu: Angriffsvorbereitungen gestoppt"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Eisenkot: kein überstürzter Angriff auf Iran"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Stimmen aus Pentagon und Außenministerium"
+  },
+  {
+   "index": 2,
+   "short_name": "Anwohner nahe der Basis, Familien der Opfer"
+  },
+  {
+   "index": 3,
+   "short_name": "UN, Arabische Liga und Golfkooperationsrat"
+  },
+  {
+   "index": 4,
+   "short_name": "Analysten für Ölmarkt und Energiesektor"
+  }
+ ],
+ "not_missing": []
+}

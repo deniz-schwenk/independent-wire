@@ -1,0 +1,193 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-001",
+ "facts": [
+  {
+   "statement": "Die erste von drei geplanten 48-stündigen Weihnachtswaffenruhen zwischen Russland und der Ukraine trat am späten 23. Dezember Kiewer Zeit in Kraft.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-019",
+    "src-024"
+   ]
+  },
+  {
+   "statement": "Die Waffenruhe begann, ohne dass am ersten Tag größere Angriffe gemeldet wurden.",
+   "stated_by": null,
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-016",
+    "src-026"
+   ]
+  },
+  {
+   "statement": "Russische Angriffe in den Stunden vor der Waffenruhe töteten in der Ukraine mindestens 20 Menschen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-008",
+    "src-016"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Hat Russland die Weihnachtswaffenruhe eingehalten?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, die eigenen Truppen hielten sie strikt ein; die Ukraine habe sie 346 Mal verletzt",
+     "label": "Ja, strikt eingehalten",
+     "value": null,
+     "unit": null,
+     "held_by": "Russisches Verteidigungsministerium",
+     "source_ids": [
+      "src-006",
+      "src-010",
+      "src-016"
+     ]
+    },
+    {
+     "answer": "Nein, russische Truppen hätten sie am ersten Tag mehr als 100 Mal verletzt",
+     "label": "Nein, mehr als 100 Verstöße",
+     "value": null,
+     "unit": null,
+     "held_by": "Generalstab der Ukraine",
+     "source_ids": [
+      "src-006",
+      "src-008",
+      "src-016",
+      "src-026",
+      "src-029"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Sollten die drei 48-stündigen Waffenruhen zu einer durchgehenden Waffenruhe bis zum 8. Januar verlängert werden?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Ja: die drei Pausen zu einer durchgehenden Waffenruhe bis zum 8. Januar zusammenführen",
+     "label": "Ja, eine Waffenruhe bis 8. Januar",
+     "value": null,
+     "unit": null,
+     "held_by": "Selenskyj und europäische Staats- und Regierungschefs",
+     "source_ids": [
+      "src-003",
+      "src-010",
+      "src-012",
+      "src-029"
+     ]
+    },
+    {
+     "answer": "Nein: Es gelten nur die drei vereinbarten 48-stündigen Waffenruhen, und eine Verlängerung wurde nicht erörtert.",
+     "label": "Nein, nur drei 48-stündige Waffenruhen",
+     "value": null,
+     "unit": null,
+     "held_by": "Kreml",
+     "source_ids": [
+      "src-003",
+      "src-009",
+      "src-012",
+      "src-013",
+      "src-028"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Die erste von drei von den USA vermittelten 48-stündigen Weihnachtswaffenruhen zwischen Russland und der Ukraine trat am späten 23. Dezember in Kraft, Stunden nachdem russische Angriffe mindestens 20 Menschen getötet hatten.",
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-019",
+    "src-027",
+    "src-006"
+   ]
+  },
+  {
+   "text": "Am ersten Tag wurden keine größeren Angriffe gemeldet, aber das russische Verteidigungsministerium meldete am Vormittag 346 ukrainische Verstöße, und das ukrainische Militär hatte bis zum Nachmittag mehr als 100 russische verzeichnet.",
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Selenskyj und europäische Staats- und Regierungschefs drängten darauf, die Pausen zu einer einzigen Waffenruhe bis zum 8. Januar zusammenzuführen; der Kreml erklärte, es gälten nur die drei vereinbarten Waffenruhen.",
+   "source_ids": [
+    "src-012",
+    "src-013",
+    "src-029",
+    "src-024"
+   ]
+  }
+ ],
+ "headline": "Weihnachtswaffenruhe beginnt: Russland und Ukraine werfen sich Verstöße vor",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Waffenruhe hält, ein Schritt zum Frieden"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kiew: Russland verletzt die Waffenruhe"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Moskau: Ukraine verletzt Waffenruhe"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Eine durchgehende Waffenruhe bis 8. Januar"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kreml: nur drei kurze Waffenruhen"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Waffenruhe taktischer Zug, kein Frieden"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Zivilisten: Waffenruhe ändert nichts"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "USA: EUCOM überwacht Waffenruhe"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "SpaceX-Einschränkungen schaden Drohnenkrieg"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Frontbewohner und freigelassene Kriegsgefangene"
+  },
+  {
+   "index": 1,
+   "short_name": "Frontkämpfer beider Armeen"
+  },
+  {
+   "index": 2,
+   "short_name": "Russische Zivilgesellschaft, Soldatenfamilien"
+  },
+  {
+   "index": 3,
+   "short_name": "UN- oder OSZE-Überwachungsmissionen"
+  }
+ ],
+ "not_missing": [
+  4
+ ]
+}

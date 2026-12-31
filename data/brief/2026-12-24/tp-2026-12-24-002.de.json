@@ -1,0 +1,137 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-24-002",
+ "facts": [
+  {
+   "statement": "Das US-Südkommando kündigte See- und Amphibienübungen in der Karibik an, auch nahe dem Marinestützpunkt Guantánamo Bay.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-014",
+    "src-015",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Kuba veröffentlichte ein Video, das Militärübungen zeigt, und kündigte aktualisierte Verteidigungspläne sowie eine erhöhte militärische Bereitschaft an.",
+   "stated_by": null,
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-014",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "CBS und ABC News berichteten, dass Hunderte US-Soldaten auf den Stützpunkt Guantánamo verlegt werden.",
+   "stated_by": null,
+   "source_ids": [
+    "src-007",
+    "src-014"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Das US-Südkommando bestätigte See- und Amphibienübungen nahe Guantánamo Bay, und CBS und ABC News berichteten, dass Hunderte US-Soldaten auf den Stützpunkt verlegt werden.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-014",
+    "src-015",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Kuba veröffentlichte ein Video von Militärübungen und kündigte aktualisierte Verteidigungspläne an. Präsident Díaz-Canel warnte, dass Invasoren eine „Hölle auf Erden“ erleben würden.",
+   "source_ids": [
+    "src-005",
+    "src-010",
+    "src-014",
+    "src-018",
+    "src-001",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Präsident Trump sagte, es gebe keine dringende Lage, die ein militärisches Vorgehen gegen Kuba erfordere. Er sagte aber voraus, dass dort innerhalb von zwei Jahren etwas sehr Dramatisches geschehen werde.",
+   "source_ids": [
+    "src-009",
+    "src-019",
+    "src-007",
+    "src-015"
+   ]
+  },
+  {
+   "text": "Mexiko, Brasilien und China lehnten jede Anwendung von Gewalt der USA gegen Kuba ab, und Russland warnte Washington vor übereilten Maßnahmen.",
+   "source_ids": [
+    "src-001",
+    "src-007",
+    "src-020",
+    "src-032",
+    "src-004"
+   ]
+  }
+ ],
+ "headline": "USA bestätigen Karibik-Übungen nahe Guantánamo, Kuba rüstet zur Verteidigung",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "USA: Druck für Wandel in Kuba",
+   "text": "Washington verbindet Sanktionen und Treibstoffbeschränkungen mit See- und Amphibienübungen, Truppenverlegungen nach Guantánamo und Planungen für mögliche Militäraktionen. Außenminister Marco Rubio nennt einen politischen Wandel in Kuba unvermeidlich und beschreibt ihn als Prozess, nicht als einzelnes Ereignis. Trump sagt dort innerhalb von zwei Jahren etwas sehr Dramatisches voraus."
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kuba: keine Bedrohung, verteidigungsbereit"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Demokraten: Krieg gegen Kuba illegal"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Aufmarsch deutet auf tatsächlichen Angriff"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Regierungen lehnen Gewalt gegen Kuba ab"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Desinformation verzerrt die Krise"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Aufmarsch ist Druck, kein Angriff"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Sanktionen bestrafen Kubas Volk"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Kubas Trotz verdeckt Isolation"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Kubanisch-amerikanische Diasporaorganisationen"
+  },
+  {
+   "index": 1,
+   "short_name": "Unabhängige Verfassungsrechtsexperten"
+  },
+  {
+   "index": 2,
+   "short_name": "Kuba-bezogene Unternehmen und Unternehmer"
+  },
+  {
+   "index": 3,
+   "short_name": "UN- und OAS-Gremien sowie Venezuela"
+  }
+ ],
+ "not_missing": []
+}

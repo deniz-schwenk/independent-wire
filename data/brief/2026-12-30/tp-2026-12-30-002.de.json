@@ -1,0 +1,357 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-002",
+ "facts": [
+  {
+   "statement": "Russische Raketen schlugen in der Nacht vor einer Neujahrs-Waffenruhe in Kiew ein; laut Bürgermeister Vitali Klitschko traf eine ein Gebäude der Sozialdienste, Trümmer fielen auf eine Garagenanlage.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-028",
+    "src-032"
+   ]
+  },
+  {
+   "statement": "Russland und die Ukraine vereinbarten vor dem Jahreswechsel einen Gefangenenaustausch 700 gegen 700.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-016",
+    "src-033"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Warum drang der russische Marschflugkörper am 23. Dezember in den finnischen Luftraum ein?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ein technischer Defekt lenkte die Rakete von ihrem geplanten Kurs ab; das Eindringen war unbeabsichtigt.",
+     "label": "Ein technischer Defekt, unbeabsichtigt",
+     "value": null,
+     "unit": null,
+     "held_by": "Präsident Wladimir Putin",
+     "source_ids": [
+      "src-004",
+      "src-005",
+      "src-023",
+      "src-025",
+      "src-039",
+      "src-043"
+     ]
+    },
+    {
+     "answer": "Niedrige Geschwindigkeit, große Flughöhe und gerade Flugbahn deuten auf gezielte Programmierung, nicht auf einen Defekt.",
+     "label": "Flugbahn deutet auf gezielte Programmierung",
+     "value": null,
+     "unit": null,
+     "held_by": "Raketenexperte Fabian Hoffmann",
+     "source_ids": [
+      "src-011",
+      "src-043"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "War die über Weihnachten in Polen abgestürzte Drohne eine russische?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, polnische Dienste bestätigten dies eindeutig, und Tusk wird die Beweise an den Kreml schicken.",
+     "label": "Ja",
+     "value": null,
+     "unit": null,
+     "held_by": "Polens Ministerpräsident Donald Tusk",
+     "source_ids": [
+      "src-011",
+      "src-012",
+      "src-043"
+     ]
+    },
+    {
+     "answer": "Nein, Putin weist die Darstellung zurück, dass eine russische Drohne den polnischen Luftraum verletzt habe.",
+     "label": "Nein, Putin weist die Darstellung zurück",
+     "value": null,
+     "unit": null,
+     "held_by": "Präsident Wladimir Putin",
+     "source_ids": [
+      "src-004",
+      "src-011",
+      "src-012"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Hielten die russischen Streitkräfte die 48-stündige Weihnachts-Waffenruhe ein?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, die russischen Truppen hielten die Waffenruhe ein.",
+     "label": "Ja, Truppen hielten die Waffenruhe ein",
+     "value": null,
+     "unit": null,
+     "held_by": "Russisches Verteidigungsministerium",
+     "source_ids": [
+      "src-027"
+     ]
+    },
+    {
+     "answer": "Nein, die ukrainischen Streitkräfte verzeichneten während der 48-stündigen Waffenruhe 7.383 Verstöße durch Russland.",
+     "label": "Nein, 7.383 Verstöße verzeichnet",
+     "value": 7383,
+     "unit": "Verstöße",
+     "held_by": "Ukrainischer Generalstab",
+     "source_ids": [
+      "src-027",
+      "src-041"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Finnlands Präsident Stubb sagte, Putin habe sich für das Eindringen eines russischen Marschflugkörpers in den finnischen Luftraum am 23. Dezember entschuldigt und einen technischen Defekt verantwortlich gemacht.",
+   "source_ids": [
+    "src-013",
+    "src-015",
+    "src-031",
+    "src-035",
+    "src-043"
+   ]
+  },
+  {
+   "text": "Stubb nannte die Entschuldigung selten und forderte eine vollständige russische Darstellung.",
+   "source_ids": [
+    "src-005",
+    "src-023",
+    "src-031",
+    "src-037"
+   ]
+  },
+  {
+   "text": "Selenskyj warnte, Russland habe rund 70 Raketen für einen Angriff vor der Neujahrs-Waffenruhe bereitgehalten.",
+   "source_ids": [
+    "src-003",
+    "src-017",
+    "src-032"
+   ]
+  },
+  {
+   "text": "Stunden vor der Waffenruhe schlugen russische Raketen in Kiew ein und verletzten drei Menschen; im benachbarten Boryspil wurde nach Behördenangaben ein Mensch getötet und einer verletzt.",
+   "source_ids": [
+    "src-001",
+    "src-032",
+    "src-046"
+   ]
+  },
+  {
+   "text": "Polens Ministerpräsident Tusk sagt, die über Weihnachten abgestürzte Drohne sei russisch gewesen; Putin hatte die polnische Darstellung einen Tag zuvor zurückgewiesen.",
+   "source_ids": [
+    "src-004",
+    "src-012",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Stubb: Putin entschuldigte sich bei Finnland für Rakete, Russland greift Kiew an",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Putin: Eindringen war ein technischer Defekt",
+   "not_holders": [
+    "actor-016"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Finnland: volle russische Darstellung, nächste Schritte mit Verbündeten",
+   "not_holders": [
+    "actor-018",
+    "actor-023"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Ukraine: Russland greift Städte vor Feiertags-Waffenruhen an",
+   "not_holders": [
+    "actor-056",
+    "actor-057"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Experten und Verbündete: Luftraumverletzungen sollen Nato spalten",
+   "not_holders": [
+    "actor-020",
+    "actor-021",
+    "actor-031",
+    "actor-032",
+    "actor-035",
+    "actor-068",
+    "actor-022",
+    "actor-085",
+    "actor-095"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Putin, Kuba: US-Angriff rechtswidrig",
+   "not_holders": [
+    "actor-004",
+    "actor-005",
+    "actor-006",
+    "actor-053",
+    "actor-076",
+    "actor-078"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russland: dauerhafte Waffenruhe eine Falle, Nato muss zurückweichen",
+   "not_holders": [
+    "actor-048",
+    "actor-058"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Fico und andere: weiter mit Moskau reden",
+   "not_holders": [
+    "actor-002",
+    "actor-027"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Trump: US-Angriffe zerstörten Kubas Waffenprogramm",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Kiew: Patriot- und NASAMS-Abfangraketen verzögert",
+   "not_holders": [
+    "actor-014"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Russische Berichterstattung: nur Bedauern, keine formelle Entschuldigung",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Verstoßzahlen beider Seiten zur Waffenruhe bleiben unbestätigt",
+   "not_holders": [
+    "actor-010",
+    "actor-093",
+    "actor-094"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Anwohner nahe dem Abschussort wollten eine öffentliche Warnung",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Humanitäre und Hilfsorganisationen"
+  },
+  {
+   "index": 1,
+   "short_name": "US-Vertreter zum Raketenvorfall in Finnland"
+  },
+  {
+   "index": 2,
+   "short_name": "Raketenhersteller und Beschaffungsvertreter"
+  },
+  {
+   "index": 3,
+   "short_name": "UN- und OSZE-Beobachter"
+  }
+ ],
+ "not_missing": [],
+ "holders": {
+  "actor-002": {
+   "name": "Wladimir Putin",
+   "role": "Präsident Russlands"
+  },
+  "actor-016": {
+   "name": "Alexander Stubb",
+   "role": "Präsident Finnlands"
+  },
+  "actor-017": {
+   "name": "Finnisches Außenministerium",
+   "role": "Außenministerium Finnlands"
+  },
+  "actor-008": {
+   "name": "Wolodymyr Selenskyj",
+   "role": "Präsident der Ukraine"
+  },
+  "actor-039": {
+   "name": "Oleh Iwaschtschenko",
+   "role": "Chef des ukrainischen Militärgeheimdienstes"
+  },
+  "actor-040": {
+   "name": "Ukrainischer Generalstab",
+   "role": "Militärführung"
+  },
+  "actor-055": {
+   "name": "Ukrainisches Verteidigungsministerium",
+   "role": "Verteidigungsministerium der Ukraine"
+  },
+  "actor-033": {
+   "name": "Donald Tusk",
+   "role": "Ministerpräsident Polens"
+  },
+  "actor-034": {
+   "name": "Pekka Toveri",
+   "role": "finnischer Europaabgeordneter und General a. D"
+  },
+  "actor-026": {
+   "name": "Miguel Díaz-Canel",
+   "role": "Präsident Kubas"
+  },
+  "actor-051": {
+   "name": "Kreml",
+   "role": "russische Regierung"
+  },
+  "actor-052": {
+   "name": "Kreml-Pressedienst",
+   "role": "Pressedienst der russischen Regierung"
+  },
+  "actor-009": {
+   "name": "Sergej Lawrow",
+   "role": "Außenminister Russlands"
+  },
+  "actor-024": {
+   "name": "Robert Fico",
+   "role": "Ministerpräsident der Slowakei"
+  },
+  "actor-101": {
+   "name": "Mindaugas Sinkevičius",
+   "role": "Ministerpräsident Litauens"
+  },
+  "actor-102": {
+   "name": "Ministerpräsident Norwegens",
+   "role": "Ministerpräsident Norwegens"
+  },
+  "actor-003": {
+   "name": "Donald Trump",
+   "role": "Präsident der Vereinigten Staaten"
+  },
+  "actor-097": {
+   "name": "Maria Tölli",
+   "role": "Einwohnerin von Pihtipudas"
+  },
+  "actor-098": {
+   "name": "Miika Kärkkäinen",
+   "role": "Einwohner von Pihtipudas"
+  }
+ }
+}

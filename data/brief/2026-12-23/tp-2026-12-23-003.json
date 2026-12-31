@@ -1,0 +1,193 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-23-003",
+ "facts": [
+  {
+   "statement": "A drone strike hit a vehicle in Dhi Qar province in southern Iraq on Monday, killing four people.",
+   "stated_by": null,
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-012",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "statement": "Iran's Foreign Ministry blames the United States for the strike and says Iran will use all its capabilities to defend its nationals, rights and interests.",
+   "stated_by": "Iran's Foreign Ministry",
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-006",
+    "src-009",
+    "src-018",
+    "src-030"
+   ]
+  },
+  {
+   "statement": "The IRGC says it fired surface-to-surface missiles at a US Patriot missile system at Kuwait's Ali Al-Salem airbase, in response to what it called a US airspace violation near Jask.",
+   "stated_by": "Islamic Revolutionary Guard Corps",
+   "source_ids": [
+    "src-007",
+    "src-010",
+    "src-013",
+    "src-016",
+    "src-017",
+    "src-026",
+    "src-028"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Who was killed in the strike on the vehicle in Dhi Qar?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Four Iranian pilgrims returning from the Karbala pilgrimage",
+     "label": "Four Iranian pilgrims",
+     "value": null,
+     "unit": null,
+     "held_by": "Islamic Revolutionary Guard Corps",
+     "source_ids": [
+      "src-015"
+     ]
+    },
+    {
+     "answer": "Four members of Kataib Hezbollah, including a senior commander",
+     "label": "Kataib Hezbollah members",
+     "value": null,
+     "unit": null,
+     "held_by": "Kataib Hezbollah",
+     "source_ids": [
+      "src-005",
+      "src-011"
+     ]
+    },
+    {
+     "answer": "Three Iranian IRGC members and a senior Kataib Hezbollah commander",
+     "label": "Three IRGC men and a militia commander",
+     "value": null,
+     "unit": null,
+     "held_by": "Iraqi security sources and Kataib Hezbollah circles",
+     "source_ids": [
+      "src-005"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "A drone strike on a vehicle in Iraq's Dhi Qar province killed four people on Monday.",
+   "source_ids": [
+    "src-002",
+    "src-005",
+    "src-012",
+    "src-016",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Iran's foreign ministry blames the United States and vows to defend its nationals; unnamed US officials told Axios and Al-Monitor the US military carried out the strike.",
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-012",
+    "src-018"
+   ]
+  },
+  {
+   "text": "Iran's Basra consul says three of the dead were Iranians. The IRGC calls them pilgrims; Iraqi security sources say they were IRGC members. Kataib Hezbollah says it lost fighters.",
+   "source_ids": [
+    "src-005",
+    "src-004",
+    "src-011",
+    "src-015"
+   ]
+  },
+  {
+   "text": "President Trump says there is no immediate plan to attack Iran, after meeting Israeli Prime Minister Gadi Eisenkot.",
+   "source_ids": [
+    "src-022",
+    "src-024",
+    "src-025"
+   ]
+  }
+ ],
+ "headline": "Iran blames US for deadly Iraq strike and vows revenge",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Iran: US terror warrants revenge"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Baghdad: sovereignty violated"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "US: its strike targeted IRGC men"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "IRGC: Kuwait strike retaliatory"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kuwait: Iran attacks breach law"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Trump: no attack plan for now"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "IRGC: US blockade will be broken"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Diplomats: progress on Hormuz"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Markets: premiums up, flows hold"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Pompeo: Iran seeks attacks on US"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Israel: row over Iran strikes"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Analysts: Iran attacked tankers"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Saudi, Emirati, Omani, Qatari officials"
+  },
+  {
+   "index": 1,
+   "short_name": "On-record US military spokespeople"
+  },
+  {
+   "index": 2,
+   "short_name": "UN Security Council and major powers"
+  },
+  {
+   "index": 3,
+   "short_name": "Independent arms-control and law experts"
+  },
+  {
+   "index": 4,
+   "short_name": "Crews, bereaved and ordinary Iranians"
+  }
+ ],
+ "not_missing": []
+}

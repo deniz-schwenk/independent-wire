@@ -1,0 +1,155 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-003",
+ "facts": [
+  {
+   "statement": "Gaza's health ministry says the death toll from the war has reached 75,000, after the killing of health worker Anwar Abu Riyala.",
+   "stated_by": "Gaza's health ministry",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-005"
+   ]
+  },
+  {
+   "statement": "The ministry says its count covers only deaths directly linked to Israeli military operations, not those from cold, malnutrition, disease or building collapses.",
+   "stated_by": "Gaza's health ministry",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "At least 1,851 Palestinians have been killed since the October 2025 ceasefire; by 28 December, an AFP tally put at least 86 of the deaths since Eisenkot took office on 10 December.",
+   "stated_by": "Gaza's health ministry, counted by AFP",
+   "source_ids": [
+    "src-010",
+    "src-002",
+    "src-003",
+    "src-012",
+    "src-011",
+    "src-015"
+   ]
+  }
+ ],
+ "disputes": [],
+ "summary": [
+  {
+   "text": "Gaza's health ministry says the death toll has reached 75,000, after the killing of health worker Anwar Abu Riyala.",
+   "source_ids": [
+    "src-002",
+    "src-003"
+   ]
+  },
+  {
+   "text": "The ministry says the count covers only deaths directly linked to Israeli military operations, not deaths from cold, malnutrition, disease or building collapses.",
+   "source_ids": [
+    "src-002",
+    "src-003"
+   ]
+  },
+  {
+   "text": "The Israeli military says troops fired at a suspect crossing the Yellow Line and is reviewing the incident.",
+   "source_ids": [
+    "src-002",
+    "src-003",
+    "src-004"
+   ]
+  },
+  {
+   "text": "In November, as storms flooded displacement camps, the UN humanitarian country team said preventable deaths were caused not by the storm alone but by Israeli policies. Israel's aid unit says it facilitated the humanitarian response.",
+   "source_ids": [
+    "src-020",
+    "src-004",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Gaza health ministry says war death toll reaches 75,000",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Gaza ministry: 75,000 dead; UN calls its data reliable",
+   "not_holders": [
+    "actor-003",
+    "actor-028",
+    "actor-047",
+    "actor-062"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Gaza officials: killings continue under ceasefire",
+   "not_holders": [
+    "actor-010"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Israeli military: suspect crossed the Yellow Line",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Aid groups: Israeli blockade causes winter deaths",
+   "not_holders": [
+    "actor-041",
+    "actor-042",
+    "actor-046",
+    "actor-049",
+    "actor-052",
+    "actor-053"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Palestinian voices: world accustomed to their deaths",
+   "not_holders": [
+    "actor-011",
+    "actor-012",
+    "actor-035",
+    "actor-016",
+    "actor-054",
+    "actor-055",
+    "actor-056",
+    "actor-057"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Israel: Hamas must disarm before withdrawal",
+   "not_holders": [
+    "actor-015",
+    "actor-016",
+    "actor-058",
+    "actor-059"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "China and India: ceasefire and two states",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Hebrew-language outlets"
+  },
+  {
+   "index": 1,
+   "short_name": "Palestinian officials in Ramallah"
+  },
+  {
+   "index": 2,
+   "short_name": "War-crimes investigators and courts"
+  },
+  {
+   "index": 3,
+   "short_name": "Casualty researchers beyond survey team"
+  }
+ ],
+ "not_missing": [],
+ "holders": {}
+}

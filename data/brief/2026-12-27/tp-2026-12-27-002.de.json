@@ -1,0 +1,150 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-27-002",
+ "facts": [
+  {
+   "statement": "Finnische Kampfjets schossen am 23. Dezember über Finnland ein Objekt ab, das nach Angaben von Präsident Alexander Stubb sehr wahrscheinlich ein russischer Ch-101-Marschflugkörper mit Sprengstoff war.",
+   "stated_by": null,
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-010",
+    "src-011"
+   ]
+  },
+  {
+   "statement": "Finnlands Verteidigungsministerium meldete am 25. Dezember ein mutmaßliches russisches Militärflugzeug über dem Finnischen Meerbusen und erklärte, es sei sofort eine Untersuchung eingeleitet worden.",
+   "stated_by": "Finnisches Verteidigungsministerium",
+   "source_ids": [
+    "src-001",
+    "src-003",
+    "src-006",
+    "src-016"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "War das Eindringen der Rakete in den finnischen Luftraum ein vorsätzlicher Akt?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Kein Grund zu der Annahme, dass es sich um einen vorsätzlichen Akt gegen Finnland handelte.",
+     "label": "Keine bekannte vorsätzliche Absicht",
+     "value": null,
+     "unit": null,
+     "held_by": "Finnischer Präsident Alexander Stubb",
+     "source_ids": [
+      "src-008",
+      "src-010",
+      "src-018",
+      "src-020"
+     ]
+    },
+    {
+     "answer": "Eine vorsätzliche russische Provokation ist die wahrscheinlichste Erklärung.",
+     "label": "Vorsätzliches Austesten, so ein Analyst",
+     "value": null,
+     "unit": null,
+     "held_by": "Analyst für Verteidigungsaufklärung Justin Crump",
+     "source_ids": [
+      "src-006"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Finnische Kampfflugzeuge schossen am 23. Dezember über Finnland ein Objekt ab, bei dem es sich nach Angaben von Präsident Alexander Stubb sehr wahrscheinlich um einen russischen Ch-101-Marschflugkörper mit Sprengstoff gehandelt habe.",
+   "source_ids": [
+    "src-006",
+    "src-008",
+    "src-011",
+    "src-010"
+   ]
+  },
+  {
+   "text": "Finnland meldete außerdem am 25. Dezember ein mutmaßliches russisches Militärflugzeug über dem Finnischen Meerbusen und leitete eine Untersuchung ein.",
+   "source_ids": [
+    "src-001",
+    "src-006",
+    "src-016"
+   ]
+  },
+  {
+   "text": "Stubb sagte, Finnland habe keinen Grund zu der Annahme, dass die Rakete vorsätzlich in den finnischen Luftraum eingedrungen sei; der Kreml erklärte, sie könne von überallher gekommen sein.",
+   "source_ids": [
+    "src-008",
+    "src-012",
+    "src-019"
+   ]
+  },
+  {
+   "text": "NATO-Generalsekretär Mark Rutte sicherte Finnland volle Solidarität zu und kündigte eine weitere Verstärkung der Verteidigung entlang der Ostflanke an.",
+   "source_ids": [
+    "src-008",
+    "src-011",
+    "src-023"
+   ]
+  }
+ ],
+ "headline": "Finnland schießt mutmaßliche russische Rakete ab; NATO sagt stärkere Ostflanke zu",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Kein Vorsatz, keine unmittelbare Bedrohung"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Die Ostflanke der NATO verstärken"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Vorsätzliches Austesten der NATO"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Kreml: wartet die Untersuchung ab"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Risiko unbeabsichtigter Eskalation real"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Russland bricht zynisch die Waffenruhe"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Unfall plausibel, Absicht offen"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Waffenruhen zeigen echte Fortschritte"
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "NATO-Beitritt militarisierte Finnland"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Russische Luftverteidigungsverantwortliche"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige Luftverteidigungswissenschaftler"
+  },
+  {
+   "index": 3,
+   "short_name": "Stimmen aus Rüstungsbeschaffung und Industrie"
+  },
+  {
+   "index": 4,
+   "short_name": "Finnische Zivilschutzorganisationen"
+  }
+ ],
+ "not_missing": []
+}

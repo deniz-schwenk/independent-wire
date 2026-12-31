@@ -1,0 +1,236 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-29-003",
+ "facts": [
+  {
+   "statement": "Donald Trump said he will allow the Export Controls Modernization Act to become law without his signature.",
+   "stated_by": null,
+   "source_ids": [
+    "src-001",
+    "src-005",
+    "src-006",
+    "src-008",
+    "src-009",
+    "src-010",
+    "src-011",
+    "src-013",
+    "src-016",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "The US Congress passed the Export Controls Modernization Act unanimously earlier this month.",
+   "stated_by": null,
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-017"
+   ]
+  },
+  {
+   "statement": "Taiwan's foreign ministry rejected Trump's description of Taiwan as part of China.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-007",
+    "src-008",
+    "src-010",
+    "src-014",
+    "src-015",
+    "src-019"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Is Taiwan part of China?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Taiwan is part of China",
+     "label": "Yes, Taiwan is part of China",
+     "value": null,
+     "unit": null,
+     "held_by": "Donald Trump",
+     "source_ids": [
+      "src-003",
+      "src-012",
+      "src-015"
+     ]
+    },
+    {
+     "answer": "No, Taiwan is Taiwan and not subordinate to China",
+     "label": "No, Taiwan is Taiwan",
+     "value": null,
+     "unit": null,
+     "held_by": "Taiwan's foreign ministry",
+     "source_ids": [
+      "src-005",
+      "src-007",
+      "src-008"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US President Donald Trump said he will allow the Export Controls Modernization Act to become law without his signature, while calling Taiwan part of China.",
+   "source_ids": [
+    "src-005",
+    "src-007",
+    "src-008",
+    "src-010"
+   ]
+  },
+  {
+   "text": "Congress passed the bill unanimously earlier this month, restricting advanced AI chip exports to China.",
+   "source_ids": [
+    "src-003",
+    "src-006",
+    "src-011",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Taiwan's foreign ministry rejected Trump's remark about the island, saying Taiwan is Taiwan and that China has never ruled it.",
+   "source_ids": [
+    "src-005",
+    "src-007"
+   ]
+  },
+  {
+   "text": "China's foreign ministry warned of resolute countermeasures if the law is implemented.",
+   "source_ids": [
+    "src-006",
+    "src-007",
+    "src-010",
+    "src-020"
+   ]
+  }
+ ],
+ "headline": "Trump lets chip export bill become law, calls Taiwan part of China",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Trump: bill misguided and dangerous",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "China: halt chip law or reprisal",
+   "not_holders": [
+    "actor-037"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Trump: Taiwan is part of China, war risk",
+   "not_holders": [
+    "actor-004"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Taiwan: Taiwan is Taiwan",
+   "not_holders": [
+    "actor-006",
+    "actor-039"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Allies: sovereignty infringement",
+   "not_holders": [
+    "actor-011",
+    "actor-028"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Controls accelerate China chips",
+   "not_holders": [
+    "actor-059",
+    "actor-060"
+   ]
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Asian voices warn of harm from chip law",
+   "not_holders": [
+    "actor-065",
+    "actor-066",
+    "actor-068"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "US officials: dispute over blame",
+   "not_holders": [
+    "actor-018",
+    "actor-069"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Taiwan opposition: policy shift",
+   "not_holders": [
+    "actor-022",
+    "actor-054"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "US lawmakers: lobbying delayed chip curbs",
+   "not_holders": [
+    "actor-047",
+    "actor-048",
+    "actor-050"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysts: uneven chip effects",
+   "not_holders": [
+    "actor-080"
+   ]
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Analysts: Trump keeps Xi rapport",
+   "not_holders": [
+    "actor-076"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "DPP: law proves Taiwan separate",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "US farmers and farm-state communities"
+  },
+  {
+   "index": 1,
+   "short_name": "Nvidia executives and US chip trade associations"
+  },
+  {
+   "index": 2,
+   "short_name": "Constitutional and trade-law experts"
+  },
+  {
+   "index": 3,
+   "short_name": "Taiwanese civil society and grassroots voices"
+  },
+  {
+   "index": 4,
+   "short_name": "Pentagon and US defense establishment"
+  }
+ ],
+ "not_missing": []
+}

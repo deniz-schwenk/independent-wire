@@ -2,7 +2,7 @@
 import re
 from html import escape
 
-from . import draw
+from . import draw, land
 from .model import HOLDERS, form
 from .texts import GROUPS, REGIONS, STATE_GROUPS, T, count, country_name, day, long_date, month, num, parts, word, WEEKDAYS
 
@@ -14,11 +14,15 @@ LANG_NAMES = {
 }
 
 
+# "Six Gulf states" als Rolle: Die Zahl stammt aus der Akteursliste und ist nie geprüft worden.
+COUNTED = re.compile(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten|twelve|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf)\b(?!\.)", re.I)
+
+
 def tells(h):
     """Sagt die Rolle mehr als der Name? "Generalstab (Generalstab der Ukraine)" nicht."""
     stems = lambda t: {w[:6] for w in re.findall(r"\w{4,}", t.casefold())}
     a, b = stems(h["name"]), stems(h["role"])
-    return bool(b) and len(h["role"]) <= 60 and not (b <= a or a and a <= b)
+    return bool(b) and not COUNTED.search(h["role"]) and len(h["role"]) <= 60 and not (b <= a or a and a <= b)
 
 
 def pct(a, b):
@@ -156,7 +160,7 @@ def dossier(ctx, d, chain, theme):
         more = P[5:] if len(P) > 6 else []
         head = t["pos_h"][0] if len(P) == 1 else t["pos_h"][1].format(n=word(len(P), lang, True))
         rest = f'<details class="more"><summary>{t["pos_more"][0] if len(more) == 1 else t["pos_more"][1].format(n=len(more))}</summary>{"".join(map(row, more))}</details>' if more else ""
-        pos = f'<section class="side"><div><h2>{head}</h2><p class="cap">{t["pos_cap"]}{" " + t["pos_tap"] if any(p["holders"] for p in P) else ""}</p></div><div class="pos">{"".join(map(row, P[:5] if more else P))}{rest}</div></section>'
+        pos = f'<section class="side"><div><h2>{head}</h2><p class="cap">{t["pos_cap"][d["positions_checked"]]}{" " + t["pos_tap"] if any(p["holders"] for p in P) else ""}</p></div><div class="pos">{"".join(map(row, P[:5] if more else P))}{rest}</div></section>'
 
     voi = ""
     if c["voices"]:
@@ -168,18 +172,22 @@ def dossier(ctx, d, chain, theme):
         voi = f'<section class="side"><h2>{head}</h2><div>{pic}<ul class="tab">{tab}</ul></div></section>'
 
     oq, cq = t["open_quote"], t["close_quote"]
-    miss = "".join(f'<li><div aria-hidden="true"><s>{oq}</s><i class="hole"></i><s>{cq}</s></div><p>{e(m["short_name"])}</p></li>' for m in d["missing"] or [])
+    miss = "".join(f'<li><div aria-hidden="true"><s>{oq}</s><i></i><i></i><i></i><s>{cq}</s></div><p>{e(m["short_name"])}</p></li>' for m in d["missing"] or [])
     miss = f'<ul class="miss">{miss}</ul>' if miss else f'<p>{t["miss_none"]}</p>'
     mis = f'<section class="band" id="missing"><div class="w"><h2>{s["o"]}{t["miss_h"]}</h2>{miss}</div></section>' if d["missing"] is not None else ""
 
-    regs = {k: sum(x["region"] == k for x in d["sources"]) for k in REGIONS[lang]}
+    regs = land.counts(d)
     unknown = sum(x["region"] is None for x in d["sources"])
     zero = sum(not n for n in regs.values())
     rh = t["reg_h0"] if not zero or unknown else t["reg_h"][0] if zero == 1 else t["reg_h"][1].format(n=word(zero, lang))
     rl = "".join(f'<li{"" if n else " class=z"}><span>{REGIONS[lang][k]}</span>{draw.bars(n) if n else "<i class=hole></i>"}<b>{n}</b></li>' for k, n in sorted(regs.items(), key=lambda z: -z[1]))
     if unknown:
         rl += f'<li><span>{t["unknown_country"]}</span>{draw.bars(unknown)}<b>{unknown}</b></li>'
-    reg = f'<section><h2>{rh}</h2><ul class="reg">{rl}</ul></section>'
+    # Balken nur noch, wenn sich die Landschaft nicht zeichnen lässt
+    pic = "".join(land.get(regs, size, lang) for size in ("narrow", "wide"))
+    if pic and unknown:
+        pic += f'<p class="cap">{t["unknown_country"]}: {unknown}</p>'
+    reg = f'<section><h2>{rh}</h2><p class="cap">{t["reg_note"]}</p>{pic}</section>' if pic else f'<section><h2>{rh}</h2><ul class="reg">{rl}</ul></section>'
 
     cha = ""
     if theme:
@@ -187,14 +195,14 @@ def dossier(ctx, d, chain, theme):
         also = f' <span class="src">{t["also"].format(name=theme_link(ctx, d["also"]))}</span>' if d["also"] else ""
         full = f'<p class="full-link"><a href="{ctx.theme_url(theme)}">{t["chain_link"].format(name=e(ctx.reg.name(theme, lang)))}</a>{also}</p>'
         if len(chain) > 1:
-            cha = f'<section><h2>{t["chain_h"]}</h2><ol class="chain">{items}</ol>{full}</section>'
+            cha = f'<section class="side"><h2>{t["chain_h"]}</h2><div><ol class="chain">{items}</ol>{full}</div></section>'
         elif also:
-            cha = f'<section><h2>{t["chain_h"]}</h2><p class="full-link">{also}</p></section>'
+            cha = f'<section class="side"><h2>{t["chain_h"]}</h2><p class="full-link">{also}</p></section>'
 
     ln = LANG_NAMES[lang]
     ss = "".join(f'<li><a href="{e(x["url"])}" rel="noopener">{e(x["title"] or x["outlet"])}</a><span class="src">{e(x["outlet"])}{", " + e(country_name(x["country"], lang)) if x["country"] else ""}{", " + e(ln.get(x["lang"], x["lang"])) if x["lang"] else ""}</span></li>'
                  for x in sorted(d["sources"], key=lambda x: x["outlet"].lower()) if x["url"].startswith(("http://", "https://")))
-    aa = "".join(f'<li>{e(a["name"])}<span class="src">{e(", ".join(x for x in (a["role"], GROUPS[lang].get(a["type"], "")) if x))}</span></li>'
+    aa = "".join(f'<li>{e(a["name"])}<span class="src">{e(", ".join(x for x in ("" if COUNTED.search(a["role"]) else a["role"], GROUPS[lang].get(a["type"], "")) if x))}</span></li>'
                  for a in sorted(d["actors"], key=lambda a: a["name"]))
     deep = (f'<section class="deep"><h2>{t["deep_h"]}</h2><details id="sources"><summary><b>{t["deep_src"]}</b><span>{t["deep_from"].format(a=c["sources"], b=t["from_media"][c["outlets"] != 1].format(n=c["outlets"]))}</span></summary><ul>{ss}</ul></details>'
             f'<details id="actors"><summary><b>{t["deep_act"]}</b><span>{c["actors"]}</span></summary><ul>{aa}</ul></details>'
@@ -203,8 +211,9 @@ def dossier(ctx, d, chain, theme):
     body = f'''<main><section class="top w"><h1 class="big">{e(d["headline"])}</h1>{sub}<p class="cap">{long_date(d["date"], lang)}. {meta_line(d, lang)}.</p>
 <div class="hero">{lead_picture(d, lang)}</div>{what}</section>
 {jump_nav}
-<div class="w">{rep}{dis}{pos}{voi}</div>{mis}<div class="w"><div class="cols">{reg}{cha}</div>{deep}</div></main>'''
-    return shell(ctx, title=f'{d["headline"]} | Independent Wire', desc=(d["summary"][0]["text"] if d["summary"] else d["headline"])[:300], path=f'reports/{d["id"]}.html', body=body)
+<div class="w">{rep}{dis}{pos}{voi}</div>{mis}<div class="w">{reg}{cha}{deep}</div></main>'''
+    return shell(ctx, title=f'{d["headline"]} | Independent Wire', desc=(d["summary"][0]["text"] if d["summary"] else d["headline"])[:300], path=f'reports/{d["id"]}.html', body=body,
+                 script=f'<script src="{ctx.asset("landscape.js")}" defer></script>')
 
 
 def answers(x):
@@ -244,7 +253,7 @@ def start(ctx, days, rows, grid, stats):
         tag = "h1" if not i else "h2"
         summ = f'<p class="tease">{e(d["summary"][0]["text"])}</p>' if d["summary"] else ""
         cards.append(f'<section><{tag} class="{"big" if not i else ""}"><a href="{ctx.report_url(r["id"])}">{e(d["headline"])}</a></{tag}>{summ}<div class="hero">{lead_picture(d, lang)}</div>'
-                     f'<div class="go"><span>{meta_line(d, lang)}</span><a href="{ctx.report_url(r["id"])}" aria-hidden="true" tabindex="-1">{t["to_dossier"]}</a></div></section>')
+                     f'<div class="go"><span class="id">{land.get(land.counts(d), "mark", lang)}<span>{meta_line(d, lang)}</span></span><a href="{ctx.report_url(r["id"])}" aria-hidden="true" tabindex="-1">{t["to_dossier"]}</a></div></section>')
     first, rest = cards[0], "".join(cards[1:])
 
     yest = ""
@@ -310,7 +319,7 @@ def theme_page(ctx, tid, episodes, total, since, also_ids):
         ranked = sorted((g for g in GAP_GROUPS if any(miss[g])), key=lambda g: -sum(miss[g]))
         if ranked:
             g, k = ranked[0], sum(miss[ranked[0]])
-            head = (t["theme_gap_all"] if k == n else t["theme_gap"]).format(g=GROUPS[lang][g], k=word(k, lang), n=word(n, lang))
+            head = t["theme_gap_all" if k == n else "theme_gap" if 2 * k >= n else "theme_gap_few"].format(g=GROUPS[lang][g], k={"de": "einer", "en": "one"}[lang] if k == 1 else word(k, lang), n=word(n, lang))
             rows = "".join(
                 f'<tr class="lab"><td colspan="{n}">{GROUPS[lang][g]} <span>{t["gap_in"].format(k=sum(miss[g]), n=n)}</span></td></tr><tr>'
                 + "".join(f'<td><i class="{"hole" if m else ""}" role="img" aria-label="{e(long_date(x["date"], lang, False))}: {t["gap_yes"] if m else t["gap_no"]}"></i></td>' for m, x in zip(miss[g], old)) + "</tr>"
@@ -323,7 +332,7 @@ def theme_page(ctx, tid, episodes, total, since, also_ids):
     for x in episodes:
         p = pct(x["state"], x["voices"])
         extra = ". " + t["main_theme"].format(name=e(ctx.reg.name(x["theme"], lang))) if x["id"] in also_ids and x["theme"] else ""
-        li += f'<li><b>{day(x["date"], lang)}</b>{link(ctx, x)}<div>{draw.squares(10, 10, round(p / 10)) if x["voices"] else ""}<span class="src">{t["state_share"].format(p=p) if x["voices"] else ""}{extra}</span></div></li>'
+        li += f'<li><b>{day(x["date"], lang)}</b>{link(ctx, x)}{land.get(x["regions"], "mark", lang)}<div>{draw.squares(10, 10, round(p / 10)) if x["voices"] else ""}<span class="src">{t["state_share"].format(p=p) if x["voices"] else ""}{extra}</span></div></li>'
     body = f'''<main class="w"><section class="top"><p class="q">{t["theme_q"]}</p><h1 class="big">{e(name)}</h1><p class="cap">{span}{allof}</p></section>
 {gap}<section><h2>{t["theme_hist"]}</h2><p class="cap">{t["theme_hist_cap"]}</p><ol class="folge">{li}</ol></section></main>'''
     return shell(ctx, title=f"{name} | Independent Wire", desc=episodes[0]["headline"], path=f"themes/{ctx.reg.slug(tid)}.html", body=body)

@@ -6,9 +6,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from newsite import build, model
-from newsite.brief import check, file_themes, final, german, holders, llm, material, missing, numbers, run, schemas, write
+from newsite import build, model, pages
+from newsite.brief import check, file_themes, final, german, holders, llm, material, missing, notes, numbers, run, schemas, write
 from src.ollama_backend import assert_schema_supported, schema_errors
+@pytest.fixture(autouse=True)
+def lists(monkeypatch):
+    """Die meisten Tests prüfen auch die zwei Listen, die zurzeit abgeschaltet sind."""
+    monkeypatch.setattr(model, "LISTS", True)
+    monkeypatch.setattr(run, "NOTES", False)
+
 
 TEXT = {
     "https://a.example/1": "The ministry said “346 violations” were recorded on Friday. Talks go on in Oslo.",
@@ -94,7 +100,11 @@ def all_missing(ctx, **over):
 
 
 def all_hold(ctx):
-    return {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "in_group": True, "latin": None, "why": "Says so.", "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
+    return {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "in_group": True, "latin": None, "why": "Says so.", "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
+
+
+def nothing_more(ctx):
+    return {"positions": [{"id": p["id"], "statement_ids": []} for p in ctx["positions"]]}
 
 
 class Fake:
@@ -102,7 +112,7 @@ class Fake:
     where, spent = "fake", 0.0
 
     def __init__(self, **roles):
-        self.roles, self.seen, self.by_role = {"dispute_check": fair, "voice_check": silent, "holder_check": all_hold, "de_check": lambda ctx: {"changes": []}, "final_again": none_wrong, "de_again": lambda ctx: {"changes": []}, "missing_check": all_missing, "missing_read": all_missing, **roles}, [], {}
+        self.roles, self.seen, self.by_role = {"dispute_check": fair, "voice_check": silent, "holder_check": all_hold, "sweep": nothing_more, "de_check": lambda ctx: {"changes": []}, "final_again": none_wrong, "de_again": lambda ctx: {"changes": []}, "missing_check": all_missing, "missing_read": all_missing, **roles}, [], {}
 
     async def ask(self, role, context, check=lambda x: [], addendum="", tag=""):
         self.seen.append((role, context, addendum))
@@ -115,7 +125,7 @@ def test_schemas_are_checkable_and_examples_fit():
     for s in (role[1] for role in llm.ROLES.values()):
         assert_schema_supported(s)
     for folder, schema in (("brief", schemas.BRIEF), ("check", schemas.CHECK), ("disputes", schemas.DISPUTES), ("voices", schemas.VOICES),
-                           ("final_ask", schemas.ASK), ("final_read", schemas.READ), ("final_compare", schemas.COMPARE), ("final_verify", schemas.VERIFY)):
+                           ("notes", schemas.NOTES), ("sweep", schemas.SWEEP), ("holders", schemas.HOLDERS), ("final_ask", schemas.ASK), ("final_read", schemas.READ), ("final_compare", schemas.COMPARE), ("final_verify", schemas.VERIFY)):
         t = (llm.PROMPTS / folder / "INSTRUCTIONS.md").read_text("utf-8")
         i = t.index("{", t.index("# OUTPUT FORMAT"))
         assert not schema_errors(json.JSONDecoder().raw_decode(t[i:])[0], schema)
@@ -884,7 +894,7 @@ def test_only_who_says_it_stands_under_a_position(world):
     t["perspectives"]["position_clusters"][0].update(stated=["actor-001", "actor-002"], reported=["actor-003"])
     t["actors"].append({"id": "actor-003", "name": "Nobody Heard", "type": "academia", "role": ""})
     m, b = material.Material(t, TEXT), finished()
-    f = Fake(holder_check=lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "in_group": True, "latin": None, "why": "Speaks of something else.", "holds": h["id"] == "actor-001"} for h in p["holders"]]} for p in ctx["positions"]]})
+    f = Fake(holder_check=lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "in_group": True, "latin": None, "why": "Speaks of something else.", "holds": h["id"] == "actor-001"} for h in p["holders"]]} for p in ctx["positions"]]})
     log = asyncio.run(holders.check(f, b, m))
     assert b["position_names"][0]["not_holders"] == ["actor-002", "actor-003"] and {x["name"] for x in log} == {"General Staff", "Nobody Heard"}
     assert "Nobody Heard" not in json.dumps(f.seen[0][1])
@@ -908,7 +918,7 @@ def test_the_holder_check_can_be_made_up_for_later(world):
         x = json.loads(g.read_text())
         x["position_names"][0].pop("not_holders")
         g.write_text(json.dumps(x))
-    no = lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "in_group": True, "latin": None, "why": "Says no such thing.", "holds": False} for h in p["holders"]]} for p in ctx["positions"]]}
+    no = lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "in_group": True, "latin": None, "why": "Says no such thing.", "holds": False} for h in p["holders"]]} for p in ctx["positions"]]}
     got = asyncio.run(holders.day_run(Fake(holder_check=no), world / "output", world / "briefs", "2026-12-25"))
     assert len(got["tp-2026-12-25-001"]["holders"]) == 1 and [json.loads(g.read_text())["position_names"][0]["not_holders"] for g in files] == [["actor-001"]] * 2
 
@@ -919,7 +929,7 @@ def test_statements_under_every_name_of_a_holder_count():
     t["actors"][0]["quotes"] = [q("src-002", "Far away"), q("src-001", "Ukraine broke the truce"), q("src-001", "Only named here", "mentioned"), q("src-001", "Others say so of it", "reported")]
     m = material.Material(t, TEXT)
     h = holders.table(finished(), m)[0]["holders"][0]
-    assert h["says"] == ["Ukraine broke the truce", "Others say so of it", "Far away"]  # Zuerst aus den Quellen der Position.
+    assert [x["text"] for x in h["says"]] == ["Ukraine broke the truce", "Others say so of it", "Far away"]  # Zuerst aus den Quellen der Position.
     assert [x for _, x in m.own("actor-001", True)] == ["Far away", "Ukraine broke the truce"] and material.Material(tp(), TEXT).own("actor-001") == [("src-001", "Ukraine broke the truce 346 times")]
 
 
@@ -975,7 +985,7 @@ def test_a_holder_outside_the_named_group_goes():
     t = tp()
     t["perspectives"]["position_clusters"][0]["stated"] = ["actor-001", "actor-002"]
     m, b = material.Material(t, TEXT), finished()
-    f = Fake(holder_check=lambda ctx: {"positions": [{"id": p["id"], "limited_to": "Moscow", "holders": [{"id": h["id"], "why": "Agrees.", "latin": None, "in_group": h["id"] == "actor-001", "holds": True} for h in p["holders"]]} for p in ctx["positions"]]})
+    f = Fake(holder_check=lambda ctx: {"positions": [{"id": p["id"], "limited_to": "Moscow", "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "why": "Agrees.", "latin": None, "in_group": h["id"] == "actor-001", "holds": True} for h in p["holders"]]} for p in ctx["positions"]]})
     asyncio.run(holders.check(f, b, m))
     assert b["position_names"][0]["not_holders"] == ["actor-002"]
 
@@ -1067,7 +1077,7 @@ def test_a_name_in_another_script_is_spelled_out():
     a["name"] = "王毅"
     said = [{"source_id": "src-001", "position": "Ukraine broke it.", "evidence_type": "stated"}]
     a["quotes"] = said
-    hold = lambda latin: lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "why": "Says so.", "latin": latin, "in_group": True, "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
+    hold = lambda latin: lambda ctx: {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "why": "Says so.", "latin": latin, "in_group": True, "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
     for latin, want in (("Wang Yi", ["Wang Yi"]), (None, []), ("王毅", [])):
         b = finished()
         asyncio.run(holders.check(Fake(holder_check=hold(latin)), b, material.Material(t, TEXT)))
@@ -1147,7 +1157,7 @@ def test_one_model_is_enough_for_the_missing_voices_but_not_none():
 def test_and_others_leaves_the_group_open():
     t = tp()
     t["perspectives"]["position_clusters"][0]["stated"] = ["actor-001", "actor-002"]
-    out = lambda ctx: {"positions": [{"id": p["id"], "limited_to": "Moscow", "holders": [{"id": h["id"], "why": "Agrees.", "latin": None, "in_group": False, "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
+    out = lambda ctx: {"positions": [{"id": p["id"], "limited_to": "Moscow", "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "why": "Agrees.", "latin": None, "in_group": False, "holds": True} for h in p["holders"]]} for p in ctx["positions"]]}
     for name, gone in (("Moscow and others: Ukraine broke it", []), ("Moscow: Ukraine broke it", ["actor-001", "actor-002"])):
         b = finished()
         b["position_names"][0]["short_name"] = name
@@ -1171,3 +1181,176 @@ def test_the_small_model_thinks_less_on_a_second_try(monkeypatch):
     monkeypatch.setattr("src.agent.Agent", lambda **k: SimpleNamespace(**k))
     a, b = llm._agent("final_read", "openrouter"), llm._agent("final_read", "openrouter", turn=1)
     assert (a.reasoning, b.reasoning) == ("high", "medium") and llm._agent("final_compare", "openrouter", turn=1).reasoning == "high"
+
+
+def test_without_the_lists_nothing_is_asked_about_them(world, monkeypatch):
+    monkeypatch.setattr(model, "LISTS", False)
+    empty = {**brief(), "position_names": [], "missing_names": []}
+    compare = lambda ctx: none_wrong(ctx)
+    f = Fake(brief=lambda c: empty, brief_check=lambda c: verdicts(c["units"]), brief_de=de, final_ask=ask_all, final_read=read_all, final_compare=compare)
+    r = asyncio.run(run.day_run(f, world / "output", "2026-12-25", world / "briefs", world / "state", last=True))["dossiers"]["tp-2026-12-25-001"]
+    assert r["brief"] == r["de"] == "geschrieben" and not {"final", "holders", "missing"} & {k for k, v in r.items() if "ausgefallen" in str(v)}
+    assert not {"voice_check", "holder_check", "missing_check", "missing_read", "final_positions"} & {x for x, *_ in f.seen}
+    first = f.seen[0][1]
+    assert first["positions"] == [] and first["missing"] == []
+    build.build(world / "output", world / "themes.json", world / "site/neu", briefs=world / "briefs")
+    for page in ("reports", "de/reports"):
+        html = (world / f"site/neu/{page}/tp-2026-12-25-001.html").read_text()
+        assert 'id="missing"' not in html and 'class="pos"' not in html and "#missing" not in html
+
+
+def test_old_briefs_lose_the_lists(world, monkeypatch):
+    b = {**finished(), "missing_checked": True}
+    assert b["position_names"] and material.trim(b) is b
+    monkeypatch.setattr(model, "LISTS", False)
+    assert not material.trim(b)["position_names"] and not material.trim(b)["missing_names"]
+    d = model.build(tp(), tp(), "en", b)
+    assert d["positions"] == [] and d["missing"] is None
+
+
+def sorted_notes(ctx):
+    return {"positions": [{"claim": "Ukraine broke the truce.", "short_name": "Moscow: Ukraine broke it", "statement_ids": ["q1"]},
+                          {"claim": "Russia broke the truce.", "short_name": "Kyiv: Russia broke it", "statement_ids": ["q2", "q1"]}],
+            "missing": [{"short_name": "People in front-line towns", "group": "affected_community", "why": "They live with it."}]}
+
+
+def test_lists_come_from_the_statements(world, monkeypatch):
+    monkeypatch.setattr(run, "NOTES", True)
+    empty = {**brief(), "position_names": [], "missing_names": []}
+
+    def holds(ctx):  # Das Ministerium hat nicht gesagt, dass Russland die Waffenruhe brach.
+        return {"positions": [{"id": p["id"], "limited_to": None, "holders": [{"id": h["id"], "lines": [x["id"] for x in h["says"]], "in_group": True, "latin": None, "why": "Says so.", "holds": not (p["id"] == "p2" and h["id"] == "actor-001")}
+                                                                            for h in p["holders"]]} for p in ctx["positions"]]}
+    f = Fake(brief=lambda c: empty, brief_check=lambda c: verdicts(c["units"]), brief_de=de, final_ask=ask_all, final_read=read_all, final_compare=none_wrong, notes=sorted_notes, holder_check=holds)
+    r = asyncio.run(run.day_run(f, world / "output", "2026-12-25", world / "briefs", world / "state", last=True))["dossiers"]["tp-2026-12-25-001"]
+    assert r["brief"] == r["de"] == "geschrieben" and not any("ausgefallen" in str(v) for v in r.values()), r
+    first = next(c for x, c, _ in f.seen if x == "brief")
+    assert first["positions"] == [] and first["missing"] == []
+    assert not {"voice_check", "final_positions"} & {x for x, *_ in f.seen}
+    b = json.loads((world / "briefs/2026-12-25/tp-2026-12-25-001.json").read_text())
+    c = b["perspectives"]["position_clusters"]
+    assert [x["source_ids"] for x in c] == [["src-001"], ["src-002"]] and "statement_ids" not in json.dumps(b)
+    t = tp()
+    t["perspectives"] = {}  # Die Stufe der Produktion darf wegfallen.
+    d = model.build(t, t, "en", b)
+    assert [(p["short_name"], p["sources"], [h["name"] for h in p["holders"]]) for p in d["positions"]] == [
+        ("Moscow: Ukraine broke it", 1, ["Ministry"]), ("Kyiv: Russia broke it", 1, ["General Staff"])]
+    assert [x["short_name"] for x in d["missing"]] == ["People in front-line towns"] and not d["degraded"]
+    g = json.loads((world / "briefs/2026-12-25/tp-2026-12-25-001.de.json").read_text())
+    assert model.build(t, t, "de", b, g)["positions"][0]["short_name"]
+
+
+def test_without_the_lists_the_text_still_appears(world, monkeypatch):
+    monkeypatch.setattr(run, "NOTES", True)
+    empty = {**brief(), "position_names": [], "missing_names": []}
+
+    def broken(ctx):
+        raise llm.Failed("notes: leer")
+    f = Fake(brief=lambda c: empty, brief_check=lambda c: verdicts(c["units"]), brief_de=de, notes=broken)
+    r = asyncio.run(run.day_run(f, world / "output", "2026-12-25", world / "briefs", world / "state"))["dossiers"]["tp-2026-12-25-001"]
+    assert r["brief"] == "geschrieben" and r["notes"].startswith("ausgefallen")
+    b = json.loads((world / "briefs/2026-12-25/tp-2026-12-25-001.json").read_text())
+    d = model.build(tp(), tp(), "en", b)
+    assert d["positions"] == [] and d["missing"] is None and d["headline"] and not d["degraded"]
+
+
+def test_a_statement_belongs_to_the_person_the_dossier_knows():
+    t = tp()
+    t["sources"][0]["actors_quoted"][0]["name"] = "Defence Ministry in Moscow"
+    t["actors"][0]["quotes"] = [{"source_id": "src-001", "position": "Ukraine broke the truce 346 times", "evidence_type": "stated"}]
+    m = material.Material(t, TEXT)
+    assert [m.speaker(s) for s in m.statements()] == ["actor-001", "actor-002"]
+    rows = notes.speakers(m)
+    assert {r["name"] for r in rows} == {"Ministry", "General Staff"} and rows[0]["statements"][0]["id"] == "q1"
+
+
+def test_a_position_nobody_holds_leaves_the_page():
+    m = mat()
+    persp, names, _ = asyncio.run(notes.sort(Fake(notes=sorted_notes), m))
+    b = notes.adopt(finished(), m, persp, names)
+    notes.settle(b, m, [{"position_id": "pc-001", "id": "actor-001", "holds": False}])
+    assert b["position_names"][0].get("hidden") and not b["position_names"][1].get("hidden")
+
+
+def test_a_broken_rule_is_mended_by_the_small_model(tmp_path):
+    seen = []
+
+    class R:
+        cost_usd, model, provider, tokens_used, duration_seconds, content = 0.01, "x", "y", 1, 1, "x"
+
+    class A:
+        def __init__(self, who): self.who = who
+        async def run(self, context, instructions_addendum):
+            seen.append((self.who, "problems" in context))
+            r = R(); r.structured = {**brief(), "headline": "Bad" * 10 if len(seen) == 1 else "Both sides count violations"}
+            return r
+    call = llm.Caller("openrouter", 1.0, tmp_path / "c.jsonl", make=lambda role, where, fallback=False, turn=0: A(fallback))
+    out, left = asyncio.run(call.ask("brief", {}, lambda x: ["headline"] if x["headline"].startswith("Bad") else []))
+    assert out["headline"].startswith("Both") and not left and seen == [(False, False), ("mend", True)]
+
+
+def test_a_joint_statement_keeps_its_signatories_apart():
+    t = tp()
+    joint = "The strike violates international law"
+    q = lambda n, r="": {"name": n, "role": r, "type": "government", "position": joint, "evidence_type": "stated", "verbatim_quote": None}
+    t["sources"][2]["actors_quoted"] = [q("Mexico"), q("France"), q("Brazil"), q("Norway", "Foreign Ministry of Norway"), q("Somebody")]
+    names = [("Mexico", "Government"), ("France", "Government"), ("Brazilian government", "State"), ("Oslo", "Government of Norway")]
+    t["actors"] += [{"id": f"actor-01{i}", "name": n, "role": r, "type": "government", "quotes": [{"source_id": "src-003", "position": joint, "evidence_type": "stated"}]} for i, (n, r) in enumerate(names)]
+    m = material.Material(t, TEXT)
+    assert [m.speaker(s) for s in m.statements("src-003")] == ["actor-010", "actor-011", "actor-012", "actor-013", None]
+    assert {"France", "Mexico", "Somebody"} <= {r["name"] for r in notes.speakers(m)}
+
+
+def test_a_name_with_two_claims_goes_back():
+    m, seen = mat(), []
+
+    class F(Fake):
+        async def ask(self, role, context, check=lambda x: [], addendum="", tag=""):
+            out, left = await super().ask(role, context, check, addendum, tag)
+            seen.append((role, left))
+            return out, left
+    for name, bad in (("Democrats: strike unlawful, Congress will act", 1), ("Trump and Israel: Iran sent drones", 1), ("Moscow: Ukraine broke it", 0), ("Clash over land and water", 0), ("Kyiv: 2,200 prisoners to go home", 0)):
+        x = {"positions": [{"claim": "Ukraine broke the truce.", "short_name": name, "statement_ids": ["q1"]}], "missing": []}
+        asyncio.run(notes.sort(F(notes=lambda c: x), m))
+        assert len(next(left for role, left in reversed(seen) if role == "notes")) == bad, name
+
+
+def test_only_articles_whose_statement_carries_the_position_count():
+    t = tp()
+    said = lambda p: {"name": "Ministry", "role": "Russia", "type": "government", "position": p, "evidence_type": "stated", "verbatim_quote": None}
+    t["sources"][1]["actors_quoted"].append(said("Kyiv broke it again"))
+    t["sources"][2]["actors_quoted"] = [said("There was fighting")]
+    m = material.Material(t, TEXT)
+    ids = [s["id"] for s in m.statements() if m.speaker(s) == "actor-001"]
+    first = lambda c: {"positions": [{"claim": "Ukraine broke the truce.", "short_name": "Moscow: Ukraine broke it", "statement_ids": [ids[0], ids[2]]}], "missing": []}
+    more = lambda c: {"positions": [{"id": "pc-001", "statement_ids": [ids[1], "q99"]}]}
+    persp, names, log = asyncio.run(notes.sort(Fake(notes=first, sweep=more), m))
+    assert log["swept"] == {"pc-001": [ids[1]]} and persp["position_clusters"][0]["source_ids"] == ["src-001", "src-003", "src-002"]
+    b = notes.adopt(finished(), m, persp, names)
+    check_ = lambda c: {"positions": [{"id": "p1", "limited_to": "Moscow", "holders": [{"id": "actor-001", "lines": ids[:2], "why": "Says so.", "latin": None, "in_group": True, "holds": True}]}]}
+    log = asyncio.run(holders.check(Fake(holder_check=check_), b, m))
+    notes.settle(b, m, log)
+    assert b["position_names"][0]["not_holders"] == [] and [r["line"] for r in log] == [ids[2]]
+    assert b["perspectives"]["position_clusters"][0]["source_ids"] == ["src-001", "src-002"] and b["positions_checked"]
+
+
+def test_the_page_says_how_sources_are_counted_only_when_it_is_so():
+    from newsite import model, texts
+    b = finished()
+    for flag in (False, True):
+        d = model.build(tp(), tp(), "en", {**b, "positions_checked": flag})
+        assert d["positions_checked"] is flag
+    assert not model.build(tp(), tp(), "de", b)["positions_checked"] and "ganz" in texts.T["de"]["pos_cap"][True] and "ganz" not in texts.T["de"]["pos_cap"][False]
+
+
+def test_a_counted_role_is_not_shown():
+    assert not pages.tells({"name": "Joint letter", "role": "Six Gulf states"}) and pages.tells({"name": "Anna", "role": "Minister of Kenya"})
+
+
+def test_the_lists_can_be_made_alone(world, monkeypatch):
+    f = Fake(notes=sorted_notes)
+    monkeypatch.setattr(llm, "Caller", lambda **k: f)
+    assert notes.main(["--packages", str(world / "output"), "--out", str(world / "lists"), "--date", "2026-12-25"]) == 0
+    x = json.loads((world / "lists/2026-12-25/tp-2026-12-25-001.json").read_text())
+    assert [p["short_name"] for p in x["positions"]] == ["Kyiv: Russia broke it", "Moscow: Ukraine broke it"] and x["positions"][0]["statements"][0]["id"] == "q2"
+    assert x["missing"] == ["People in front-line towns"] and {r for r, *_ in f.seen} >= {"notes", "sweep", "holder_check", "missing_check"}

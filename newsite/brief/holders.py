@@ -21,15 +21,23 @@ from ..model import TIERS, _list
 OTHERS = re.compile(r"\b(others|among them|and more)\b", re.I)
 LATIN, OTHER = re.compile("[A-Za-z]"), re.compile("[\u0370-\u1cff\u2e80-\uffef]")
 SAYS = 14  # Aussagen je Sprecher, zuerst die aus den Quellen der Position
+CHUNK = 4  # Positionen je Aufruf. In einem Zug denkt das kleine Modell bis an die Ausgabegrenze.
 
 
 def table(b, m):
-    """[{id, short_name, holders: [{id, name, role, says}]}] in der Reihenfolge der Kurzfassung."""
-    pos, out = {c.get("id"): c for c in m.positions}, []
+    """[{id, short_name, holders: [{id, name, role, says: [{id, date, text}]}]}] in der Reihenfolge der Kurzfassung."""
+    pos, out, dates = {c.get("id"): c for c in m.positions}, [], {s["id"]: s.get("estimated_date") for s in m.sources}
     for i, p in enumerate(b["position_names"], 1):
         c = pos.get(p["position_id"], {})
         near = set(_list(c.get("source_ids")))
-        says = lambda a: [t for _, t in sorted(m.own(a), key=lambda x: x[0] not in near)][:SAYS]
+        mine = [s for s in m.statements() if s["id"] in set(c.get("statement_ids") or ())]  # Aussagen, auf denen die Zuordnung beruht
+
+        def says(a):
+            if mine:
+                return [{"id": s["id"], "date": dates.get(s["source_id"]), "text": s["position"] + (f' ("{s["quote"]}")' if s["quote"] else "")} for s in mine if m.speaker(s) == a]
+            own = dict.fromkeys(t for _, t in sorted(m.own(a), key=lambda x: x[0] not in near))  # Listen des Dossiers kennen keine Kennungen
+            return [{"id": f"t{n}", "date": None, "text": t} for n, t in enumerate(list(own)[:SAYS], 1)]
+
         out.append({"id": f"p{i}", "short_name": p["short_name"],
                     "holders": [{"id": a, "name": m.names[a], "role": m.actors[a].get("role") or "", "says": says(a)}
                                 for a in dict.fromkeys(x for t in TIERS for x in _list(c.get(t))) if a in m.names]})
@@ -37,33 +45,51 @@ def table(b, m):
 
 
 async def check(call, b, m):
-    """-> Protokoll. Schreibt in `b` je Position `not_holders`: Kennungen, die nicht unter ihr stehen sollen."""
+    """-> Protokoll. Schreibt in `b` je Position `not_holders`: Kennungen, die nicht unter ihr stehen sollen.
+
+    Eine Zeile mit `line` nennt eine Aussage, die den Namen der Position nicht trägt, obwohl ihr Sprecher bleibt. Ihre Quelle zählt nicht.
+    """
     rows, log = table(b, m), []
     todo = [{**r, "holders": [h for h in r["holders"] if h["says"]]} for r in rows if not b["position_names"][int(r["id"][1:]) - 1].get("hidden")]
     todo = [r for r in todo if r["holders"]]
-    want = {r["id"]: {h["id"] for h in r["holders"]} for r in todo}
+    want = {r["id"]: {h["id"]: {s["id"] for s in h["says"]} for h in r["holders"]} for r in todo}
 
-    def rules(x):
-        got = {p["id"]: [h["id"] for h in p["holders"]] for p in x["positions"]}
-        return [f"{k}: list each of its holders once" for k, ids in want.items() if sorted(got.get(k, [])) != sorted(ids)]
+    def rules(g):
+        def check(x):
+            got = {p["id"]: [h["id"] for h in p["holders"]] for p in x["positions"]}
+            bad = [f"{r['id']}: list each of its holders once" for r in g if sorted(got.get(r["id"], [])) != sorted(want[r["id"]])]
+            for p in x["positions"]:
+                for h in p["holders"]:
+                    if lost := set(h["lines"]) - want.get(p["id"], {}).get(h["id"], set()):
+                        bad.append(f"{p['id']} {h['id']}: {sorted(lost)} are not lines of this holder")
+                    if h["holds"] != bool(h["lines"]):
+                        bad.append(f"{p['id']} {h['id']}: holds is true exactly when lines is not empty")
+            return bad
+        return check
 
     out = {}
     if todo:
-        x, _ = await call.ask("holder_check", {"positions": todo}, rules, tag=m.id)
-        out = {(p["id"], h["id"]): h for p in x["positions"] for h in p["holders"] if h["id"] in want.get(p["id"], ())}
+        parts = [todo[i:i + CHUNK] for i in range(0, len(todo), CHUNK)]
+        for x, _ in await asyncio.gather(*(call.ask("holder_check", {"title": (m.tp.get("metadata") or {}).get("title") or "", "positions": g}, rules(g), tag=f"{m.id} {g[0]['id']}") for g in parts)):
+            out |= {(p["id"], h["id"]): h for p in x["positions"] for h in p["holders"] if h["id"] in want.get(p["id"], ())}
     b["holders"] = {}
     for r, p in zip(rows, b["position_names"]):
         p["not_holders"] = []
         for h in r["holders"]:
             v = out.get((r["id"], h["id"]))
+            lines = {s["id"] for s in h["says"]}
+            kept = lines & set(v["lines"]) if v else set()
+            holds = bool(v and v["holds"] and kept and (v["in_group"] or OTHERS.search(r["short_name"])))
             spelled = LATIN.search(h["name"]) or v and v["latin"] and LATIN.search(v["latin"]) and not OTHER.search(v["latin"])
             # "Brazil, China and others" schließt niemanden aus.
-            if v and v["holds"] and (v["in_group"] or OTHERS.search(r["short_name"])) and spelled:
+            if holds and spelled:
+                log += [{"position": r["short_name"], "position_id": p["position_id"], "id": h["id"], "name": h["name"], "holds": True, "line": s["id"], "why": s["text"][:300]}
+                        for s in h["says"] if s["id"] not in kept]
                 if not LATIN.search(h["name"]):  # Die Seite nennt den Namen in lateinischer Schrift.
                     b["holders"][h["id"]] = {"name": v["latin"].strip(), "role": h["role"] if LATIN.search(h["role"]) else ""}
                 continue
             p["not_holders"].append(h["id"])
-            log.append({"position": r["short_name"], "name": h["name"], "why": v["why"] if v else "no statement of their own in the material, or a name in another script without a known spelling"})
+            log.append({"position": r["short_name"], "position_id": p["position_id"], "id": h["id"], "name": h["name"], "holds": holds, "why": v["why"] if v else "no statement of their own in the material, or a name in another script without a known spelling"})
     return log
 
 
@@ -74,6 +100,8 @@ async def day_run(call, packages, briefs, date):
             continue
         b = json.loads(f.read_text("utf-8"))
         m, before = material.load(packages / date, f.stem), {x["index"]: x["short_name"] for x in b["missing_names"]}
+        if "perspectives" in b:
+            m.adopt(b["perspectives"])
         out[f.stem] = {"holders": await check(call, b, m), "missing": await missing.check(call, b, m)}
         dump(f, b)
         g = f.with_suffix(".de.json")

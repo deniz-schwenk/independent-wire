@@ -1,0 +1,198 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-25-003",
+ "facts": [
+  {
+   "statement": "At least three Iranian nationals were killed in a strike on a vehicle in Iraq's Dhi Qar province.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-005",
+    "src-006"
+   ]
+  },
+  {
+   "statement": "An unnamed senior Iranian intelligence official said Iran's 11-point conditions for negotiations will increase with US escalation.",
+   "stated_by": "Unnamed senior Iranian intelligence official",
+   "source_ids": [
+    "src-007",
+    "src-011"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Did oil tankers strike sea mines in or near the Strait of Hormuz?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, tankers struck sea mines and caught fire",
+     "label": "Yes, tankers hit sea mines",
+     "value": null,
+     "unit": null,
+     "held_by": "Iran",
+     "source_ids": [
+      "src-009",
+      "src-016"
+     ]
+    },
+    {
+     "answer": "No, the mine reports are false",
+     "label": "No, the reports are false",
+     "value": null,
+     "unit": null,
+     "held_by": "US Treasury Secretary Scott Bessent",
+     "source_ids": [
+      "src-009",
+      "src-018"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Did Israel's new government call off a broad attack on Iran that Netanyahu had ordered prepared?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, he had ordered the army to prepare a broad attack, and the new government withdrew from it",
+     "label": "Yes, the attack was called off",
+     "value": null,
+     "unit": null,
+     "held_by": "Former Israeli PM Benjamin Netanyahu",
+     "source_ids": [
+      "src-002"
+     ]
+    },
+    {
+     "answer": "No, he rejects the claim that such an attack had been prepared and then called off",
+     "label": "No, he rejects the claim",
+     "value": null,
+     "unit": null,
+     "held_by": "Israeli PM Gadi Eisenkot",
+     "source_ids": [
+      "src-002"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Iraq announced it was sending a commission to Tehran to determine the causes of tanker attacks off its coast, implicitly pointing to Iran, RFI reports.",
+   "source_ids": [
+    "src-004"
+   ]
+  },
+  {
+   "text": "Iran's army says two more tankers struck sea mines east of the Strait of Hormuz; US Treasury Secretary Scott Bessent called the reports false.",
+   "source_ids": [
+    "src-009"
+   ]
+  },
+  {
+   "text": "Iran promised painful revenge after a strike attributed to the United States killed at least three Iranians in Iraq's Dhi Qar province.",
+   "source_ids": [
+    "src-004",
+    "src-006"
+   ]
+  },
+  {
+   "text": "An unnamed senior Iranian intelligence official said Iran's negotiating conditions will increase with US escalation.",
+   "source_ids": [
+    "src-007",
+    "src-011"
+   ]
+  }
+ ],
+ "headline": "Iraq sends commission to Tehran over tanker attacks",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Iraq: Iran implicated in tanker attacks"
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Iran: tankers hit sea mines"
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "IRGC: US drone vessels destroyed"
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "US: IRGC mine claims are lies"
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Israel: Iran behind attack near Oman"
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Attacks reported, no party named"
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Iran: a steadfast friend of Iraq"
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Iranian figures warn Iraq over US ties",
+   "text": "Iranian clerical and judicial figures warn of consequences for Iraqis who align with Washington. Analysts read the tanker strikes as a sign of Iranian displeasure with Iraq's disarmament efforts and say Tehran could lose smuggling routes, a launchpad and its veto over Baghdad."
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Iraq's PM: no place for armed groups"
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Al-Amiri: US seeks Iraqi civil war"
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Iran vows revenge for strike in Iraq"
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Trump: ready to strike, no rush"
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Iran: distrust US, raise conditions"
+  },
+  {
+   "position_id": "pc-014",
+   "short_name": "Eisenkot rejects Netanyahu strike claim"
+  },
+  {
+   "position_id": "pc-015",
+   "short_name": "Hormuz crisis reshapes energy shipping"
+  },
+  {
+   "position_id": "pc-016",
+   "short_name": "IMO: enforce maritime rules in Hormuz"
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Ordinary Iraqis and tanker crew members"
+  },
+  {
+   "index": 1,
+   "short_name": "Saudi, UAE, Kuwait and Oman governments"
+  },
+  {
+   "index": 2,
+   "short_name": "Tanker operators, insurers and seafarers"
+  },
+  {
+   "index": 3,
+   "short_name": "UN Security Council and legal bodies"
+  },
+  {
+   "index": 4,
+   "short_name": "Sunni, Kurdish and civil-society Iraqis"
+  }
+ ],
+ "not_missing": []
+}

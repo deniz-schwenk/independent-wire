@@ -1,0 +1,471 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-30-001",
+ "facts": [
+  {
+   "statement": "US-Streitkräfte haben am 28. Dezember eine Militäreinrichtung und eine Werft in Havanna angegriffen.",
+   "stated_by": "Präsident Donald Trump",
+   "source_ids": [
+    "src-007",
+    "src-013",
+    "src-029",
+    "src-035"
+   ]
+  },
+  {
+   "statement": "Kuba hat nach dem Angriff die diplomatischen Beziehungen zu den Vereinigten Staaten abgebrochen.",
+   "stated_by": null,
+   "source_ids": [
+    "src-004",
+    "src-013",
+    "src-029",
+    "src-045"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Verfügte Kuba über Angriffswaffen, um die Vereinigten Staaten anzugreifen?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Ja, Kuba hat heimlich Angriffsdrohnen und ein Raketenprogramm aufgebaut, die die USA bedrohen.",
+     "label": "Ja, heimliche Angriffsdrohnen und Raketen",
+     "value": null,
+     "unit": null,
+     "held_by": "US-Präsident Donald Trump",
+     "source_ids": [
+      "src-025",
+      "src-028"
+     ]
+    },
+    {
+     "answer": "Nein, Kuba hat weder Angriffswaffen gegen die USA erworben noch entwickelt.",
+     "label": "Keine Angriffswaffen, sagt Kuba",
+     "value": null,
+     "unit": null,
+     "held_by": "Kubas Präsident Miguel Díaz-Canel",
+     "source_ids": [
+      "src-013",
+      "src-035"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "US-Streitkräfte haben am 28. Dezember eine Militäreinrichtung und eine Werft in Havanna angegriffen; dabei wurde nach Angaben des kubanischen Präsidenten Díaz-Canel eine Person verletzt.",
+   "source_ids": [
+    "src-007",
+    "src-019"
+   ]
+  },
+  {
+   "text": "In einer Dringlichkeitssitzung des UN-Sicherheitsrats rechtfertigte US-Botschafter Mike Waltz den Angriff mit einer Bedrohung durch Angriffswaffen in der Nähe Floridas; Russland und China kritisierten den Angriff.",
+   "source_ids": [
+    "src-003",
+    "src-017"
+   ]
+  },
+  {
+   "text": "Kuba bestreitet, Angriffswaffen gegen die Vereinigten Staaten zu besitzen, und hat die diplomatischen Beziehungen zu Washington abgebrochen.",
+   "source_ids": [
+    "src-013",
+    "src-029"
+   ]
+  },
+  {
+   "text": "Behörden der USA und europäischer Staaten schränkten Flüge über Kuba ein, Fluggesellschaften stellten Flüge ein; für US-Fluglinien gaben die US-Behörden den größten Teil des Luftraums inzwischen wieder frei.",
+   "source_ids": [
+    "src-005",
+    "src-021",
+    "src-001"
+   ]
+  }
+ ],
+ "headline": "USA verteidigen Kuba-Angriffe vor der UNO, Fluglinien streichen Flüge über der Insel",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "US-Vertreter: Angriffe beseitigten kubanische Drohnenbedrohung",
+   "not_holders": [
+    "actor-040",
+    "actor-109"
+   ]
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Brasilien, China, Russland und andere: Angriff völkerrechtswidrig",
+   "not_holders": [
+    "actor-007",
+    "actor-049",
+    "actor-050",
+    "actor-062",
+    "actor-092",
+    "actor-105",
+    "actor-112",
+    "actor-064",
+    "actor-084",
+    "actor-087",
+    "actor-088",
+    "actor-089",
+    "actor-151",
+    "actor-165",
+    "actor-167"
+   ]
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Kuba: keine Angriffswaffen, will Souveränität verteidigen",
+   "not_holders": [
+    "actor-042",
+    "actor-094"
+   ]
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Großbritannien, EU-Staaten: keine Beweise gesehen, für Zurückhaltung",
+   "not_holders": [
+    "actor-067",
+    "actor-068",
+    "actor-069",
+    "actor-107",
+    "actor-133",
+    "actor-166"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Kubanische Exilanten, Verbündete: Angriff ein Schritt zum Regimewechsel",
+   "not_holders": [
+    "actor-020",
+    "actor-058",
+    "actor-059",
+    "actor-135",
+    "actor-137",
+    "actor-156"
+   ]
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "US-Abgeordnete: Angriff ohne Genehmigung des Kongresses",
+   "not_holders": [
+    "actor-014",
+    "actor-015",
+    "actor-110",
+    "actor-126",
+    "actor-127",
+    "actor-128",
+    "actor-136",
+    "actor-118"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Luftraumsperrungen stören Flüge und Karibikreisen",
+   "not_holders": [
+    "actor-144"
+   ]
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "UN- und Hilfsvertreter: Embargo schadet, Angriff riskiert mehr Schaden",
+   "not_holders": [
+    "actor-027",
+    "actor-045",
+    "actor-046",
+    "actor-029",
+    "actor-037",
+    "actor-157"
+   ]
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "Analysten: Erzwungener Regimewechsel in Kuba stößt auf Hindernisse",
+   "not_holders": [
+    "actor-019",
+    "actor-018"
+   ]
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Analysten: Kubanische Drohnenbedrohung war ein fabrizierter Vorwand",
+   "not_holders": [
+    "actor-036",
+    "actor-065",
+    "actor-116",
+    "actor-117"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Analysten: Kuba-Angriff erhöht Druck auf Venezuela",
+   "not_holders": [
+    "actor-146",
+    "actor-152"
+   ]
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Attal: Europas Verurteilungen haben kein wirkliches Gewicht",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-013",
+   "short_name": "Aaj Tak: Angriff weckt Gespenst eines größeren Krieges",
+   "not_holders": []
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 1,
+   "short_name": "Kubas Revolutionäre Streitkräfte"
+  },
+  {
+   "index": 2,
+   "short_name": "Unabhängige kubanische Dissidenten auf der Insel"
+  },
+  {
+   "index": 3,
+   "short_name": "Humanitäre Organisationen wie IKRK und WFP"
+  },
+  {
+   "index": 4,
+   "short_name": "Finanz-, Versicherungs- und Schifffahrtsbranche"
+  }
+ ],
+ "not_missing": [
+  0
+ ],
+ "holders": {
+  "actor-006": {
+   "name": "Mike Waltz",
+   "role": "US-Botschafter bei den Vereinten Nationen"
+  },
+  "actor-017": {
+   "name": "Donald Trump",
+   "role": "US-Präsident"
+  },
+  "actor-018": {
+   "name": "Marco Rubio",
+   "role": "US-Außenminister"
+  },
+  "actor-039": {
+   "name": "Pete Hegseth",
+   "role": "US-Verteidigungsminister"
+  },
+  "actor-005": {
+   "name": "Sérgio França Danese",
+   "role": "Botschafter Brasiliens bei den Vereinten Nationen"
+  },
+  "actor-033": {
+   "name": "Fu Cong",
+   "role": "Botschafter Chinas bei den Vereinten Nationen"
+  },
+  "actor-048": {
+   "name": "Fatemeh Mohajerani",
+   "role": "Sprecherin der iranischen Regierung"
+  },
+  "actor-051": {
+   "name": "Sprecher des chinesischen Außenministeriums",
+   "role": "Sprecher des chinesischen Außenministeriums"
+  },
+  "actor-053": {
+   "name": "Südafrikanische Regierung",
+   "role": "Regierung Südafrikas"
+  },
+  "actor-055": {
+   "name": "Emmanuel Macron",
+   "role": "Präsident Frankreichs"
+  },
+  "actor-002": {
+   "name": "Präsident Kubas",
+   "role": "Präsident Kubas"
+  },
+  "actor-041": {
+   "name": "Bruno Rodriguez",
+   "role": "Außenminister Kubas"
+  },
+  "actor-043": {
+   "name": "Carlos Fernández de Cossio",
+   "role": "stellvertretender Außenminister Kubas"
+  },
+  "actor-061": {
+   "name": "Ernesto Soberón Guzmán",
+   "role": "Vertreter Kubas bei den Vereinten Nationen"
+  },
+  "actor-008": {
+   "name": "Kubanische Regierung",
+   "role": "Regierung Kubas"
+  },
+  "actor-150": {
+   "name": "Jorge Mayo Fernández",
+   "role": "Botschafter Kubas in Venezuela"
+  },
+  "actor-054": {
+   "name": "Bundesregierung",
+   "role": "Bundesregierung"
+  },
+  "actor-056": {
+   "name": "Sprecher der britischen Regierung",
+   "role": "Sprecher der britischen Regierung"
+  },
+  "actor-057": {
+   "name": "Antonio Tajani",
+   "role": "Außenminister Italiens"
+  },
+  "actor-063": {
+   "name": "Sarah MacIntosh",
+   "role": "britische Botschafterin bei den Vereinten Nationen"
+  },
+  "actor-071": {
+   "name": "Ed Miliband",
+   "role": "britischer Außenminister"
+  },
+  "actor-073": {
+   "name": "Tom Berendsen",
+   "role": "niederländischer Außenminister"
+  },
+  "actor-060": {
+   "name": "Abelardo de la Espriella",
+   "role": "Präsident Kolumbiens"
+  },
+  "actor-148": {
+   "name": "María Corina Machado",
+   "role": "venezolanische Oppositionsführerin"
+  },
+  "actor-153": {
+   "name": "Yaxys Cires",
+   "role": "Strategiedirektor, Kubanisches Menschenrechtsobservatorium (OCDH)"
+  },
+  "actor-154": {
+   "name": "Guillermo Ponce Morales",
+   "role": "Präsident der Vereinigung kubanischer Ärzte in Spanien (AMCubE)"
+  },
+  "actor-155": {
+   "name": "Amelia Calzadilla",
+   "role": "Oppositionspolitikerin, Präsidentin des Partido Liberal Clásico Cubano"
+  },
+  "actor-016": {
+   "name": "John Curtis",
+   "role": "US-Senator für Utah"
+  },
+  "actor-044": {
+   "name": "Pramila Jayapal",
+   "role": "demokratische US-Abgeordnete"
+  },
+  "actor-111": {
+   "name": "Chuck Schumer",
+   "role": "künftiger demokratischer Mehrheitsführer im Senat"
+  },
+  "actor-066": {
+   "name": "18 demokratische Senatoren",
+   "role": "US-Senatoren"
+  },
+  "actor-141": {
+   "name": "Pedro Mora",
+   "role": "in Miami lebender Kubaner auf Familienbesuch"
+  },
+  "actor-142": {
+   "name": "Raidel Temeres",
+   "role": "kubanisch-amerikanischer Reisender aus Houston"
+  },
+  "actor-143": {
+   "name": "Sylvia Apagaba",
+   "role": "Medizinstudentin aus Gabun"
+  },
+  "actor-145": {
+   "name": "Edmund Bartlett",
+   "role": "Tourismusminister Jamaikas"
+  },
+  "actor-161": {
+   "name": "Flugsicherung Piarco (Antillen)",
+   "role": "Flugsicherung für die östlichen Antillen, vom Flughafen Piarco aus"
+  },
+  "actor-164": {
+   "name": "Kim Yong-seok",
+   "role": "Geschäftsführer der Busan Blue Travel Agency"
+  },
+  "actor-022": {
+   "name": "Alena Douhan",
+   "role": "UN-Sonderberichterstatterin zu einseitigen Zwangsmaßnahmen"
+  },
+  "actor-158": {
+   "name": "Pablo Ruiz Hiebra",
+   "role": "UN-Residentenkoordinator in Kuba"
+  },
+  "actor-159": {
+   "name": "Valerio Granello",
+   "role": "Ländervertreter von CARE International in Kuba"
+  },
+  "actor-029": {
+   "name": "Sebastián Arcos",
+   "role": "Forscher am Kuba-Institut der Florida International University"
+  },
+  "actor-034": {
+   "name": "Amalendu Misra",
+   "role": "Professor für Internationale Politik an der Lancaster University"
+  },
+  "actor-140": {
+   "name": "Dan Grazier",
+   "role": "ehemaliger Panzerkommandant der US-Marines"
+  },
+  "actor-038": {
+   "name": "Center for Strategic and International Studies",
+   "role": "Denkfabrik-Analysten"
+  },
+  "actor-035": {
+   "name": "Bert Hoffmann",
+   "role": "Lateinamerika-Forscher am GIGA-Institut in Hamburg"
+  },
+  "actor-106": {
+   "name": "Peter Birle",
+   "role": "Direktor des Ibero-Amerikanischen Instituts in Berlin"
+  },
+  "actor-147": {
+   "name": "Benigno Alarcón",
+   "role": "venezolanischer Politikanalyst"
+  },
+  "actor-074": {
+   "name": "Gabriel Attal",
+   "role": "französischer zentristischer Präsidentschaftskandidat"
+  },
+  "actor-009": {
+   "name": "António Guterres",
+   "role": "UN-Generalsekretär"
+  },
+  "actor-027": {
+   "name": "Bündnis afrikanischer Aktivisten, Intellektueller, Gewerkschafter und Organisationen",
+   "role": "56 Unterzeichner aus Afrika"
+  },
+  "actor-121": {
+   "name": "Mehr als 100 Völkerrechtler aus den USA",
+   "role": "Unterzeichner einer gemeinsamen Erklärung"
+  },
+  "actor-122": {
+   "name": "Tom Dannenbaum",
+   "role": "Völkerrechtler in den USA, Mitunterzeichner"
+  },
+  "actor-129": {
+   "name": "Ben Saul",
+   "role": "UN-Sonderberichterstatter für Menschenrechte und Terrorismusbekämpfung"
+  },
+  "actor-130": {
+   "name": "William Schabas",
+   "role": "Professor für Völkerrecht, Middlesex University London"
+  },
+  "actor-075": {
+   "name": "Marine Le Pen",
+   "role": "französische Präsidentschaftskandidatin"
+  },
+  "actor-076": {
+   "name": "Jean-Luc Mélenchon",
+   "role": "französischer Präsidentschaftskandidat"
+  },
+  "actor-091": {
+   "name": "Enrico Letta",
+   "role": "ehemaliger Ministerpräsident Italiens"
+  }
+ }
+}

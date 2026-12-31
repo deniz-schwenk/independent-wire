@@ -6,9 +6,12 @@ import json
 import re
 import unicodedata
 
+from .. import model
 from ..model import _list, _speaking, refuted
 
 FULLTEXT_LIMIT = 20_000
+# Wörter in Namen und Rollen, die niemanden unterscheiden
+COMMON = {w[:5] for w in "government minister ministry president foreign state states spokesperson spokesman official officials office department defence defense prime leader chief former member party national international united".split()}
 
 
 def norm(s):
@@ -72,6 +75,11 @@ def snippets(day, tp):
     return out
 
 
+def trim(b):
+    """Frühere Kurzfassungen ohne die abgeschalteten Listen."""
+    return b if model.LISTS else {**b, "position_names": [], "missing_names": []}
+
+
 class Material:
     """Alles, was Kurzfassung und Prüfschritt über ein Dossier wissen dürfen."""
 
@@ -95,12 +103,44 @@ class Material:
         self.names = {a["id"]: a["name"] for a in actors}
         self.actors = {a["id"]: a for a in actors}
         self.speakers = [{"id": a["id"], "name": a["name"], "role": a.get("role") or "", "group": a.get("type") or ""} for a in actors if a["id"] in speaking]
-        self.missing = [(i, m) for i, m in enumerate(_list(persp.get("missing_positions"))) if not refuted(m, actors, speaking)]
+        self._refuted = lambda x: refuted(x, actors, speaking)
+        self.missing, self._who = [], None
+        self.adopt(persp if model.LISTS else {})
         self.previous_headline = previous_headline
         self._hay, self._stm, self._counts = {}, None, None
         # Medien, die nicht selbst als Sprecher auftreten. Human Rights Watch etwa ist beides.
         own = {s["actor"].casefold() for s in self.statements() if s["speaks"]} | {s["name"].casefold() for s in self.speakers}
         self.papers = {o.casefold() for o in self.outlet.values()} - own
+
+    def adopt(self, persp):
+        """Diese Positionen und fehlenden Stimmen gelten. Was die Akteursliste widerlegt, zählt nicht als fehlend."""
+        self.positions = _list(persp.get("position_clusters"))
+        self.missing = [(i, x) for i, x in enumerate(_list(persp.get("missing_positions"))) if not self._refuted(x)]
+
+    def speaker(self, s):
+        """Kennung des Akteurs, von dem eine Aussage stammt, oder None. Dieselbe Person steht in den Artikeln unter vielen Namen.
+
+        Eine gemeinsame Erklärung steht bei jedem Unterzeichner mit demselben Wortlaut. Dann entscheidet der Name, danach
+        gemeinsame Wörter in Name und Rolle. Bleiben mehrere gleich gut, gilt keiner: lieber ohne Namen als unter einem falschen.
+        """
+        if self._who is None:
+            self._who, self._names = {}, {n.casefold(): i for i, n in self.names.items()}
+            for a in self.actors.values():
+                for q in _list(a.get("quotes")):
+                    if q.get("position"):
+                        self._who.setdefault((q.get("source_id"), q["position"]), {})[a["id"]] = a
+        same, name = self._who.get((s["source_id"], s["position"]), {}), self._names.get(s["actor"].casefold())
+        if name and (name in same or not same):
+            return name
+        if len(same) < 2:
+            return next(iter(same), None)
+        stem = lambda *t: {w[:5] for w in re.findall(r"\w+", " ".join(x or "" for x in t).casefold()) if len(w) > 3} - COMMON
+        for want, have in ((stem(s["actor"]), lambda a: stem(a["name"])), (stem(s["actor"], s["role"]), lambda a: stem(a["name"], a.get("role")))):
+            score = {k: len(want & have(a)) for k, a in same.items()}
+            best = [k for k, n in score.items() if n and n == max(score.values())]
+            if len(best) == 1:
+                return best[0]
+        return name
 
     def statements(self, sid=None):
         """Alle Aussagen mit fester Kennung (q1, q2, …), oder die einer Quelle."""
@@ -158,7 +198,7 @@ class Material:
             "title": m.get("title") or "", "selection_reason": m.get("selection_reason") or "",
             "sources": [{"id": s["id"], "outlet": self.outlet[s["id"]], "country": s.get("country"), "language": s.get("language"),
                          "date": s.get("estimated_date"), "read": self.read[s["id"]], "title": s.get("title"), "summary": s.get("summary")} for s in self.sources],
-            "statements": self.statements(),
+            "statements": [{k: v for k, v in s.items() if k not in ("type", "own_words") and v not in (None, "")} for s in self.statements()],
             "counts": self.counts(),
             "positions": [{"id": c.get("id"), "label": c.get("position_label"), "summary": c.get("position_summary"),
                            "actors": [self.names[a] for t in ("stated", "reported") for a in _list(c.get(t)) if a in self.names],

@@ -1,0 +1,460 @@
+{
+ "schema": "brief-1",
+ "id": "tp-2026-12-31-003",
+ "facts": [
+  {
+   "statement": "Zelensky said Russia fired more than 50 missiles and about 350 drones at Ukrainian energy, heating and water infrastructure hours before the New Year ceasefire.",
+   "stated_by": "Volodymyr Zelenskyy",
+   "source_ids": [
+    "src-002",
+    "src-006",
+    "src-011",
+    "src-018",
+    "src-033"
+   ]
+  },
+  {
+   "statement": "The Russian Defense Ministry announced a 48-hour New Year ceasefire from 00:01 Moscow time on 31 December to 00:01 on 2 January 2027.",
+   "stated_by": "Russian Defense Ministry",
+   "source_ids": [
+    "src-003",
+    "src-005",
+    "src-009"
+   ]
+  },
+  {
+   "statement": "Russian attacks killed at least one person in the Kyiv region and injured several people in the capital, Ukrainian officials reported.",
+   "stated_by": "Ukrainian officials",
+   "source_ids": [
+    "src-001",
+    "src-002",
+    "src-006",
+    "src-007",
+    "src-016",
+    "src-023"
+   ]
+  }
+ ],
+ "disputes": [
+  {
+   "question": "Does President Putin want to end the war in Ukraine?",
+   "kind": "assessment",
+   "answers": [
+    {
+     "answer": "Trump's strong feeling that Putin would like to end the war and see peace",
+     "label": "Trump feels Putin wants peace",
+     "value": null,
+     "unit": null,
+     "held_by": "US President Donald Trump",
+     "source_ids": [
+      "src-002",
+      "src-004",
+      "src-011",
+      "src-020",
+      "src-029",
+      "src-031",
+      "src-032",
+      "src-033",
+      "src-034"
+     ]
+    },
+    {
+     "answer": "No, he wants only to inflict pain on Ukrainians",
+     "label": "No, Putin wants pain, not peace",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainian President Volodymyr Zelenskyy",
+     "source_ids": [
+      "src-004",
+      "src-020",
+      "src-029",
+      "src-044"
+     ]
+    }
+   ]
+  },
+  {
+   "question": "Did Russian forces observe the Christmas truce?",
+   "kind": "account",
+   "answers": [
+    {
+     "answer": "Yes, Russian forces observed it and recorded 5,924 Ukrainian violations",
+     "label": "Yes, Russia observed the truce",
+     "value": null,
+     "unit": null,
+     "held_by": "Russian Defense Ministry",
+     "source_ids": [
+      "src-002",
+      "src-009"
+     ]
+    },
+    {
+     "answer": "No, Ukraine's military recorded 7,383 Russian violations of the truce",
+     "label": "No, 7,383 Russian violations",
+     "value": null,
+     "unit": null,
+     "held_by": "Ukrainian Armed Forces",
+     "source_ids": [
+      "src-002"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "text": "Zelensky said Russia fired over 50 missiles and about 350 drones at Ukrainian energy, heating and water infrastructure hours before a 48-hour New Year truce took effect.",
+   "source_ids": [
+    "src-002",
+    "src-011",
+    "src-018",
+    "src-033"
+   ]
+  },
+  {
+   "text": "Zelensky said over 420,000 households lost power, and the head of Kryvyi Rih's defense council said a blackout trapped 223 miners in Kryvyi Rih before they were rescued.",
+   "source_ids": [
+    "src-016",
+    "src-002",
+    "src-011",
+    "src-022"
+   ]
+  },
+  {
+   "text": "A Ukrainian drone strike on Lgov in Russia's Kursk region killed at least 18 people, the regional governor said.",
+   "source_ids": [
+    "src-002",
+    "src-011",
+    "src-027"
+   ]
+  },
+  {
+   "text": "Trump said Putin would like to end the war; Zelensky rejected that, saying Putin wants only to inflict pain.",
+   "source_ids": [
+    "src-002",
+    "src-004",
+    "src-029"
+   ]
+  }
+ ],
+ "headline": "Zelensky: Russia fires 50+ missiles at Ukraine hours before New Year truce",
+ "position_names": [
+  {
+   "position_id": "pc-001",
+   "short_name": "Zelenskyy: Russia strikes energy, heating, water",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-002",
+   "short_name": "Kryvyi Rih blackout trapped miners, all rescued",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-003",
+   "short_name": "Trump: Putin wants to end the war and see peace",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-004",
+   "short_name": "Zelenskyy: Putin seeks suffering, not peace",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-005",
+   "short_name": "Russian MoD: strikes hit military, energy targets",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-006",
+   "short_name": "Russia: observes truce, answers Kyiv’s violations",
+   "not_holders": [
+    "actor-021"
+   ]
+  },
+  {
+   "position_id": "pc-007",
+   "short_name": "Ukraine: Russia broke the holiday truces",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-008",
+   "short_name": "Russia: Ukraine’s Lgov strike was terror",
+   "not_holders": [
+    "actor-021"
+   ]
+  },
+  {
+   "position_id": "pc-009",
+   "short_name": "Russia: no permanent truce before a settlement",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-010",
+   "short_name": "EU leaders and US command: monitor the truce",
+   "not_holders": []
+  },
+  {
+   "position_id": "pc-011",
+   "short_name": "Analysts: pre-truce strikes wear down Ukraine",
+   "not_holders": [
+    "actor-109"
+   ]
+  },
+  {
+   "position_id": "pc-012",
+   "short_name": "Sides agree phased POW exchange, 2,200 per side",
+   "not_holders": [
+    "actor-013",
+    "actor-002"
+   ]
+  }
+ ],
+ "missing_names": [
+  {
+   "index": 0,
+   "short_name": "Miners trapped in Kryvyi Rih"
+  },
+  {
+   "index": 1,
+   "short_name": "Lgov grocery-store strike survivors"
+  },
+  {
+   "index": 2,
+   "short_name": "Non-US independent monitors"
+  },
+  {
+   "index": 3,
+   "short_name": "Front-line troops on both sides"
+  },
+  {
+   "index": 4,
+   "short_name": "Released POWs and their families"
+  },
+  {
+   "index": 5,
+   "short_name": "UAE officials mediating talks and swaps"
+  }
+ ],
+ "not_missing": [],
+ "perspectives": {
+  "position_clusters": [
+   {
+    "id": "pc-001",
+    "position_label": "Zelenskyy says Russia launched a massive missile and drone attack on Ukraine's energy, heating and water infrastructure ahead of the truce.",
+    "source_ids": [
+     "src-002",
+     "src-004",
+     "src-006",
+     "src-011",
+     "src-017",
+     "src-018",
+     "src-021",
+     "src-022",
+     "src-023",
+     "src-024",
+     "src-031",
+     "src-033",
+     "src-034",
+     "src-035",
+     "src-043"
+    ],
+    "stated": [
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-002",
+    "position_label": "A strike-caused blackout in the Kryvyi Rih area trapped hundreds of miners underground; rescuers brought all of them to the surface.",
+    "source_ids": [
+     "src-002",
+     "src-008",
+     "src-011",
+     "src-014",
+     "src-016",
+     "src-017",
+     "src-021",
+     "src-024",
+     "src-038"
+    ],
+    "stated": [
+     "actor-009",
+     "actor-029"
+    ]
+   },
+   {
+    "id": "pc-003",
+    "position_label": "Trump says he gets the strong feeling that Putin wants to end the war and see peace, and that European leaders also want peace.",
+    "source_ids": [
+     "src-002",
+     "src-004",
+     "src-011",
+     "src-015",
+     "src-020",
+     "src-021",
+     "src-029",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-034"
+    ],
+    "stated": [
+     "actor-013"
+    ]
+   },
+   {
+    "id": "pc-004",
+    "position_label": "Zelenskyy rejects Trump's suggestion that Putin wants peace, saying Putin wants only to inflict pain, enjoys destruction and denies real de-escalation.",
+    "source_ids": [
+     "src-004",
+     "src-014",
+     "src-016",
+     "src-020",
+     "src-029",
+     "src-032",
+     "src-044"
+    ],
+    "stated": [
+     "actor-006"
+    ]
+   },
+   {
+    "id": "pc-005",
+    "position_label": "Russia's Defence Ministry says its massive strikes targeted Ukrainian military-industrial and energy facilities, including a cargo ship in the Black Sea.",
+    "source_ids": [
+     "src-002",
+     "src-021"
+    ],
+    "stated": [
+     "actor-002"
+    ]
+   },
+   {
+    "id": "pc-006",
+    "position_label": "Russia says its troops will observe the 48-hour New Year ceasefire but will respond appropriately to Ukrainian violations, and accuses Kyiv of 5,924 breaches of the Christmas truce.",
+    "source_ids": [
+     "src-002",
+     "src-003",
+     "src-005",
+     "src-009",
+     "src-010",
+     "src-021"
+    ],
+    "stated": [
+     "actor-002",
+     "actor-021"
+    ]
+   },
+   {
+    "id": "pc-007",
+    "position_label": "Ukraine's military and government say Russia violated the holiday truces, recording thousands of attacks during the Christmas ceasefire and continued front-line strikes.",
+    "source_ids": [
+     "src-002",
+     "src-005",
+     "src-035",
+     "src-046"
+    ],
+    "stated": [
+     "actor-003",
+     "actor-022",
+     "actor-066"
+    ]
+   },
+   {
+    "id": "pc-008",
+    "position_label": "Russian officials say a Ukrainian strike on a grocery store and police station in Lgov killed civilians and was an unjustified act of terror.",
+    "source_ids": [
+     "src-019",
+     "src-039"
+    ],
+    "stated": [
+     "actor-010",
+     "actor-021",
+     "actor-011"
+    ]
+   },
+   {
+    "id": "pc-009",
+    "position_label": "Russia rejects a permanent or longer ceasefire, saying it would let Ukraine regroup, and says its army will keep fighting until a comprehensive settlement is reached.",
+    "source_ids": [
+     "src-002",
+     "src-011",
+     "src-022",
+     "src-046"
+    ],
+    "stated": [
+     "actor-012",
+     "actor-036",
+     "actor-025"
+    ]
+   },
+   {
+    "id": "pc-010",
+    "position_label": "EU leaders welcome the holiday ceasefires and call for a full monitored truce through 8 January, while US European Command facilitates a monitoring mechanism.",
+    "source_ids": [
+     "src-002",
+     "src-041",
+     "src-046"
+    ],
+    "stated": [
+     "actor-004",
+     "actor-103"
+    ]
+   },
+   {
+    "id": "pc-011",
+    "position_label": "Analysts say Russia times strikes around short ceasefires to deny Ukrainians holiday relief, wear down public resolve and gain last-minute ground.",
+    "source_ids": [
+     "src-025"
+    ],
+    "stated": [
+     "actor-088",
+     "actor-109"
+    ]
+   },
+   {
+    "id": "pc-012",
+    "position_label": "Ukraine, Russia and the US announce a phased prisoner exchange: 700 each before New Year and another 500 each around 7 January, bringing the total to 2,200 per side.",
+    "source_ids": [
+     "src-002",
+     "src-031",
+     "src-032",
+     "src-033",
+     "src-047"
+    ],
+    "stated": [
+     "actor-005",
+     "actor-013",
+     "actor-002"
+    ]
+   }
+  ],
+  "missing_positions": [
+   {
+    "type": "affected_community",
+    "description": "Miners trapped in Kryvyi Rih. They were underground when the blackout cut mine power and could describe the rescue, conditions and risks officials only summarized."
+   },
+   {
+    "type": "affected_community",
+    "description": "Lgov grocery-store strike survivors. They were in the crowded store or police station during the strike and could describe what happened, who was hit and how local people see the attack."
+   },
+   {
+    "type": "international_org",
+    "description": "Independent ceasefire monitors. They could verify which side violated the truce and whether strikes hit military or civilian infrastructure, claims now resting on the parties."
+   },
+   {
+    "type": "military",
+    "description": "Front-line troops on both sides. They are ordered to hold or respond to ceasefire violations and could say whether firing actually stops away from official statements."
+   },
+   {
+    "type": "affected_community",
+    "description": "Released POWs and their families. They experienced the exchange and could describe prisoners' conditions, treatment and whether the announced phases were carried out."
+   },
+   {
+    "type": "government",
+    "description": "UAE officials mediating talks and swaps. They hosted or mediated the exchanges and talks and could confirm arrangements, schedules and what both sides privately agreed."
+   }
+  ]
+ },
+ "holders": {},
+ "missing_checked": true
+}
