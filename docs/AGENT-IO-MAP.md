@@ -32,6 +32,7 @@ Sources of truth: `src/runner/stage_lists.py` (stage order), `scripts/run.py` (a
 - **Channel A** is OpenRouter pinned to the vendor's own endpoint: `DEEPSEEK_NATIVE_ROUTING = {"order": ["deepseek"], "allow_fallbacks": false}`.
 - **Channel C** is `api.deepseek.com` direct (`provider="deepseek_direct"`) on the vendor's undated alias `deepseek-v4-flash`.
 - **Z.AI pin** is `{"order": ["z-ai"], "allow_fallbacks": false}`.
+- **Second attempt of the GLM-5.3-flash legs** (`qa_analyze`, `hydration_aggregator_phase2`, perspective verify): the same call once more on `GLM_5_3_FLASH_SECOND_FP8_ROUTING` (`order ["streamlake/fp8", "baseten/fp8", "parasail/fp8"]`, `allow_fallbacks: false`), then DeepSeek V4 Pro. An unverified perspective draft ships only after all three verify attempts failed.
 - **GLM-5.4 fp8 pins** (editor, writer, bias judge, each its own constant) are `order ["pearl-research/fp8", "wafer/fp8", "parasail/fp8", "venice/fp8"]` (since 2026-12-30), `allow_fallbacks: false`, `quantizations: ["fp8"]`. The perspective draft uses the first two of them; its second attempt uses `["parasail/fp8", "venice/fp8", "z-ai/fp8"]`, so the two share no host.
 - `top_p` has no Agent parameter; it is sent via `extra_body_override={"top_p": 0.95}`.
 

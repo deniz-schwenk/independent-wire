@@ -124,13 +124,17 @@ MODEL_MAP: dict[str, tuple[str, Any]] = {
     "perspective": (GLM_FLAGSHIP, None),       # high
     "perspective_repair": (GLM_FLAGSHIP, None),  # high
     "perspective_verify": (GLM_FLASH, None),   # high
+    "perspective_verify_repair": (GLM_FLASH, None),  # high
+    "perspective_verify_fallback": (DS_PRO, "high"),
     "perspective_fallback": (DS_PRO, "high"),
     "bias_judge": (GLM_FLAGSHIP, None),        # high
     "bias_judge_fallback": (DS_PRO, "high"),
     # GLM flash stages
     "qa_analyze": (GLM_FLASH, None),           # max
+    "qa_analyze_second": (GLM_FLASH, None),    # max
     "qa_analyze_fallback": (DS_PRO, "high"),
     "hydration_aggregator_phase2": (GLM_FLASH, None),  # max
+    "hydration_aggregator_phase2_second": (GLM_FLASH, None),  # max
     "hydration_aggregator_phase2_fallback": (DS_PRO, "high"),
     # Planner ladder: v4-pro -> glm-5.4 -> v4.1-flash
     "researcher_hydrated_plan": (DS_PRO, None),            # low

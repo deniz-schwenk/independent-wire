@@ -270,6 +270,15 @@ GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING = {
     "allow_fallbacks": False,
 }
 
+# Second attempt of every glm-5.3-flash stage: same weights and settings on
+# other hosts (2026-12-31, when one dossier failed three times at Z.AI). All
+# three serve fp8, json_object, temperature + top_p and >= 120000 output tokens.
+GLM_5_3_FLASH_SECOND_FP8_ROUTING = {
+    "order": ["streamlake/fp8", "baseten/fp8", "parasail/fp8"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp8"],
+}
+
 
 # --- Cross-family fallback pins (open-weight models only) --------------------
 # Owner rule, 2026-12-28: no Anthropic model anywhere in the pipeline — the
@@ -785,6 +794,28 @@ def create_agents() -> dict[str, Agent]:
                 output_schema=PERSPECTIVE_SCHEMA,
                 structured_output_mode="json_object",
             ),
+            verify_repair=Agent(
+                name="perspective_verify_repair",
+                model="z-ai/glm-5.3-flash",
+                system_prompt_path=str(agents_dir / "perspective_verify" / "SYSTEM.md"),
+                instructions_path=str(agents_dir / "perspective_verify" / "INSTRUCTIONS.md"),
+                tools=[],
+                temperature=1.0,
+                max_tokens=24000,
+                provider="openrouter",
+                provider_routing=GLM_5_3_FLASH_SECOND_FP8_ROUTING,
+                reasoning="high",
+                extra_body_override={"top_p": 0.95},
+                output_schema=PERSPECTIVE_SCHEMA,
+                structured_output_mode="json_object",
+            ),
+            # Last verify attempt before an unverified draft would ship.
+            verify_fallback=_deepseek_pro_fallback(
+                name="perspective_verify_fallback",
+                system_prompt_path=str(agents_dir / "perspective_verify" / "SYSTEM.md"),
+                instructions_path=str(agents_dir / "perspective_verify" / "INSTRUCTIONS.md"),
+                output_schema=PERSPECTIVE_SCHEMA,
+            ),
             # Safety net — the other model family. Its output is never verified (the
             # verify prompt exists to correct glm-5.3), see _deepseek_pro_fallback.
             fallback=_deepseek_pro_fallback(
@@ -869,6 +900,21 @@ def create_agents() -> dict[str, Agent]:
                 provider="openrouter",
                 reasoning="max",
                 provider_routing=GLM_5_3_FLASH_QA_ZAI_ROUTING,
+                output_schema=QA_ANALYZE_SCHEMA,
+                structured_output_mode="json_object",
+            ),
+            second=Agent(
+                name="qa_analyze_second",
+                model="z-ai/glm-5.3-flash",
+                system_prompt_path=str(agents_dir / "qa_analyze" / "SYSTEM.md"),
+                instructions_path=str(agents_dir / "qa_analyze" / "INSTRUCTIONS.md"),
+                tools=[],
+                temperature=1.0,
+                extra_body_override={"top_p": 0.95},
+                max_tokens=120000,
+                provider="openrouter",
+                reasoning="max",
+                provider_routing=GLM_5_3_FLASH_SECOND_FP8_ROUTING,
                 output_schema=QA_ANALYZE_SCHEMA,
                 structured_output_mode="json_object",
             ),
@@ -1262,6 +1308,21 @@ def create_agents_hydrated() -> dict[str, Agent]:
                 provider="openrouter",
                 reasoning="max",
                 provider_routing=GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING,
+                output_schema=HYDRATION_PHASE2_SCHEMA,
+                structured_output_mode="json_object",
+            ),
+            second=Agent(
+                name="hydration_aggregator_phase2_second",
+                model="z-ai/glm-5.3-flash",
+                system_prompt_path=str(agents_dir / "hydration_aggregator" / "PHASE2-SYSTEM.md"),
+                instructions_path=str(agents_dir / "hydration_aggregator" / "PHASE2-INSTRUCTIONS.md"),
+                tools=[],
+                temperature=1.0,
+                extra_body_override={"top_p": 0.95},
+                max_tokens=120000,
+                provider="openrouter",
+                reasoning="max",
+                provider_routing=GLM_5_3_FLASH_SECOND_FP8_ROUTING,
                 output_schema=HYDRATION_PHASE2_SCHEMA,
                 structured_output_mode="json_object",
             ),

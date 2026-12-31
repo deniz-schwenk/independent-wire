@@ -149,6 +149,7 @@ def test_the_dead_glm_pins_are_gone():
     dead = [n for n in vars(run) if n.startswith(("GLM_5_2_", "GLM_5_3_"))]
     assert sorted(dead) == [
         "GLM_5_3_FLASH_HYDRATION_P2_ZAI_ROUTING", "GLM_5_3_FLASH_QA_ZAI_ROUTING",
+        "GLM_5_3_FLASH_SECOND_FP8_ROUTING",
         "GLM_5_3_PERSPECTIVE_ZAI_ROUTING"]  # the three flash legs, still live
     # ...and the two that are still live are still live
     assert hasattr(run, "GLM_5_4_WRITER_FP8_ROUTING")

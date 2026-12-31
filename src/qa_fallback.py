@@ -136,8 +136,12 @@ class QaAnalyzeWithFallback:
         fallback: Agent,
         output_schema: dict,
         name: str = "qa_analyze",
+        second: Agent | None = None,
     ) -> None:
         self.primary = primary
+        # Same weights and settings on other hosts, tried once before the
+        # other model family.
+        self.second = second
         self.fallback = fallback
         self.output_schema = output_schema
         self.name = name
@@ -170,6 +174,8 @@ class QaAnalyzeWithFallback:
         # Keep the underlying agents' own accumulators from drifting across
         # topics; this wrapper does its own summation from each AgentResult.
         self.primary.reset_call_metrics()
+        if self.second is not None:
+            self.second.reset_call_metrics()
         self.fallback.reset_call_metrics()
 
     def _account(self, result: AgentResult) -> None:
@@ -185,26 +191,27 @@ class QaAnalyzeWithFallback:
         on the *fallback* is allowed to propagate — that is the loud terminal
         failure (the topic fails), not a silent success.
         """
-        failure_reason: str | None = None
-        result: AgentResult | None = None
-
-        try:
-            result = await self.primary.run(*args, **kwargs)
-        except AgentError as exc:
-            failure_reason = f"transport failure after retries ({exc})"
-
-        if result is not None:
+        failure_reason = ""
+        for agent in (self.primary, self.second):
+            if agent is None:
+                continue
+            if failure_reason:
+                logger.warning(
+                    "qa_analyze SECOND ATTEMPT: %s failed — %s. Same model on "
+                    "other hosts, exactly once.", agent.model, failure_reason,
+                )
+            try:
+                result = await agent.run(*args, **kwargs)
+            except AgentError as exc:
+                failure_reason = f"transport failure after retries ({exc})"
+                continue
             self._account(result)
-            if not qa_output_is_schema_valid(result.structured, self.output_schema):
-                failure_reason = "final output not schema-valid (truncation or malformed)"
-
-        if failure_reason is None:
-            # Primary served a valid result — the common path.
-            assert result is not None  # for type-checkers; guaranteed here
-            self.last_model_used = result.model or self.primary.model
-            self.last_provider_used = result.provider
-            self.last_qa_fallback_used = False
-            return result
+            if qa_output_is_schema_valid(result.structured, self.output_schema):
+                self.last_model_used = result.model or agent.model
+                self.last_provider_used = result.provider
+                self.last_qa_fallback_used = False
+                return result
+            failure_reason = "final output not schema-valid (truncation or malformed)"
 
         logger.warning(
             "qa_analyze FALLBACK: primary %s failed — %s. Making exactly one "

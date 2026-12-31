@@ -217,12 +217,18 @@ class PerspectiveDraftVerifyChain:
         output_schema: dict,
         name: str = "perspective",
         draft_repair: Agent | None = None,
+        verify_repair: Agent | None = None,
+        verify_fallback: Agent | None = None,
     ) -> None:
         self.draft = draft
         # Second attempt of the draft. Same weights on other hosts when wired;
         # ``None`` re-rolls the draft agent itself (schema failures only).
         self.draft_repair = draft_repair
         self.verify = verify
+        # Second verify attempt on other hosts (``None`` re-rolls `verify`), then
+        # the other model family, before an unverified draft may ship.
+        self.verify_repair = verify_repair
+        self.verify_fallback = verify_fallback
         self.fallback = fallback
         self.output_schema = output_schema
         self.name = name
@@ -265,7 +271,8 @@ class PerspectiveDraftVerifyChain:
         self.last_verify_skipped = False
         self.last_legs = []
         self.extra_log_fields = {}
-        for agent in (self.draft, self.draft_repair, self.verify, self.fallback):
+        for agent in (self.draft, self.draft_repair, self.verify,
+                      self.verify_repair, self.verify_fallback, self.fallback):
             if agent is not None:
                 agent.reset_call_metrics()
 
@@ -432,9 +439,12 @@ class PerspectiveDraftVerifyChain:
         verify_context["draft"] = draft_obj
 
         verify_failure: str | None = None
-        for attempt in (1, 2):        # one call + exactly one logged repair
+        verify_agents = [self.verify, self.verify_repair or self.verify]
+        if self.verify_fallback is not None:
+            verify_agents.append(self.verify_fallback)
+        for attempt, verify_agent in enumerate(verify_agents, 1):
             verify_result, verify_failure, _ = await self._attempt(
-                self.verify, VERIFY_MESSAGE, context=verify_context,
+                verify_agent, VERIFY_MESSAGE, context=verify_context,
                 leg="verify", attempt=attempt, **kwargs
             )
             if verify_failure is None:
@@ -454,7 +464,7 @@ class PerspectiveDraftVerifyChain:
                     "perspective_draft_provider": draft_result.provider or "unknown",
                     "perspective_draft_attempts": draft_attempts,
                     "perspective_verify_model": (
-                        verify_result.model or self.verify.model
+                        verify_result.model or verify_agent.model
                     ),
                     "perspective_verify_provider": (
                         verify_result.provider or "unknown"
@@ -465,22 +475,24 @@ class PerspectiveDraftVerifyChain:
                     **verify_work_report(draft_obj, verify_result.structured, context),
                 }
                 return verify_result
-            if attempt == 1:
+            if attempt < len(verify_agents):
                 logger.warning(
                     "perspective VERIFY repair: verify %s failed — %s. Making "
-                    "exactly one repair attempt.",
-                    self.verify.model,
+                    "exactly one repair attempt on %s.",
+                    verify_agent.model,
                     verify_failure,
+                    verify_agents[attempt].model,
                 )
 
-        # Both verify attempts failed. Ship the DRAFT: T4C established the
+        # Every verify attempt failed. Ship the DRAFT: T4C established the
         # unverified glm-5.3 draft is non-inferior to Sonnet-5 at n=15, so the
         # filter failing must never fail the run.
         logger.warning(
-            "perspective VERIFY SKIPPED: verify %s failed twice — %s. Shipping "
+            "perspective VERIFY SKIPPED: verify %s failed %d times — %s. Shipping "
             "the UNVERIFIED %s draft (non-inferior alone, T4C n=15). The run "
             "continues; this is loud, not silent.",
             self.verify.model,
+            len(verify_agents),
             verify_failure,
             self.draft.model,
         )
@@ -492,7 +504,7 @@ class PerspectiveDraftVerifyChain:
             "perspective_draft_attempts": draft_attempts,
             "perspective_verify_skipped": True,
             "perspective_verify_skip_reason": verify_failure,
-            "perspective_verify_attempts": 2,
+            "perspective_verify_attempts": len(verify_agents),
             "perspective_legs": list(self.last_legs),
         }
         return draft_result
