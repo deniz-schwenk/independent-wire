@@ -2,14 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://independent-wire.org/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://independent-wire.org/de/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://independent-wire.org/reports/tp-2027-01-01-003.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://independent-wire.org/reports/tp-2027-01-01-002.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://independent-wire.org/reports/tp-2027-01-01-001.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://independent-wire.org/reports/tp-2026-12-31-003.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://independent-wire.org/de/reports/tp-2026-12-31-003.html</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
@@ -17,7 +33,15 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://independent-wire.org/de/reports/tp-2026-12-31-002.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://independent-wire.org/reports/tp-2026-12-31-001.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://independent-wire.org/de/reports/tp-2026-12-31-001.html</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
